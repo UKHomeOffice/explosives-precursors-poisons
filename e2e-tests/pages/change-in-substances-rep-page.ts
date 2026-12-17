@@ -5,6 +5,9 @@ export class changeInSubstancesRepPage extends basePage {
   constructor(page: Page) {
     super(page);
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async answerYesChangeInSubstances(value: string): Promise<void> {
     await this.pickRadioByText(value);
@@ -14,9 +17,6 @@ export class changeInSubstancesRepPage extends basePage {
   async answerNoChangeInSubstances(value: string): Promise<void> {
     await this.pickRadioByText(value);
     await this.clickContinueButton();
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

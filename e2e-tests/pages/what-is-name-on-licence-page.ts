@@ -14,6 +14,9 @@ export class whatIsNameOnLicencePage extends basePage {
     this.middleNameInput = this.page.locator('#amend-middlename').first();
     this.lastNameInput = this.page.locator('#amend-lastname').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async answerNameOnLicence(titleValue: string, firstName: string, middleName: string, lastName: string): Promise<void> {
     await this.titleSelect.selectOption(titleValue);
@@ -21,10 +24,6 @@ export class whatIsNameOnLicencePage extends basePage {
     await this.fillField(this.middleNameInput, middleName);
     await this.fillField(this.lastNameInput, lastName);
     await this.clickContinueButton();
-  }
-  
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

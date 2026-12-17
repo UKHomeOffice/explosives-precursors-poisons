@@ -12,6 +12,9 @@ export class declarationAmendLicencePage extends basePage {
     this.declarationLabelCheckbox = this.page.getByLabel('I have read and agree to this declaration', { exact: true }).first();
     this.submitButton = this.page.getByRole('button', { name: /^submit$/i }).first();
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async answerDeclarationAmendLicence(): Promise<void> {
     if (await this.declarationCheckbox.isVisible().catch(() => false)) {
@@ -25,9 +28,6 @@ export class declarationAmendLicencePage extends basePage {
     }
 
     await this.clickContinueButton();
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

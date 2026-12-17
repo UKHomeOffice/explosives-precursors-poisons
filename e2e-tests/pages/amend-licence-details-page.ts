@@ -5,6 +5,13 @@ export class amendLicenceDetailsPage extends basePage {
   constructor(page: Page) {
     super(page);
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Amend your licence'
+      : 'Amend your licence';
+  }
 
   async answerYesAmendLicenceDetails(value: string): Promise<void> {
     await this.chooseYesNo(value);
@@ -14,14 +21,6 @@ export class amendLicenceDetailsPage extends basePage {
   async answerNoAmendLicenceDetails(value: string): Promise<void> {
     await this.chooseYesNo(value);
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Amend your licence'
-      : 'Amend your licence';
   }
 }
 

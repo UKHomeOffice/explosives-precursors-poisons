@@ -11,6 +11,9 @@ export class regulatedEpNLPage extends basePage {
     this.yesChoice = this.page.locator('#new-renew-regulated-explosives-precursors-options-yes').first();
     this.noChoice = this.page.locator('#new-renew-regulated-explosives-precursors-options-no').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async selectRegulatedEPRadioButton(responseRegulated: string): Promise<void> {
     const normalized = (responseRegulated || '').toLowerCase() === c.YES.toLowerCase()
@@ -25,9 +28,6 @@ export class regulatedEpNLPage extends basePage {
       await this.noChoice.check();
     }
     await this.clickContinueButton();
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

@@ -5,6 +5,9 @@ export class criminalRecordSummaryEppNLPage extends basePage {
   constructor(page: Page) {
     super(page);
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async addAnotherCriminalRecord(): Promise<void> {
     await this.page.getByRole('link', { name: 'Add another offence', exact: true }).click();
@@ -12,10 +15,6 @@ export class criminalRecordSummaryEppNLPage extends basePage {
 
   async reviewSummaryContinue(): Promise<void> {
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

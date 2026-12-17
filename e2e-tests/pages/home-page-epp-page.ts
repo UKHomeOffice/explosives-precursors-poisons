@@ -10,6 +10,9 @@ export class homePageEppPage extends basePage {
     this.acceptCookiesButton = this.page.locator('#accept-cookies-button');
     this.hideCookieBannerButton = this.page.locator('#hide-cookie-banner');
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async openEPPPage(): Promise<void> {
     await this.page.goto('/application-type');
@@ -21,9 +24,6 @@ export class homePageEppPage extends basePage {
     if (await this.hideCookieBannerButton.isVisible().catch(() => false)) {
       await this.hideCookieBannerButton.click();
     }
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

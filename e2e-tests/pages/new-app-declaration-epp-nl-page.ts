@@ -14,6 +14,13 @@ export class newAppDeclarationEppNLPage extends basePage {
     this.submitToPaymentButton = this.page.locator('#report-submit input, #report-submit button').first();
     this.paymentHeading = this.page.getByRole('heading', { name: /Enter payment details|Enter card details/i }).first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Declaration'
+      : 'Declaration';
+  }
 
   async clickCheckBoxNewApp(): Promise<void> {
     await this.page.getByRole('heading', { name: /^Declaration$/i }).first().waitFor({ state: 'visible' });
@@ -31,14 +38,6 @@ export class newAppDeclarationEppNLPage extends basePage {
     }
 
     await this.paymentHeading.waitFor({ state: 'visible' });
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Declaration'
-      : 'Declaration';
   }
 }
 

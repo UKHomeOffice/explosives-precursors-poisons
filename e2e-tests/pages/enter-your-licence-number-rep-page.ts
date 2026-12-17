@@ -12,6 +12,9 @@ export class enterYourLicenceNumberRepPage extends basePage {
     this.byNameInput = this.page.locator('input[name="new-renew-licence-number"], input[name="replace-licence-number"]').first();
     this.byLabelInput = this.page.getByLabel('Licence number', { exact: true }).first();
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async answerLicenceNumber(licenceNumber: string): Promise<void> {
     if (await this.byIdInput.isVisible().catch(() => false)) {
@@ -24,9 +27,6 @@ export class enterYourLicenceNumberRepPage extends basePage {
       }
     }
     await this.clickContinueButton();
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

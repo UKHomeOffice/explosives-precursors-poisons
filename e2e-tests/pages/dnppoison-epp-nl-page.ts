@@ -28,6 +28,13 @@ export class dNPPoisonEppNLPage extends basePage {
     this.useOtherOption = this.page.locator('#where-to-use-poison-use-poison-other-address').or(this.page.locator('#where-to-use-poison-use-poison-other-address-value')).first();
     this.useOtherAddressInput = this.page.locator('#poison-use-other-address').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: 2,4-dinitrophenol (DNP) and its compounds including dinitrophenolate'
+      : '2,4-dinitrophenol (DNP) and its compounds including dinitrophenolate';
+  }
 
   async answerDNP(reason: string, amount: string, amountUnit: string, compoundOrSalt: string, concentration: string): Promise<void> {
     await this.fillField(this.reasonInput, reason);
@@ -63,14 +70,6 @@ export class dNPPoisonEppNLPage extends basePage {
     if (await this.useOtherAddressInput.isVisible().catch(() => false)) {
       await this.fillField(this.useOtherAddressInput, otherAddress);
     }
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: 2,4-dinitrophenol (DNP) and its compounds including dinitrophenolate'
-      : '2,4-dinitrophenol (DNP) and its compounds including dinitrophenolate';
   }
 }
 

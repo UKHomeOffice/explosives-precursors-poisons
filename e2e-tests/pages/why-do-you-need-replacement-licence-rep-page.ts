@@ -5,6 +5,9 @@ export class whyDoYouNeedReplacementLicenceRepPage extends basePage {
   constructor(page: Page) {
     super(page);
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async licenceWasStolen(): Promise<void> {
     await this.pickRadioByText('Licence was stolen');
@@ -24,9 +27,6 @@ export class whyDoYouNeedReplacementLicenceRepPage extends basePage {
   async licenceIsDestroyed(): Promise<void> {
     await this.pickRadioByText('Licence is destroyed');
     await this.clickContinueButton();
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

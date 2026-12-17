@@ -11,6 +11,13 @@ export class regulatedPoisonsEppNLPage extends basePage {
     this.yesChoice = this.page.locator('#new-renew-poisons-options-yes').first();
     this.noChoice = this.page.locator('#new-renew-poisons-options-no').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Regulated poisons'
+      : 'Regulated poisons';
+  }
 
   async selectRegulatedPoisonRadioButton(responseRegulated: string): Promise<void> {
     const normalized = (responseRegulated || '').toLowerCase() === c.YES.toLowerCase()
@@ -25,14 +32,6 @@ export class regulatedPoisonsEppNLPage extends basePage {
       await this.noChoice.check();
     }
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Regulated poisons'
-      : 'Regulated poisons';
   }
 }
 

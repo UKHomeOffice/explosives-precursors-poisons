@@ -14,6 +14,9 @@ export class counterSignatoryAddressRepPage extends basePage {
     this.cityInput = this.page.locator('#replace-countersignatory-town-or-city').first();
     this.postcodeInput = this.page.locator('#replace-countersignatory-postcode').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async answerCounterSignatoryAddress(addressLine1: string, addressLine2: string, city: string, postcode: string): Promise<void> {
     await this.fillField(this.line1Input, addressLine1);
@@ -21,10 +24,6 @@ export class counterSignatoryAddressRepPage extends basePage {
     await this.fillField(this.cityInput, city);
     await this.fillField(this.postcodeInput, postcode);
     await this.clickContinueButton();
-  }
-  
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

@@ -12,6 +12,9 @@ export class whichIdentityDocumentDoYouUseRepPage extends basePage {
     this.euPassportInput = this.page.locator('#replace-EU-passport-number').first();
     this.drivingLicenceInput = this.page.locator('#replace-driving-licence-number').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async answerIdentityDocBritishPassport(passportNumber: string): Promise<void> {
     await this.pickRadioByText('British passport');
@@ -29,9 +32,6 @@ export class whichIdentityDocumentDoYouUseRepPage extends basePage {
     await this.pickRadioByText('UK driving licence');
     await this.fillField(this.drivingLicenceInput, drivingLicenceNumber);
     await this.clickContinueButton();
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

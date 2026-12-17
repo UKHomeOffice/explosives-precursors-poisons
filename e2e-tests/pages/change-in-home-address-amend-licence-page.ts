@@ -5,6 +5,9 @@ export class changeInHomeAddressAmendLicencePage extends basePage {
   constructor(page: Page) {
     super(page);
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async answerYesAmendHomeAddressOnLicence(value: string): Promise<void> {
     await this.chooseYesNo(value);
@@ -14,9 +17,6 @@ export class changeInHomeAddressAmendLicencePage extends basePage {
   async answerNoAmendHomeAddressOnLicence(value: string): Promise<void> {
     await this.chooseYesNo(value);
     await this.clickContinueButton();
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

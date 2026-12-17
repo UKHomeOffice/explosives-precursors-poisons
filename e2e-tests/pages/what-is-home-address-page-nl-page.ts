@@ -18,6 +18,13 @@ export class whatIsHomeAddressPageNLPage extends basePage {
     this.postcodeInput = this.page.locator('input[name="new-renew-home-address-postcode"]').first();
     this.countryInput = this.page.locator('#new-renew-home-address-country').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: What is your home address?'
+      : 'What is your home address?';
+  }
 
   async answerHomeAddress(
     addressLine1: string,
@@ -39,14 +46,6 @@ export class whatIsHomeAddressPageNLPage extends basePage {
     await this.fillDate(day, month, year);
 
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: What is your home address?'
-      : 'What is your home address?';
   }
 }
 

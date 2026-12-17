@@ -5,18 +5,17 @@ export class uploadBritishPassportEppNLPage extends basePage {
   constructor(page: Page) {
     super(page);
   }
-
-  async uploadBritishPassportEpp(filePath: string): Promise<void> {
-    await this.uploadFirstInput(filePath);
-    await this.clickContinueButton();
-  }
-
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 
     return title.startsWith('Error')
       ? 'Error: Upload British passport'
       : 'Upload British passport';
+  }
+
+  async uploadBritishPassportEpp(filePath: string): Promise<void> {
+    await this.uploadFirstInput(filePath);
+    await this.clickContinueButton();
   }
 }
 

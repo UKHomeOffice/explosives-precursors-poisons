@@ -20,6 +20,13 @@ export class doctorContactDetailsEppNLPage extends basePage {
     this.postcodeInput = this.page.locator('#new-renew-doctor-postcode').first();
     this.countryInput = this.page.getByLabel('Country of address', { exact: true }).first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Your doctor’s contact details'
+      : 'Your doctor’s contact details';
+  }
 
   async answerDoctorContactDetails(
     doctorName: string,
@@ -39,14 +46,6 @@ export class doctorContactDetailsEppNLPage extends basePage {
     await this.fillField(this.countryInput, countryValue);
 
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Your doctor’s contact details'
-      : 'Your doctor’s contact details';
   }
 }
 

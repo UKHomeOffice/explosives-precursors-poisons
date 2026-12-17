@@ -20,6 +20,9 @@ export class counterSignatoryDetailsRepPage extends basePage {
     this.howYouKnowInput = this.page.locator('#replace-countersignatory-howyouknow').first();
     this.occupationInput = this.page.locator('#replace-countersignatory-occupation').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async answerCounterSignatoryDetails(
     title: string,
@@ -38,9 +41,6 @@ export class counterSignatoryDetailsRepPage extends basePage {
     await this.fillField(this.howYouKnowInput, knownHow);
     await this.fillField(this.occupationInput, occupation);
     await this.clickContinueButton();
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

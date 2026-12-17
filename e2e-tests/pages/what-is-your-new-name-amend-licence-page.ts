@@ -5,6 +5,9 @@ export class whatIsYourNewNameAmendLicencePage extends basePage {
   constructor(page: Page) {
     super(page);
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async answerYourNewName(
     titleValue: string,
@@ -22,9 +25,6 @@ export class whatIsYourNewNameAmendLicencePage extends basePage {
     await this.fillAny(['Last name'], lastName);
     await this.fillDate(day, month, year);
     await this.clickContinueButton();
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

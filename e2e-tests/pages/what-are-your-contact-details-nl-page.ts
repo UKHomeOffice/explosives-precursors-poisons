@@ -5,6 +5,13 @@ export class whatAreYourContactDetailsNLPage extends basePage {
   constructor(page: Page) {
     super(page);
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: What are your contact details?'
+      : 'What are your contact details?';
+  }
 
   async whatAreYourContactDetailsEPP(phoneValue: string, emailValue: string): Promise<void> {
     const phone = this.page.getByLabel('Contact phone number', { exact: true }).first();
@@ -13,14 +20,6 @@ export class whatAreYourContactDetailsNLPage extends basePage {
     await this.fillField(phone, phoneValue);
     await this.fillField(email, emailValue);
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: What are your contact details?'
-      : 'What are your contact details?';
   }
 }
 

@@ -12,6 +12,9 @@ export class counterSignatoryIdentityDocumentRepPage extends basePage {
     this.euPassportInput = this.page.locator('#replace-countersignatory-EU-passport-number').first();
     this.drivingLicenceInput = this.page.locator('#replace-countersignatory-Uk-driving-licence-number').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async answerCounterSignatoryDocBritishPassport(passportNumber: string): Promise<void> {
     await this.pickRadioByText('British passport');
@@ -48,10 +51,6 @@ export class counterSignatoryIdentityDocumentRepPage extends basePage {
     }
 
     await this.answerCounterSignatoryDocUKDrivingLicence(drivingLicenceNumber);
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

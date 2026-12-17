@@ -20,6 +20,13 @@ export class counterDetailsEppNLPage extends basePage {
     this.howYouKnowInput = this.page.locator('#new-renew-countersignatory-howyouknow').first();
     this.occupationInput = this.page.locator('#new-renew-countersignatory-occupation').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Countersignatory details'
+      : 'Countersignatory details';
+  }
 
   async answerCounterSignatoryDetails(
     title: string,
@@ -39,14 +46,6 @@ export class counterDetailsEppNLPage extends basePage {
     await this.fillField(this.howYouKnowInput, knownHow);
     await this.fillField(this.occupationInput, occupation);
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Countersignatory details'
-      : 'Countersignatory details';
   }
 }
 

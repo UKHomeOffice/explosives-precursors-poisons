@@ -5,13 +5,13 @@ export class whatIsYourDOBRepPage extends basePage {
   constructor(page: Page) {
     super(page);
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async answerDOB(day: string, month: string, year: string): Promise<void> {
     await this.fillDate(day, month, year);
     await this.clickContinueButton();
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

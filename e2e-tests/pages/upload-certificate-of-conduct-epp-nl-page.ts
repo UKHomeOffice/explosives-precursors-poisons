@@ -10,6 +10,13 @@ export class uploadCertificateOfConductEppNLPage extends basePage {
     this.continueButton = this.page.getByRole('button', { name: /^Continue$/i }).first();
     this.inputContinueButton = this.page.locator("input[value='Continue']").first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Upload UK driving licence'
+      : 'Upload UK driving licence';
+  }
 
   async uploadCertificateConductEpp(filePath: string): Promise<void> {
     await this.uploadFirstInput(filePath);
@@ -26,14 +33,6 @@ export class uploadCertificateOfConductEppNLPage extends basePage {
     if (await this.inputContinueButton.isVisible().catch(() => false)) {
       await this.inputContinueButton.click();
     }
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Upload UK driving licence'
-      : 'Upload UK driving licence';
   }
 }
 

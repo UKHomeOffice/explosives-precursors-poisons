@@ -13,6 +13,14 @@ export class addRefusedRevokedLicenceEppNLPage extends basePage {
     this.shotgunOption = this.page.locator('#new-renew-licence-type-Shotgun').first();
   }
 
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Add a refused or revoked licence'
+      : 'Add a refused or revoked licence';
+  }
+
   async reasonAndDateFirearmRefused(reason: string, day: string, month: string, year: string): Promise<void> {
     await this.firearmsOption.check();
     await this.fillField(this.reasonInput, reason);
@@ -25,14 +33,6 @@ export class addRefusedRevokedLicenceEppNLPage extends basePage {
     await this.fillField(this.reasonInput, reason);
     await this.fillDate(day, month, year);
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Add a refused or revoked licence'
-      : 'Add a refused or revoked licence';
   }
 }
 

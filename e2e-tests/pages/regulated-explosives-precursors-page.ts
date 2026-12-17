@@ -5,6 +5,13 @@ export class regulatedExplosivesPrecursorsPage extends basePage {
   constructor(page: Page) {
     super(page);
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Regulated explosives precursors'
+      : 'Regulated explosives precursors';
+  }
 
   async answerYesAmendExplosivePrecursorsOnLicence(value: string): Promise<void> {
     await this.chooseYesNo(value);
@@ -20,14 +27,6 @@ export class regulatedExplosivesPrecursorsPage extends basePage {
     await this.chooseYesNo(value);
     await this.clickContinueButton();
     return (value || '').toLowerCase() === 'yes';
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Regulated explosives precursors'
-      : 'Regulated explosives precursors';
   }
 }
 

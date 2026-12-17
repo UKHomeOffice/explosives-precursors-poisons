@@ -18,6 +18,13 @@ export class previousAddressPageNLPage extends basePage {
     this.postcodeInput = this.page.locator('input[name="new-renew-previous-home-address-postcode"]').first();
     this.countryInput = this.page.locator('#new-renew-previous-home-address-country').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Previous address'
+      : 'Previous address';
+  }
 
   async answerPreviousHomeAddress(
     addressLine1: string,
@@ -42,14 +49,6 @@ export class previousAddressPageNLPage extends basePage {
 
   async addPreviousAddress(): Promise<void> {
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Previous address'
-      : 'Previous address';
   }
 }
 

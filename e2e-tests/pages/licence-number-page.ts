@@ -8,13 +8,13 @@ export class licenceNumberPage extends basePage {
     super(page);
     this.licenceNumberInput = this.page.locator('#amend-licence-number').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async enterLicenceNumberToAmend(licenceNumber: string): Promise<void> {
     await this.fillField(this.licenceNumberInput, licenceNumber);
     await this.clickContinueButton();
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

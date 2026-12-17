@@ -10,6 +10,13 @@ export class whatIsYourNewAddressAmendLicencePage extends basePage {
     this.postcodeInput = this.page.locator('#amend-new-postcode').first();
     this.countryTypeaheadInput = this.page.locator('#amend-country').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: What is your new address?'
+      : 'What is your new address?';
+  }
 
   async answerNewAddress(
     addressLine1: string,
@@ -46,14 +53,6 @@ export class whatIsYourNewAddressAmendLicencePage extends basePage {
     await this.fillDate(day, month, year);
 
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: What is your new address?'
-      : 'What is your new address?';
   }
 }
 

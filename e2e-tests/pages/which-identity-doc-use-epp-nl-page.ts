@@ -12,6 +12,13 @@ export class whichIdentityDocUseEppNLPage extends basePage {
     this.passportNumberLabelInput = this.page.getByLabel('What is your passport number?', { exact: true }).first();
     this.drivingLicenceLabelInput = this.page.getByLabel('What is your driving licence number?', { exact: true }).first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Which identity document do you want to use?'
+      : 'Which identity document do you want to use?';
+  }
 
   async answerIdentityDocBritishPassport(passportNumber: string): Promise<void> {
     await this.pickRadioByText('British passport');
@@ -33,14 +40,6 @@ export class whichIdentityDocUseEppNLPage extends basePage {
     await this.pickRadioByText('UK driving licence');
     await this.fillField(this.drivingLicenceLabelInput, drivingLicenceNumber);
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Which identity document do you want to use?'
-      : 'Which identity document do you want to use?';
   }
 }
 

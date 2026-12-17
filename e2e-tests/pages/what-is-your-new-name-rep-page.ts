@@ -10,6 +10,9 @@ export class whatIsYourNewNameRepPage extends basePage {
     this.titleSelect = this.page.locator('#replace-new-name-title').first();
     this.middleNameInput = this.page.getByLabel('Middle names (optional)', { exact: true }).first();
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async answerNameOnLicence(
     title: string,
@@ -26,9 +29,6 @@ export class whatIsYourNewNameRepPage extends basePage {
     await this.fillByLabel('Last name', lastName);
     await this.fillDate(day, month, year);
     await this.clickContinueButton();
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

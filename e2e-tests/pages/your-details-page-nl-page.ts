@@ -16,6 +16,13 @@ export class yourDetailsPageNLPage extends basePage {
     this.heightInput = this.page.locator('input[name="new-renew-your-height"]').first();
     this.occupationInput = this.page.locator('input[name="new-renew-occupation"]').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Your details'
+      : 'Your details';
+  }
 
   private async fillTypeahead(input: import('@playwright/test').Locator, value: string, fieldId: string) {
     if (await input.isVisible().catch(() => false)) {
@@ -71,13 +78,5 @@ export class yourDetailsPageNLPage extends basePage {
     await this.fillField(this.heightInput, heightValue);
     await this.fillField(this.occupationInput, occupationValue);
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Your details'
-      : 'Your details';
   }
 }

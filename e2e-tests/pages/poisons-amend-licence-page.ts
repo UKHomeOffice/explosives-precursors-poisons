@@ -8,6 +8,13 @@ export class poisonsAmendLicencePage extends basePage {
     super(page);
     this.poisonSelect = this.page.locator('#poison-field').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Poisons'
+      : 'Poisons';
+  }
 
   private async choose(label: string) {
     if (await this.poisonSelect.isVisible().catch(() => false)) {
@@ -138,14 +145,6 @@ export class poisonsAmendLicencePage extends basePage {
     }
 
     await map[poison]();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Poisons'
-      : 'Poisons';
   }
 }
 

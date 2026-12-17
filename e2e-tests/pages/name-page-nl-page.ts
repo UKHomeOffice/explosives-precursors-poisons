@@ -5,6 +5,13 @@ export class namePageNLPage extends basePage {
   constructor(page: Page) {
     super(page);
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Your name – Apply for an explosives and precursor chemicals licence'
+      : 'Your name – Apply for an explosives and precursor chemicals licence';
+  }
 
   async answerNameDetails(titleText: string, firstName: string, middleName: string, lastName: string): Promise<void> {
     const title = this.page.getByLabel('Title', { exact: true }).first();
@@ -22,14 +29,6 @@ export class namePageNLPage extends basePage {
   async answerNoToOtherNameQuestion(): Promise<void> {
     await this.page.getByRole('radio', { name: /^no$/i }).first().check();
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Your name – Apply for an explosives and precursor chemicals licence'
-      : 'Your name – Apply for an explosives and precursor chemicals licence';
   }
 }
 

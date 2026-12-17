@@ -26,6 +26,13 @@ export class ammoniumNitrateOrAbove16NitrogenNLPage extends basePage {
     this.otherUseOption = this.page.locator('#where-to-use-precursor-use-precursors-other-address-value').first();
     this.useOtherAddressInput = this.page.locator('#precursors-use-other-address').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Ammonium nitrate at or above 16% nitrogen'
+      : 'Ammonium nitrate at or above 16% nitrogen';
+  }
 
   async answerAmmoniumNitrate(reason: string, amount: string, amountUnit: string, concentration: string): Promise<void> {
     await this.fillField(this.reasonInput, reason);
@@ -50,13 +57,5 @@ export class ammoniumNitrateOrAbove16NitrogenNLPage extends basePage {
   async useOtherAddress(otherAddress: string): Promise<void> {
     await this.otherUseOption.click();
     await this.fillField(this.useOtherAddressInput, otherAddress);
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Ammonium nitrate at or above 16% nitrogen'
-      : 'Ammonium nitrate at or above 16% nitrogen';
   }
 }

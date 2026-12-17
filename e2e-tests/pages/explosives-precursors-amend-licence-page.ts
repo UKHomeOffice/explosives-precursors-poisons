@@ -8,6 +8,13 @@ export class explosivesPrecursorsAmendLicencePage extends basePage {
     super(page);
     this.precursorSelect = this.page.locator('#precursor-field').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Explosives precursors'
+      : 'Explosives precursors';
+  }
 
   private async choose(label: string) {
     await this.precursorSelect.selectOption({ label });
@@ -83,14 +90,6 @@ export class explosivesPrecursorsAmendLicencePage extends basePage {
     }
 
     await map[precursor]();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Explosives precursors'
-      : 'Explosives precursors';
   }
 }
 

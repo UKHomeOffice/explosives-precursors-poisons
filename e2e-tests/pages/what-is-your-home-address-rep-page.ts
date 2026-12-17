@@ -5,6 +5,9 @@ export class whatIsYourHomeAddressRepPage extends basePage {
   constructor(page: Page) {
     super(page);
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async answerHomeAddress(
     line1: string,
@@ -27,9 +30,6 @@ export class whatIsYourHomeAddressRepPage extends basePage {
     await this.fillField(countryInput, country);
 
     await this.clickContinueButton();
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

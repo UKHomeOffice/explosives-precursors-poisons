@@ -28,6 +28,9 @@ export class poisonDetailsRepPage extends basePage {
     this.useOtherOption = this.page.locator('#where-to-use-poison-use-poison-other-address').first();
     this.usageAddressInput = this.page.locator('#poison-use-other-address').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async answerDNP(reason: string, amount: string, amountUnit: string, compoundOrSalt: string, concentration: string): Promise<void> {
     await this.fillField(this.reasonInput, reason);
@@ -86,9 +89,6 @@ export class poisonDetailsRepPage extends basePage {
         'Address',
       ], address);
     }
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

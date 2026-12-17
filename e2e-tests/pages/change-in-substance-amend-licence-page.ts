@@ -5,6 +5,13 @@ export class changeInSubstanceAmendLicencePage extends basePage {
   constructor(page: Page) {
     super(page);
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Change in substances'
+      : 'Change in substances';
+  }
 
   async answerYesAmendSubstance(value: string): Promise<void> {
     await this.chooseYesNo(value);
@@ -20,14 +27,6 @@ export class changeInSubstanceAmendLicencePage extends basePage {
     await this.chooseYesNo(value);
     await this.clickContinueButton();
     return (value || '').toLowerCase() === 'yes';
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Change in substances'
-      : 'Change in substances';
   }
 }
 

@@ -10,6 +10,13 @@ export class otherNamesPageNLPage extends basePage {
     this.titleSelect = this.page.locator('#new-renew-other-name-title').first();
     this.middleNameInput = this.page.getByLabel('Middle names (optional)', { exact: true }).first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Other names – Apply for an explosives and precursor chemicals licence'
+      : 'Other names – Apply for an explosives and precursor chemicals licence';
+  }
 
   async answerOtherNameDetails(
     title: string,
@@ -26,14 +33,6 @@ export class otherNamesPageNLPage extends basePage {
     await this.fillByLabel('Last name', lastName);
     await this.fillDate(startDay, startMonth, startYear);
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Other names – Apply for an explosives and precursor chemicals licence'
-      : 'Other names – Apply for an explosives and precursor chemicals licence';
   }
 }
 

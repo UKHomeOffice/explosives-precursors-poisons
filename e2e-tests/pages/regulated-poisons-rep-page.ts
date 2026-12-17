@@ -5,6 +5,9 @@ export class regulatedPoisonsRepPage extends basePage {
   constructor(page: Page) {
     super(page);
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async answerYesRegulatedPoison(value: string): Promise<void> {
     await this.pickRadioByText(value);
@@ -14,9 +17,6 @@ export class regulatedPoisonsRepPage extends basePage {
   async answerNoRegulatedPoison(value: string): Promise<void> {
     await this.pickRadioByText(value);
     await this.clickContinueButton();
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

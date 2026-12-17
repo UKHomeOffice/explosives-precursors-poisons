@@ -12,6 +12,13 @@ export class counterSignatoryIdentityDocumentsEppNLPage extends basePage {
     this.euPassportInput = this.page.locator('#new-renew-countersignatory-EU-passport-number').first();
     this.drivingLicenceInput = this.page.locator('#new-renew-countersignatory-Uk-driving-licence-number').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: What is your countersignatory\'s identity document?'
+      : 'What is your countersignatory\'s identity document?';
+  }
 
   async britishPassportCounterSignatoryIdentityDocuments(passportNumber: string): Promise<void> {
     await this.pickRadioByText('British passport');
@@ -48,14 +55,6 @@ export class counterSignatoryIdentityDocumentsEppNLPage extends basePage {
     }
 
     await this.UKDrivingLicenceCounterSignatoryIdentityDocuments(drivingLicenceNumber);
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: What is your countersignatory\'s identity document?'
-      : 'What is your countersignatory\'s identity document?';
   }
 }
 

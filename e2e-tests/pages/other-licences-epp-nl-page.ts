@@ -11,6 +11,13 @@ export class otherLicencesEppNLPage extends basePage {
     this.yesChoice = this.page.getByRole('radio', { name: /^yes$/i }).first();
     this.noChoice = this.page.getByRole('radio', { name: /^no$/i }).first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Other licences'
+      : 'Other licences';
+  }
 
   async selectOtherLicences(licenceType: string, response: string): Promise<void> {
     const normalized = (response || '').toLowerCase() === c.YES.toLowerCase()
@@ -29,14 +36,6 @@ export class otherLicencesEppNLPage extends basePage {
     }
 
     await this.noChoice.check();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Other licences'
-      : 'Other licences';
   }
 }
 

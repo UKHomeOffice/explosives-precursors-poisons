@@ -8,6 +8,13 @@ export class summaryPreviousAddressLast5YearsEppNLPage extends basePage {
     super(page);
     this.heading = this.page.locator('h1').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Previous addresses for last 5 years'
+      : 'Previous addresses for last 5 years';
+  }
 
   async answerSummaryForPreviousAddress(): Promise<void> {
     const text = (await this.heading.textContent().catch(() => '')) || '';
@@ -15,14 +22,6 @@ export class summaryPreviousAddressLast5YearsEppNLPage extends basePage {
       return;
     }
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Previous addresses for last 5 years'
-      : 'Previous addresses for last 5 years';
   }
 }
 

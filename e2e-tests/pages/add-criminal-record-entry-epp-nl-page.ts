@@ -5,6 +5,13 @@ export class addCriminalRecordEntryEppNLPage extends basePage {
   constructor(page: Page) {
     super(page);
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Add criminal record entry'
+      : 'Add criminal record entry';
+  }
 
   async answerCriminalRecordEntry(offenceName: string, country: string, day: string, month: string, year: string): Promise<void> {
     const offenceNameInput = this.page.getByLabel('Name of offence', { exact: true }).first();
@@ -15,13 +22,5 @@ export class addCriminalRecordEntryEppNLPage extends basePage {
 
     await this.fillDate(day, month, year);
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Add criminal record entry'
-      : 'Add criminal record entry';
   }
 }

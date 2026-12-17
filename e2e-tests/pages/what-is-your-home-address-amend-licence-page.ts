@@ -10,6 +10,9 @@ export class whatIsYourHomeAddressAmendLicencePage extends basePage {
     this.postcodeInput = this.page.locator('#amend-postcode').first();
     this.countryTypeaheadInput = this.page.locator('#amend-country').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    return (await this.page.title()) || '';
+  }
 
   async homeAddressAmendLicence(
     addressLine1: string,
@@ -41,9 +44,6 @@ export class whatIsYourHomeAddressAmendLicencePage extends basePage {
     }
 
     await this.clickContinueButton();
-  }
-  async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
   }
 }
 

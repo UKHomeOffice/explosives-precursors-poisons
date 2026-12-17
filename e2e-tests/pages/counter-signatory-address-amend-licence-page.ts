@@ -14,6 +14,13 @@ export class counterSignatoryAddressAmendLicencePage extends basePage {
     this.cityInput = this.page.locator('#amend-countersignatory-town-or-city').first();
     this.postcodeInput = this.page.locator('#amend-countersignatory-postcode').first();
   }
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Countersignatory address'
+      : 'Countersignatory address';
+  }
 
   async answerCounterSignatoryAddressAmendLicence(
     addressLine1: string,
@@ -26,14 +33,6 @@ export class counterSignatoryAddressAmendLicencePage extends basePage {
     await this.fillField(this.cityInput, city);
     await this.fillField(this.postcodeInput, postcode);
     await this.clickContinueButton();
-  }
-
-  async expectedPageTitle(): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? 'Error: Countersignatory address'
-      : 'Countersignatory address';
   }
 }
 
