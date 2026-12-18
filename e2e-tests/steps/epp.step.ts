@@ -3,11 +3,8 @@ import { createBdd } from 'playwright-bdd';
 import { test, type Pages } from '../fixture/fixtures';
 import { basePage } from '../pages/base-page';
 import { ConstantsLib as c } from '../utility-helper/constants-lib';
-import { EppScenarioData, getEppScenarioData } from '../utility-helper/epp-scenario-data';
 
 export const { Given, When, Then } = createBdd(test);
-
-let scenarioData: EppScenarioData;
 
 //**************************************************************************************************************************************************************************//
 //********************************************************************  Journey Test start from here ***********************************************************************//
@@ -20,60 +17,97 @@ Given('I visit the EPP page', async ({ pages }) => {
 });
 
 When('I fill out my answers to the EPP questionnaire for {string}', async ({ pages }, description: string) => {
-  const { scenarioId, questionnaire } = getEppQuestionnaire(description);
-  scenarioData = getEppScenarioData(scenarioId);
-
-  switch (scenarioData.applicationType) {
-    case 'Apply for a new licence':
-      await pages.whatTypeOfApplicationPage.clickApplyNewLicence();
+  switch (description) {
+    case 'Apply for a new licence - all answers no':
+      await visitEppApplication(pages, 'Apply for a new licence');
+      await fillNewApplicationAnswers(
+        pages, false, 'No', 'No', 'Male', 'British passport', 'No', 'No', 'No', 'No', 'No', 'No', 'No',
+        'Hexamine', 'Home address', 'Other address', 'No',
+        '2,4-dinitrophenol and its compounds including dinitrophenolate', 'Home address', 'Home address', 'British passport',
+      );
       break;
-    case 'Amend a licence':
-      await pages.whatTypeOfApplicationPage.clickAmendLicence();
+    case 'Apply for a new licence - EU passport':
+    case 'Apply for a new licence - EU passport - payment':
+      await visitEppApplication(pages, 'Apply for a new licence');
+      await fillNewApplicationAnswers(
+        pages, true, 'Yes', 'Yes', 'Female', 'Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein',
+        'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Nitric acid above 3% (weight by weight)',
+        'Other address', 'Home address', 'Yes', 'Barium salts', 'Other address', 'Other address',
+        'Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein',
+      );
+      if (description.endsWith('- payment')) {
+        await pages.newAppDeclarationEppNLPage.clickCheckBoxNewApp();
+      }
       break;
-    case 'Renew a licence':
-      await pages.whatTypeOfApplicationPage.clickRenewApplication();
+    case 'Apply for a new licence - UK driving licence':
+    case 'Apply for a new licence - UK driving licence - payment':
+      await visitEppApplication(pages, 'Apply for a new licence');
+      await fillNewApplicationAnswers(
+        pages, true, 'No', 'No', 'X or other', 'UK driving licence', 'No', 'No', 'No', 'No', 'No', 'No', 'No',
+        'Potassium perchlorate above 40% (weight by weight)', 'Home address', 'Home address', 'Yes',
+        'Calcium phosphide', 'Home address', 'Home address', 'UK driving licence',
+      );
+      if (description.endsWith('- payment')) {
+        await pages.newAppDeclarationEppNLPage.clickCheckBoxNewApp();
+      }
       break;
-    case 'Replace a licence':
-      await pages.whatTypeOfApplicationPage.clickReplaceApplication();
-      await answerWhyDoYouNeedRepLicence(pages);
-      await replaceCommonQuestions(pages);
+    case 'Renew a licence - British passport':
+      await visitEppApplication(pages, 'Renew a licence');
+      await fillRenewApplicationAnswers(
+        pages, true, 'No', 'No', 'Male', 'British passport', 'Yes', 'No', 'No', 'Yes', 'No', 'No', 'Yes',
+        'Sodium perchlorate above 40% (weight by weight)', 'Home address', 'Other address', 'No',
+        'Hydrogen cyanide and metal cyanides', 'Other address', 'Home address',
+        'Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein',
+      );
       break;
-    default:
-      throw new Error(`Invalid EPP application type: ${scenarioData.applicationType}`);
-  }
-
-
-  switch (questionnaire) {
-    case 'new-no':
-      await fillNewApplicationAnswers(pages, false);
+    case 'Renew a licence - EU passport':
+      await visitEppApplication(pages, 'Renew a licence');
+      await fillRenewApplicationAnswers(
+        pages, true, 'Yes', 'No', 'Female', 'Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein',
+        'No', 'Yes', 'Yes', 'No', 'Yes', 'Yes', 'No', 'Potassium perchlorate above 40% (weight by weight)',
+        'Other address', 'Home address', 'Yes', 'Magnesium phosphide', 'Home address', 'Other address', 'British passport',
+      );
       break;
-    case 'new':
-      await fillNewApplicationAnswers(pages, true);
+    case 'Renew a licence - all answers no':
+      await visitEppApplication(pages, 'Renew a licence');
+      await fillRenewApplicationAnswers(
+        pages, false, 'No', 'Yes', 'X or other', 'UK driving licence', 'Yes', 'No', 'No', 'No', 'Yes', 'No', 'No',
+        'Sodium perchlorate above 40% (weight by weight)', 'Other address', 'Home address', 'No',
+        'Calcium phosphide', 'Other address', 'Home address', 'UK driving licence',
+      );
       break;
-    case 'new-payment':
-      await fillNewApplicationAnswers(pages, true);
-      await pages.newAppDeclarationEppNLPage.clickCheckBoxNewApp();
+    case 'Amend a licence - multiple changes':
+      await visitEppApplication(pages, 'Amend a licence');
+      await fillAmendApplicationAnswers(
+        pages, 'Yes', 'British passport', 'Yes', 'Yes', 'Yes', 'Sodium perchlorate above 40% (weight by weight)',
+        'Home address', 'Other address', 'Yes', 'Bromomethane', 'Other address', 'Home address',
+        'Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein',
+      );
       break;
-    case 'renew':
-      await fillRenewApplicationAnswers(pages, true);
+    case 'Amend a licence - address only':
+      await visitEppApplication(pages, 'Amend a licence');
+      await fillAmendApplicationAnswers(
+        pages, 'No', 'UK driving licence', 'Yes', 'No', 'No', 'N/A', 'N/A', 'N/A', 'No',
+        'Mercury and its compounds', 'Home address', 'Other address', 'UK driving licence',
+      );
       break;
-    case 'renew-no':
-      await fillRenewApplicationAnswers(pages, false);
+    case 'Replace a licence - stolen':
+      await visitReplacementApplication(pages, 'Licence was stolen', 'Yes', 'Yes', 'Yes', 'Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein');
+      await fillStolenReplacementAnswers(
+        pages, 'Yes', 'Yes', 'Yes', 'Nitromethane above 30% (weight by weight)', 'Home address', 'Other address',
+        'Yes', 'Thallium and its salts', 'Other address', 'Home address', 'British passport',
+      );
       break;
-    case 'amend':
-      await fillAmendApplicationAnswers(pages);
-      break;
-    case 'replace-stolen':
-      await fillStolenReplacementAnswers(pages);
-      break;
-    case 'replace-lost':
+    case 'Replace a licence - lost':
+      await visitReplacementApplication(pages, 'Licence is lost', 'No', 'No', 'No', 'British passport');
       await pages.checkYourAnswersRepPage.replaceCheckYouAnswers();
       break;
-    case 'replace-damaged':
-      await fillDamagedReplacementAnswers(pages);
+    case 'Replace a licence - damaged':
+      await visitReplacementApplication(pages, 'Licence is damaged', 'No', 'Yes', 'No', 'UK driving licence');
+      await fillDamagedReplacementAnswers(pages, 'Yes', 'No', 'UK driving licence');
       break;
     default:
-      throw new Error(`Unsupported EPP questionnaire workflow: ${questionnaire}`);
+      throw new Error(`Invalid EPP questionnaire description: ${description}`);
   }
 });
 
@@ -127,56 +161,8 @@ Then('I should see {string} page', async ({ page }, pageName: string) => {
 //********************************************************************  Helper functions start from here *****************************************************************//
 //**************************************************************************************************************************************************************************//
 
-type EppQuestionnaire =
-  | 'new-no'
-  | 'new'
-  | 'new-payment'
-  | 'renew'
-  | 'renew-no'
-  | 'amend'
-  | 'replace-stolen'
-  | 'replace-lost'
-  | 'replace-damaged';
-
-function getEppQuestionnaire(description: string): { scenarioId: string; questionnaire: EppQuestionnaire } {
-  switch (description) {
-    case 'Apply for a new licence - all answers no':
-      return { scenarioId: '1', questionnaire: 'new-no' };
-    case 'Apply for a new licence - EU passport':
-      return { scenarioId: '2', questionnaire: 'new' };
-    case 'Apply for a new licence - UK driving licence':
-      return { scenarioId: '3', questionnaire: 'new' };
-    case 'Apply for a new licence - EU passport - payment':
-      return { scenarioId: '2', questionnaire: 'new-payment' };
-    case 'Apply for a new licence - UK driving licence - payment':
-      return { scenarioId: '3', questionnaire: 'new-payment' };
-    case 'Renew a licence - British passport':
-      return { scenarioId: '4', questionnaire: 'renew' };
-    case 'Renew a licence - EU passport':
-      return { scenarioId: '5', questionnaire: 'renew' };
-    case 'Renew a licence - all answers no':
-      return { scenarioId: '6', questionnaire: 'renew-no' };
-    case 'Amend a licence - multiple changes':
-      return { scenarioId: '7', questionnaire: 'amend' };
-    case 'Amend a licence - address only':
-      return { scenarioId: '8', questionnaire: 'amend' };
-    case 'Replace a licence - stolen':
-      return { scenarioId: '9', questionnaire: 'replace-stolen' };
-    case 'Replace a licence - lost':
-      return { scenarioId: '10', questionnaire: 'replace-lost' };
-    case 'Replace a licence - damaged':
-      return { scenarioId: '11', questionnaire: 'replace-damaged' };
-    default:
-      throw new Error(`Invalid EPP questionnaire description: ${description}`);
-  }
-}
-
-async function visitEppApplication(pages: Pages) {
-  // await pages.homePageEppPage.openEPPPage();
-  // const title = await pages.whatTypeOfApplicationPage.expectedPageTitle();
-  // await expect(pages.whatTypeOfApplicationPage.page).toHaveTitle(title + ' – GOV.UK');
-
-  switch (scenarioData.applicationType) {
+async function visitEppApplication(pages: Pages, applicationType: string) {
+  switch (applicationType) {
     case 'Apply for a new licence':
       await pages.whatTypeOfApplicationPage.clickApplyNewLicence();
       break;
@@ -186,56 +172,110 @@ async function visitEppApplication(pages: Pages) {
     case 'Renew a licence':
       await pages.whatTypeOfApplicationPage.clickRenewApplication();
       break;
-    case 'Replace a licence':
-      await pages.whatTypeOfApplicationPage.clickReplaceApplication();
-      await answerWhyDoYouNeedRepLicence(pages);
-      await replaceCommonQuestions(pages);
-      break;
     default:
-      throw new Error(`Invalid EPP application type: ${scenarioData.applicationType}`);
+      throw new Error(`Invalid EPP application type: ${applicationType}`);
   }
 }
 
-async function fillNewApplicationAnswers(pages: Pages, completeSummary: boolean) {
+async function fillNewApplicationAnswers(
+  pages: Pages,
+  completeSummary: boolean,
+  otherNames: 'Yes' | 'No',
+  moreNationalities: 'Yes' | 'No',
+  sex: 'Male' | 'Female' | 'X or other',
+  identityDocument: string,
+  firearmsLicence: 'Yes' | 'No',
+  shotgunLicence: 'Yes' | 'No',
+  refusedRevoked: 'Yes' | 'No',
+  criminalRecord: 'Yes' | 'No',
+  seenDoctor: 'Yes' | 'No',
+  treatmentDrugAlcohol: 'Yes' | 'No',
+  coverExplosivesPrecursors: 'Yes' | 'No',
+  explosivePrecursor: string,
+  storeAmmonium: string,
+  useAmmonium: string,
+  coverPoisons: 'Yes' | 'No',
+  poison: string,
+  useDnp: string,
+  storeDnp: string,
+  countersignatoryIdentityDocument: string,
+) {
   await pages.namePageNLPage.answerNameDetails(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
-  await answerAnyOtherNamesNL(pages);
-  await answerYourDetailsSectionNL(pages);
+  await answerAnyOtherNamesNL(pages, otherNames);
+  await answerYourDetailsSectionNL(pages, moreNationalities, sex);
   await answerAddressDetailsNL(pages);
   await pages.whatAreYourContactDetailsNLPage.whatAreYourContactDetailsEPP(c.CONTACT_PHONE_PRIMARY, c.CONTACT_EMAIL_PRIMARY);
-  await chooseIdentityDocumentAndUploadEvidenceNL(pages);
-  await answerOtherLicenceNL(pages);
-  await answerCriminalRecordNL(pages);
-  await answerMedicalQuestions(pages);
-  await doesYourLicenceNeedCoverEPNL(pages);
-  await doesYourLicenceNeedCoverRegulatedPoisonsNL(pages);
+  await chooseIdentityDocumentAndUploadEvidenceNL(pages, identityDocument);
+  await answerOtherLicenceNL(pages, firearmsLicence, shotgunLicence, refusedRevoked);
+  await answerCriminalRecordNL(pages, criminalRecord);
+  await answerMedicalQuestions(pages, seenDoctor, treatmentDrugAlcohol);
+  await doesYourLicenceNeedCoverEPNL(pages, coverExplosivesPrecursors, explosivePrecursor, storeAmmonium, useAmmonium);
+  await doesYourLicenceNeedCoverRegulatedPoisonsNL(pages, coverPoisons, poison, storeDnp, useDnp);
 
   if (completeSummary) {
-    await counterSignatoryDetailsNL(pages);
+    await counterSignatoryDetailsNL(pages, countersignatoryIdentityDocument);
     await pages.checkYourAnswerNewAppEppNLPage.newAppSummaryPage();
   }
 }
 
-async function fillRenewApplicationAnswers(pages: Pages, completeSummary: boolean) {
+async function fillRenewApplicationAnswers(
+  pages: Pages,
+  completeSummary: boolean,
+  otherNames: 'Yes' | 'No',
+  moreNationalities: 'Yes' | 'No',
+  sex: 'Male' | 'Female' | 'X or other',
+  identityDocument: string,
+  firearmsLicence: 'Yes' | 'No',
+  shotgunLicence: 'Yes' | 'No',
+  refusedRevoked: 'Yes' | 'No',
+  criminalRecord: 'Yes' | 'No',
+  seenDoctor: 'Yes' | 'No',
+  treatmentDrugAlcohol: 'Yes' | 'No',
+  coverExplosivesPrecursors: 'Yes' | 'No',
+  explosivePrecursor: string,
+  storeAmmonium: string,
+  useAmmonium: string,
+  coverPoisons: 'Yes' | 'No',
+  poison: string,
+  useDnp: string,
+  storeDnp: string,
+  countersignatoryIdentityDocument: string,
+) {
   await pages.enterYourLicenceNumberRLPage.enterLicenceNumber(c.LICENCE_NUMBER);
   await pages.namePageNLPage.answerNameDetails(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
-  await answerAnyOtherNamesNL(pages);
-  await answerYourDetailsSectionNL(pages);
+  await answerAnyOtherNamesNL(pages, otherNames);
+  await answerYourDetailsSectionNL(pages, moreNationalities, sex);
   await answerAddressDetailsNL(pages);
   await pages.whatAreYourContactDetailsNLPage.whatAreYourContactDetailsEPP(c.CONTACT_PHONE_PRIMARY, c.CONTACT_EMAIL_PRIMARY);
-  await chooseIdentityDocumentAndUploadEvidenceNL(pages);
-  await answerOtherLicenceNL(pages);
-  await answerCriminalRecordNL(pages);
-  await answerMedicalQuestions(pages);
-  await doesYourLicenceNeedCoverEPNL(pages);
-  await doesYourLicenceNeedCoverRegulatedPoisonsNL(pages);
+  await chooseIdentityDocumentAndUploadEvidenceNL(pages, identityDocument);
+  await answerOtherLicenceNL(pages, firearmsLicence, shotgunLicence, refusedRevoked);
+  await answerCriminalRecordNL(pages, criminalRecord);
+  await answerMedicalQuestions(pages, seenDoctor, treatmentDrugAlcohol);
+  await doesYourLicenceNeedCoverEPNL(pages, coverExplosivesPrecursors, explosivePrecursor, storeAmmonium, useAmmonium);
+  await doesYourLicenceNeedCoverRegulatedPoisonsNL(pages, coverPoisons, poison, storeDnp, useDnp);
 
   if (completeSummary) {
-    await counterSignatoryDetailsNL(pages);
+    await counterSignatoryDetailsNL(pages, countersignatoryIdentityDocument);
     await pages.checkYourAnswerNewAppEppNLPage.newAppSummaryPage();
   }
 }
 
-async function fillAmendApplicationAnswers(pages: Pages) {
+async function fillAmendApplicationAnswers(
+  pages: Pages,
+  amendName: 'Yes' | 'No',
+  identityDocument: string,
+  amendHomeAddress: 'Yes' | 'No',
+  amendSubstance: 'Yes' | 'No',
+  amendExplosivesPrecursors: 'Yes' | 'No',
+  explosivePrecursor: string,
+  storeAmmonium: string,
+  useAmmonium: string,
+  amendPoisons: 'Yes' | 'No',
+  poison: string,
+  useDnp: string,
+  storeDnp: string,
+  countersignatoryIdentityDocument: string,
+) {
   await pages.licenceNumberPage.enterLicenceNumberToAmend(c.LICENCE_NUMBER);
   await pages.whatIsNameOnLicencePage.answerNameOnLicence(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
   await pages.dateOfBirthForLicencePage.answerDobLicence(c.DOB_DAY, c.DOB_MONTH, c.DOB_YEAR);
@@ -248,32 +288,74 @@ async function fillAmendApplicationAnswers(pages: Pages) {
     c.COUNTRY_UK,
   );
   await pages.whatAreYourContactDetailsAmendLicencePage.whatAreYourContactDetailsAmend(c.CONTACT_PHONE_SECONDARY, c.CONTACT_EMAIL_SECONDARY);
-  await doYouNeedToAmendNameOnLicence(pages);
-  await doYouNeedToAmendHomeAddressOnLicence(pages);
-  await highLevelChangeInSubstanceAmendLicence(pages);
-  await counterSignatoryDetailsAmendLicence(pages);
+  await doYouNeedToAmendNameOnLicence(pages, amendName, identityDocument);
+  await doYouNeedToAmendHomeAddressOnLicence(pages, amendHomeAddress);
+  await highLevelChangeInSubstanceAmendLicence(
+    pages,
+    amendSubstance,
+    amendExplosivesPrecursors,
+    explosivePrecursor,
+    storeAmmonium,
+    useAmmonium,
+    amendPoisons,
+    poison,
+    useDnp,
+    storeDnp,
+  );
+  await counterSignatoryDetailsAmendLicence(pages, countersignatoryIdentityDocument);
   await pages.checkYourAnswerAmendLicencePage.checkYourAnswers();
   await pages.declarationAmendLicencePage.answerDeclarationAmendLicence();
 }
 
-async function fillStolenReplacementAnswers(pages: Pages) {
-  await answerChangeInHomeAddress(pages);
-  await answerChangeInSubstances(pages);
-  await answerRegulatedEP(pages);
-  await answerRegulatedPoison(pages);
-  await replaceCounterSignatoryDetails(pages);
+async function visitReplacementApplication(
+  pages: Pages,
+  replacementReason: string,
+  theftReported: 'Yes' | 'No',
+  detailsChanged: 'Yes' | 'No',
+  amendName: 'Yes' | 'No',
+  identityDocument: string,
+) {
+  await pages.whatTypeOfApplicationPage.clickReplaceApplication();
+  await answerWhyDoYouNeedRepLicence(pages, replacementReason, theftReported);
+  await replaceCommonQuestions(pages, detailsChanged, amendName, identityDocument);
+}
+
+async function fillStolenReplacementAnswers(
+  pages: Pages,
+  amendHomeAddress: 'Yes' | 'No',
+  amendSubstance: 'Yes' | 'No',
+  amendExplosivesPrecursors: 'Yes' | 'No',
+  explosivePrecursor: string,
+  storeAmmonium: string,
+  useAmmonium: string,
+  amendPoisons: 'Yes' | 'No',
+  poison: string,
+  useDnp: string,
+  storeDnp: string,
+  countersignatoryIdentityDocument: string,
+) {
+  await answerChangeInHomeAddress(pages, amendHomeAddress);
+  await answerChangeInSubstances(pages, amendSubstance);
+  await answerRegulatedEP(pages, amendExplosivesPrecursors, explosivePrecursor, storeAmmonium, useAmmonium);
+  await answerRegulatedPoison(pages, amendPoisons, poison, storeDnp, useDnp);
+  await replaceCounterSignatoryDetails(pages, countersignatoryIdentityDocument);
   await pages.checkYourAnswersRepPage.replaceCheckYouAnswers();
 }
 
-async function fillDamagedReplacementAnswers(pages: Pages) {
-  await answerChangeInHomeAddress(pages);
-  await answerChangeInSubstances(pages);
-  await replaceCounterSignatoryDetails(pages);
+async function fillDamagedReplacementAnswers(
+  pages: Pages,
+  amendHomeAddress: 'Yes' | 'No',
+  amendSubstance: 'Yes' | 'No',
+  countersignatoryIdentityDocument: string,
+) {
+  await answerChangeInHomeAddress(pages, amendHomeAddress);
+  await answerChangeInSubstances(pages, amendSubstance);
+  await replaceCounterSignatoryDetails(pages, countersignatoryIdentityDocument);
   await pages.checkYourAnswersRepPage.replaceCheckYouAnswers();
 }
 
-async function answerAnyOtherNamesNL(pages: Pages) {
-  if (scenarioData.otherNames === c.YES) {
+async function answerAnyOtherNamesNL(pages: Pages, otherNames: 'Yes' | 'No') {
+  if (otherNames === c.YES) {
     await pages.namePageNLPage.answerYesToOtherNameQuestion();
     await pages.otherNamesPageNLPage.answerOtherNameDetails(
       c.OTHER_NAME_TITLE,
@@ -290,7 +372,11 @@ async function answerAnyOtherNamesNL(pages: Pages) {
   await pages.namePageNLPage.answerNoToOtherNameQuestion();
 }
 
-async function answerYourDetailsSectionNL(pages: Pages) {
+async function answerYourDetailsSectionNL(
+  pages: Pages,
+  moreNationalities: 'Yes' | 'No',
+  sex: 'Male' | 'Female' | 'X or other',
+) {
   await pages.yourDetailsPageNLPage.answerYourDetails(
     c.DOB_DAY,
     c.DOB_MONTH,
@@ -299,13 +385,13 @@ async function answerYourDetailsSectionNL(pages: Pages) {
     c.COUNTRY_UK,
     c.COUNTRY_UK,
   );
-  await basePage.chooseYesNoForNameFragment(pages.yourDetailsPageNLPage.page, 'more-nationalities', scenarioData.moreNationalities);
+  await basePage.chooseYesNoForNameFragment(pages.yourDetailsPageNLPage.page, 'more-nationalities', moreNationalities);
   await pages.yourDetailsPageNLPage.answerSexAndHeightQuestion(
-    scenarioData.sex,
+    sex,
     c.APPLICANT_HEIGHT_CM,
     c.APPLICANT_OCCUPATION,
   );
-  if (scenarioData.moreNationalities === c.YES) {
+  if (moreNationalities === c.YES) {
     await pages.otherNationalitiesEppNLPage.answerOtherNationalitiesQuestions(c.NATIONALITY_FRANCE);
   }
 }
@@ -340,14 +426,14 @@ async function answerAddressDetailsNL(pages: Pages) {
   await pages.uploadProofOfAddressEppNLPage.answerEPPAddressProofUpload(c.UPLOAD_EVIDENCE_FILE);
 }
 
-async function chooseIdentityDocumentAndUploadEvidenceNL(pages: Pages) {
-  if (scenarioData.identityDocument === 'British passport') {
+async function chooseIdentityDocumentAndUploadEvidenceNL(pages: Pages, identityDocument: string) {
+  if (identityDocument === 'British passport') {
     await pages.whichIdentityDocUseEppNLPage.answerIdentityDocBritishPassport(c.IDENTITY_PASSPORT_UK_NUMBER);
     await pages.uploadBritishPassportEppNLPage.uploadBritishPassportEpp(c.UPLOAD_EVIDENCE_FILE);
     return;
   }
 
-  if (scenarioData.identityDocument.includes('Passport from the EU')) {
+  if (identityDocument.includes('Passport from the EU')) {
     await pages.whichIdentityDocUseEppNLPage.answerIdentityDocEU(c.IDENTITY_PASSPORT_EU_NUMBER);
     await pages.uploadEUPassportEvidenceEppNLPage.uploadEUPassportEvidenceEpp(c.UPLOAD_EVIDENCE_FILE);
     await pages.uploadCertificateOfConductEppNLPage.uploadCertificateConductEpp(c.UPLOAD_EVIDENCE_FILE);
@@ -358,13 +444,18 @@ async function chooseIdentityDocumentAndUploadEvidenceNL(pages: Pages) {
   await pages.uploadUKDrivingLicenceEvidenceEppNLPage.uploadUKDrivingLicenceEpp(c.UPLOAD_EVIDENCE_FILE);
 }
 
-async function answerOtherLicenceNL(pages: Pages) {
-  await pages.otherLicencesEppNLPage.selectOtherLicences('firearms', scenarioData.firearmsLicence);
-  await pages.otherLicencesEppNLPage.selectOtherLicences('shotgun', scenarioData.shotgunLicence);
-  await pages.otherLicencesEppNLPage.selectOtherLicences('refused', scenarioData.refusedRevoked);
+async function answerOtherLicenceNL(
+  pages: Pages,
+  firearmsLicence: 'Yes' | 'No',
+  shotgunLicence: 'Yes' | 'No',
+  refusedRevoked: 'Yes' | 'No',
+) {
+  await pages.otherLicencesEppNLPage.selectOtherLicences('firearms', firearmsLicence);
+  await pages.otherLicencesEppNLPage.selectOtherLicences('shotgun', shotgunLicence);
+  await pages.otherLicencesEppNLPage.selectOtherLicences('refused', refusedRevoked);
   await basePage.clickContinueOn(pages.otherLicencesEppNLPage.page);
 
-  if (scenarioData.refusedRevoked === c.YES) {
+  if (refusedRevoked === c.YES) {
     await pages.addRefusedRevokedLicenceEppNLPage.reasonAndDateFirearmRefused(
       c.REFUSED_REASON,
       c.REFUSED_FIREARM_DATE_DAY,
@@ -382,8 +473,8 @@ async function answerOtherLicenceNL(pages: Pages) {
   }
 }
 
-async function answerCriminalRecordNL(pages: Pages) {
-  if (scenarioData.criminalRecord === c.YES) {
+async function answerCriminalRecordNL(pages: Pages, criminalRecord: 'Yes' | 'No') {
+  if (criminalRecord === c.YES) {
     await pages.criminalRecordWarningsEppNLPage.answerYesCriminalQuestions();
     await pages.addCriminalRecordEntryEppNLPage.answerCriminalRecordEntry(
       c.OFFENCE_NAME,
@@ -407,18 +498,22 @@ async function answerCriminalRecordNL(pages: Pages) {
   await pages.criminalRecordWarningsEppNLPage.answerNoCriminalQuestions();
 }
 
-async function answerMedicalQuestions(pages: Pages) {
+async function answerMedicalQuestions(
+  pages: Pages,
+  seenDoctor: 'Yes' | 'No',
+  treatmentDrugAlcohol: 'Yes' | 'No',
+) {
   await pages.medicalDeclarationEppNLPage.MedicalDeclareEpp();
   await pages.yourMedicalHistoryEppNLPage.selectMedicalAdviceAndReceivedTreatment(
     'has-seen-doctor',
-    scenarioData.seenDoctor,
+    seenDoctor,
   );
   await pages.yourMedicalHistoryEppNLPage.selectMedicalAdviceAndReceivedTreatment(
     'received-treatment',
-    scenarioData.treatmentDrugAlcohol,
+    treatmentDrugAlcohol,
   );
   await basePage.clickContinueOn(pages.yourMedicalHistoryEppNLPage.page);
-  if (scenarioData.treatmentDrugAlcohol === c.YES) {
+  if (treatmentDrugAlcohol === c.YES) {
     await pages.uploadMedicalFormEppNLPage.uploadMedicalFormEpp(c.UPLOAD_EVIDENCE_FILE);
   }
   await pages.doctorContactDetailsEppNLPage.answerDoctorContactDetails(
@@ -432,28 +527,34 @@ async function answerMedicalQuestions(pages: Pages) {
   );
 }
 
-async function doesYourLicenceNeedCoverEPNL(pages: Pages) {
-  await pages.regulatedEpNLPage.selectRegulatedEPRadioButton(scenarioData.coverExplosivesPrecursors);
-  if (scenarioData.coverExplosivesPrecursors === c.YES) {
-    await pages.explosivesPrecursorsAmendLicencePage.selectPrecursorFromList(scenarioData.explosivePrecursor);
-    await answerCoverLicenceDetailsExPreNL(pages);
+async function doesYourLicenceNeedCoverEPNL(
+  pages: Pages,
+  coverExplosivesPrecursors: 'Yes' | 'No',
+  explosivePrecursor: string,
+  storeAmmonium: string,
+  useAmmonium: string,
+) {
+  await pages.regulatedEpNLPage.selectRegulatedEPRadioButton(coverExplosivesPrecursors);
+  if (coverExplosivesPrecursors === c.YES) {
+    await pages.explosivesPrecursorsAmendLicencePage.selectPrecursorFromList(explosivePrecursor);
+    await answerCoverLicenceDetailsExPreNL(pages, storeAmmonium, useAmmonium);
   }
 }
 
-async function answerCoverLicenceDetailsExPreNL(pages: Pages) {
+async function answerCoverLicenceDetailsExPreNL(pages: Pages, storeAmmonium: string, useAmmonium: string) {
   await pages.ammoniumNitrateOrAbove16NitrogenNLPage.answerAmmoniumNitrate(
     c.PRECURSOR_REASON,
     c.PRECURSOR_AMOUNT,
     c.PRECURSOR_AMOUNT_UNIT,
     c.PRECURSOR_CONCENTRATION,
   );
-  if (scenarioData.storeAmmonium === 'Home address') {
+  if (storeAmmonium === 'Home address') {
     await pages.ammoniumNitrateOrAbove16NitrogenNLPage.storeInUkAddress();
   } else {
     await pages.ammoniumNitrateOrAbove16NitrogenNLPage.storeInOtherAddress(c.PRECURSOR_STORE_OTHER_ADDRESS);
   }
 
-  if (scenarioData.useAmmonium === 'Home address') {
+  if (useAmmonium === 'Home address') {
     await pages.ammoniumNitrateOrAbove16NitrogenNLPage.useUkAddress();
   } else {
     await pages.ammoniumNitrateOrAbove16NitrogenNLPage.useOtherAddress(c.PRECURSOR_USE_OTHER_ADDRESS);
@@ -463,15 +564,21 @@ async function answerCoverLicenceDetailsExPreNL(pages: Pages) {
   await pages.explosivesPrecursorSummaryNLPage.explosiveAndPrecursorsSummary();
 }
 
-async function doesYourLicenceNeedCoverRegulatedPoisonsNL(pages: Pages) {
-  await pages.regulatedPoisonsEppNLPage.selectRegulatedPoisonRadioButton(scenarioData.coverPoisons);
-  if (scenarioData.coverPoisons === c.YES) {
-    await pages.poisonsAmendLicencePage.selectPoisonFromList(scenarioData.poison);
-    await answerCoverLicenceDetailsForPoisonNL(pages);
+async function doesYourLicenceNeedCoverRegulatedPoisonsNL(
+  pages: Pages,
+  coverPoisons: 'Yes' | 'No',
+  poison: string,
+  storeDnp: string,
+  useDnp: string,
+) {
+  await pages.regulatedPoisonsEppNLPage.selectRegulatedPoisonRadioButton(coverPoisons);
+  if (coverPoisons === c.YES) {
+    await pages.poisonsAmendLicencePage.selectPoisonFromList(poison);
+    await answerCoverLicenceDetailsForPoisonNL(pages, storeDnp, useDnp);
   }
 }
 
-async function answerCoverLicenceDetailsForPoisonNL(pages: Pages) {
+async function answerCoverLicenceDetailsForPoisonNL(pages: Pages, storeDnp: string, useDnp: string) {
   await pages.dNPPoisonEppNLPage.answerDNP(
     c.POISON_REASON,
     c.POISON_AMOUNT,
@@ -480,13 +587,13 @@ async function answerCoverLicenceDetailsForPoisonNL(pages: Pages) {
     c.POISON_CONCENTRATION,
   );
 
-  if (scenarioData.storeDnp === 'Home address') {
+  if (storeDnp === 'Home address') {
     await pages.dNPPoisonEppNLPage.storePoisonInUkAddress();
   } else {
     await pages.dNPPoisonEppNLPage.storePoisonInOtherAddress(c.POISON_STORE_OTHER_ADDRESS);
   }
 
-  if (scenarioData.useDnp === 'Home address') {
+  if (useDnp === 'Home address') {
     await pages.dNPPoisonEppNLPage.usePoisonUkAddress();
   } else {
     await pages.dNPPoisonEppNLPage.usePoisonOtherAddress(c.POISON_USE_OTHER_ADDRESS);
@@ -496,7 +603,7 @@ async function answerCoverLicenceDetailsForPoisonNL(pages: Pages) {
   await pages.poisonsOnLicenceSummaryNLPage.PoisonOnLicenceSummary();
 }
 
-async function counterSignatoryDetailsNL(pages: Pages) {
+async function counterSignatoryDetailsNL(pages: Pages, countersignatoryIdentityDocument: string) {
   await pages.counterDetailsEppNLPage.answerCounterSignatoryDetails(
     c.TITLE_MR,
     c.COUNTERSIGNATORY_FIRST_NAME,
@@ -518,42 +625,53 @@ async function counterSignatoryDetailsNL(pages: Pages) {
   );
 
   await pages.counterSignatoryIdentityDocumentsEppNLPage.selectCounterSignatoryIdentityDocument(
-    scenarioData.countersignatoryIdentityDocument,
+    countersignatoryIdentityDocument,
     c.IDENTITY_PASSPORT_UK_NUMBER,
     c.IDENTITY_PASSPORT_EU_NUMBER,
     c.IDENTITY_UK_DRIVING_LICENCE_NUMBER,
   );
 }
 
-async function highLevelChangeInSubstanceAmendLicence(pages: Pages) {
-  const amendSubstance = await pages.changeInSubstanceAmendLicencePage.answerNeedToAmendSubstance(scenarioData.amendSubstance);
-  if (!amendSubstance) {
+async function highLevelChangeInSubstanceAmendLicence(
+  pages: Pages,
+  amendSubstance: 'Yes' | 'No',
+  amendExplosivesPrecursors: 'Yes' | 'No',
+  explosivePrecursor: string,
+  storeAmmonium: string,
+  useAmmonium: string,
+  amendPoisons: 'Yes' | 'No',
+  poison: string,
+  useDnp: string,
+  storeDnp: string,
+) {
+  const shouldAmendSubstance = await pages.changeInSubstanceAmendLicencePage.answerNeedToAmendSubstance(amendSubstance);
+  if (!shouldAmendSubstance) {
     return;
   }
 
-  const amendExplosivePrecursors = await pages.regulatedExplosivesPrecursorsPage.answerNeedToAmendExplosivePrecursors(
-    scenarioData.amendExplosivesPrecursors,
+  const shouldAmendExplosivePrecursors = await pages.regulatedExplosivesPrecursorsPage.answerNeedToAmendExplosivePrecursors(
+    amendExplosivesPrecursors,
   );
-  if (amendExplosivePrecursors) {
-    await pages.explosivesPrecursorsAmendLicencePage.selectPrecursorFromList(scenarioData.explosivePrecursor);
-    await answerCoverLicenceDetailsExPreNL(pages);
+  if (shouldAmendExplosivePrecursors) {
+    await pages.explosivesPrecursorsAmendLicencePage.selectPrecursorFromList(explosivePrecursor);
+    await answerCoverLicenceDetailsExPreNL(pages, storeAmmonium, useAmmonium);
   }
 
-  const amendPoisons = await pages.regulatedPoisonsAmendLicencePage.answerNeedToAmendPoison(scenarioData.amendPoisons);
-  if (amendPoisons) {
-    await pages.poisonsAmendLicencePage.selectPoisonFromList(scenarioData.poison);
-    await answerCoverLicenceDetailsForPoisonNL(pages);
+  const shouldAmendPoisons = await pages.regulatedPoisonsAmendLicencePage.answerNeedToAmendPoison(amendPoisons);
+  if (shouldAmendPoisons) {
+    await pages.poisonsAmendLicencePage.selectPoisonFromList(poison);
+    await answerCoverLicenceDetailsForPoisonNL(pages, storeDnp, useDnp);
   }
 }
 
-async function chooseIdentityDocumentAndUploadEvidenceAmendLicence(pages: Pages) {
-  if (scenarioData.identityDocument === 'British passport') {
+async function chooseIdentityDocumentAndUploadEvidenceAmendLicence(pages: Pages, identityDocument: string) {
+  if (identityDocument === 'British passport') {
     await pages.whichIdentityDocUseEppNLPage.answerIdentityDocBritishPassport(c.IDENTITY_PASSPORT_UK_NUMBER);
     await pages.uploadBritishPassportEppNLPage.uploadBritishPassportEpp(c.UPLOAD_EVIDENCE_FILE);
     return;
   }
 
-  if (scenarioData.identityDocument.includes('Passport from the EU')) {
+  if (identityDocument.includes('Passport from the EU')) {
     await pages.whichIdentityDocUseEppNLPage.answerIdentityDocEU(c.IDENTITY_PASSPORT_EU_NUMBER);
     await pages.uploadEUPassportEvidenceEppNLPage.uploadEUPassportEvidenceEpp(c.UPLOAD_EVIDENCE_FILE);
     await pages.uploadCertificateOfConductEppNLPage.uploadCertificateConductEpp(c.UPLOAD_EVIDENCE_FILE);
@@ -564,7 +682,7 @@ async function chooseIdentityDocumentAndUploadEvidenceAmendLicence(pages: Pages)
   await pages.uploadUKDrivingLicenceEvidenceEppNLPage.uploadUKDrivingLicenceEpp(c.UPLOAD_EVIDENCE_FILE);
 }
 
-async function counterSignatoryDetailsAmendLicence(pages: Pages) {
+async function counterSignatoryDetailsAmendLicence(pages: Pages, countersignatoryIdentityDocument: string) {
   await pages.counterDetailsAmendLicencePage.answerCounterSignatoryDetailsAmendLicence(
     c.TITLE_MR,
     c.COUNTERSIGNATORY_FIRST_NAME,
@@ -585,15 +703,15 @@ async function counterSignatoryDetailsAmendLicence(pages: Pages) {
     c.CONTACT_EMAIL_COUNTERSIGNATORY,
   );
   await pages.counterSignatoryIdentityDocumentsAmendLicencePage.selectCounterSignatoryIdentityDocument(
-    scenarioData.countersignatoryIdentityDocument,
+    countersignatoryIdentityDocument,
     c.IDENTITY_PASSPORT_UK_NUMBER,
     c.IDENTITY_PASSPORT_EU_NUMBER,
     c.IDENTITY_UK_DRIVING_LICENCE_NUMBER,
   );
 }
 
-async function doYouNeedToAmendNameOnLicence(pages: Pages) {
-  if (scenarioData.amendName === c.YES) {
+async function doYouNeedToAmendNameOnLicence(pages: Pages, amendName: 'Yes' | 'No', identityDocument: string) {
+  if (amendName === c.YES) {
     await pages.amendLicenceDetailsPage.answerYesAmendLicenceDetails(c.YES);
     await pages.whatIsYourNewNameAmendLicencePage.answerYourNewName(
       c.TITLE_MR,
@@ -604,14 +722,14 @@ async function doYouNeedToAmendNameOnLicence(pages: Pages) {
       c.NEW_NAME_DATE_MONTH,
       c.NEW_NAME_DATE_YEAR,
     );
-    await chooseIdentityDocumentAndUploadEvidenceAmendLicence(pages);
+    await chooseIdentityDocumentAndUploadEvidenceAmendLicence(pages, identityDocument);
     return;
   }
   await pages.amendLicenceDetailsPage.answerNoAmendLicenceDetails(c.NO);
 }
 
-async function doYouNeedToAmendHomeAddressOnLicence(pages: Pages) {
-  if (scenarioData.amendHomeAddress === c.YES) {
+async function doYouNeedToAmendHomeAddressOnLicence(pages: Pages, amendHomeAddress: 'Yes' | 'No') {
+  if (amendHomeAddress === c.YES) {
     await pages.changeInHomeAddressAmendLicencePage.answerYesAmendHomeAddressOnLicence(c.YES);
     await pages.whatIsYourNewAddressAmendLicencePage.answerNewAddress(
       c.NEW_ADDRESS_LINE_1,
@@ -630,7 +748,12 @@ async function doYouNeedToAmendHomeAddressOnLicence(pages: Pages) {
   await pages.changeInHomeAddressAmendLicencePage.answerNoAmendHomeAddressOnLicence(c.NO);
 }
 
-async function replaceCommonQuestions(pages: Pages) {
+async function replaceCommonQuestions(
+  pages: Pages,
+  detailsChanged: 'Yes' | 'No',
+  amendName: 'Yes' | 'No',
+  identityDocument: string,
+) {
   await pages.enterYourLicenceNumberRepPage.answerLicenceNumber(c.LICENCE_NUMBER);
   await pages.whatIsYourNameOnTheLicenceRepPage.answerNameOnLicence(
     c.TITLE_MR,
@@ -648,10 +771,10 @@ async function replaceCommonQuestions(pages: Pages) {
     c.COUNTRY_UK,
   );
   await pages.whatAreYourContactDetailsRepPage.answerContactDetails(c.CONTACT_PHONE_PRIMARY, c.CONTACT_EMAIL_PRIMARY);
-  await answerDetailsChangedSinceIssued(pages);
+  await answerDetailsChangedSinceIssued(pages, detailsChanged, amendName, identityDocument);
 }
 
-async function replaceCounterSignatoryDetails(pages: Pages) {
+async function replaceCounterSignatoryDetails(pages: Pages, countersignatoryIdentityDocument: string) {
   await pages.counterSignatoryDetailsRepPage.answerCounterSignatoryDetails(
     c.TITLE_MR,
     c.COUNTERSIGNATORY_FIRST_NAME,
@@ -672,28 +795,28 @@ async function replaceCounterSignatoryDetails(pages: Pages) {
     c.CONTACT_EMAIL_COUNTERSIGNATORY,
   );
   await pages.counterSignatoryIdentityDocumentRepPage.selectCounterSignatoryIdentityDocument(
-    scenarioData.countersignatoryIdentityDocument,
+    countersignatoryIdentityDocument,
     c.IDENTITY_PASSPORT_UK_NUMBER,
     c.IDENTITY_PASSPORT_EU_NUMBER,
     c.IDENTITY_UK_DRIVING_LICENCE_NUMBER,
   );
 }
 
-async function answerWhyDoYouNeedRepLicence(pages: Pages) {
-  if (scenarioData.replacementReason === 'Licence was stolen') {
+async function answerWhyDoYouNeedRepLicence(pages: Pages, replacementReason: string, theftReported: 'Yes' | 'No') {
+  if (replacementReason === 'Licence was stolen') {
     await pages.whyDoYouNeedReplacementLicenceRepPage.licenceWasStolen();
-    await answerHaveYouReportedTheTheft(pages);
-  } else if (scenarioData.replacementReason === 'Licence is lost') {
+    await answerHaveYouReportedTheTheft(pages, theftReported);
+  } else if (replacementReason === 'Licence is lost') {
     await pages.whyDoYouNeedReplacementLicenceRepPage.licenceIsLost();
-  } else if (scenarioData.replacementReason === 'Licence is damaged') {
+  } else if (replacementReason === 'Licence is damaged') {
     await pages.whyDoYouNeedReplacementLicenceRepPage.licenceIsDamaged();
   } else {
     await pages.whyDoYouNeedReplacementLicenceRepPage.licenceIsDestroyed();
   }
 }
 
-async function answerHaveYouReportedTheTheft(pages: Pages) {
-  if (scenarioData.theftReported === c.YES) {
+async function answerHaveYouReportedTheTheft(pages: Pages, theftReported: 'Yes' | 'No') {
+  if (theftReported === c.YES) {
     await pages.haveYouReportedTheTheftRepPage.answerYesReportedTheft(c.YES);
     await pages.crimeReportDetailsRepPage.answerCrimeDetails(c.CRIME_POLICE_FORCE, c.CRIME_NUMBER);
     return;
@@ -701,17 +824,22 @@ async function answerHaveYouReportedTheTheft(pages: Pages) {
   await pages.haveYouReportedTheTheftRepPage.answerNoReportedTheft(c.NO);
 }
 
-async function answerDetailsChangedSinceIssued(pages: Pages) {
-  if (scenarioData.detailsChanged === c.YES) {
+async function answerDetailsChangedSinceIssued(
+  pages: Pages,
+  detailsChanged: 'Yes' | 'No',
+  amendName: 'Yes' | 'No',
+  identityDocument: string,
+) {
+  if (detailsChanged === c.YES) {
     await pages.haveAnyOfYourDetailsChangedRepPage.answerYesHaveDetailsChanged(c.YES);
-    await answerAmendLicenceDetails(pages);
+    await answerAmendLicenceDetails(pages, amendName, identityDocument);
     return;
   }
   await pages.haveAnyOfYourDetailsChangedRepPage.answerNoHaveDetailsChanged(c.NO);
 }
 
-async function answerAmendLicenceDetails(pages: Pages) {
-  if (scenarioData.amendName === c.YES) {
+async function answerAmendLicenceDetails(pages: Pages, amendName: 'Yes' | 'No', identityDocument: string) {
+  if (amendName === c.YES) {
     await pages.amendLicenceDetailsRepPage.answerYesLicenceDetails(c.YES);
     await pages.whatIsYourNewNameRepPage.answerNameOnLicence(
       c.TITLE_MR,
@@ -722,20 +850,20 @@ async function answerAmendLicenceDetails(pages: Pages) {
       c.NEW_NAME_DATE_MONTH,
       c.NEW_NAME_DATE_YEAR,
     );
-    await answerIdentityDocumentRep(pages);
+    await answerIdentityDocumentRep(pages, identityDocument);
     return;
   }
   await pages.amendLicenceDetailsRepPage.answerNoLicenceDetails(c.NO);
 }
 
-async function answerIdentityDocumentRep(pages: Pages) {
-  if (scenarioData.identityDocument === 'British passport') {
+async function answerIdentityDocumentRep(pages: Pages, identityDocument: string) {
+  if (identityDocument === 'British passport') {
     await pages.whichIdentityDocumentDoYouUseRepPage.answerIdentityDocBritishPassport(c.IDENTITY_PASSPORT_UK_NUMBER);
     await pages.uploadBritishPassportRepPage.answerBritishPassport(c.UPLOAD_EVIDENCE_FILE);
     return;
   }
 
-  if (scenarioData.identityDocument.includes('Passport from the EU')) {
+  if (identityDocument.includes('Passport from the EU')) {
     await pages.whichIdentityDocumentDoYouUseRepPage.answerIdentityDocEU(c.IDENTITY_PASSPORT_EU_NUMBER);
     await pages.uploadPassportRepPage.answerEUPassport(c.UPLOAD_EVIDENCE_FILE);
     await pages.uploadCertificateOfGoodConductRepPage.answerCertificateOfGoodConduct(c.UPLOAD_EVIDENCE_FILE);
@@ -746,8 +874,8 @@ async function answerIdentityDocumentRep(pages: Pages) {
   await pages.uploadUKDrivingLicenceRepPage.answerUKDrivingLicence(c.UPLOAD_EVIDENCE_FILE);
 }
 
-async function answerChangeInHomeAddress(pages: Pages) {
-  if (scenarioData.amendHomeAddress === c.YES) {
+async function answerChangeInHomeAddress(pages: Pages, amendHomeAddress: 'Yes' | 'No') {
+  if (amendHomeAddress === c.YES) {
     await pages.changeInHomeAddressRepPage.answerYesChangeInHomeAddress(c.YES);
     await pages.whatIsYourNewAddressRepPage.answerNewAddress(
       c.NEW_ADDRESS_LINE_1,
@@ -766,38 +894,44 @@ async function answerChangeInHomeAddress(pages: Pages) {
   await pages.changeInHomeAddressRepPage.answerNoChangeInHomeAddress(c.NO);
 }
 
-async function answerChangeInSubstances(pages: Pages) {
-  if (scenarioData.amendSubstance === c.YES) {
+async function answerChangeInSubstances(pages: Pages, amendSubstance: 'Yes' | 'No') {
+  if (amendSubstance === c.YES) {
     await pages.changeInSubstancesRepPage.answerYesChangeInSubstances(c.YES);
     return;
   }
   await pages.changeInSubstancesRepPage.answerNoChangeInSubstances(c.NO);
 }
 
-async function answerRegulatedEP(pages: Pages) {
-  if (scenarioData.amendExplosivesPrecursors === c.YES) {
+async function answerRegulatedEP(
+  pages: Pages,
+  amendExplosivesPrecursors: 'Yes' | 'No',
+  explosivePrecursor: string,
+  storeAmmonium: string,
+  useAmmonium: string,
+) {
+  if (amendExplosivesPrecursors === c.YES) {
     await pages.amendEPOnLicenceRepPage.answerYesAmendEPRep(c.YES);
-    await pages.explosivesPrecursorsAmendLicencePage.selectPrecursorFromList(scenarioData.explosivePrecursor);
-    await explosivePrecursorDetailsRep(pages);
+    await pages.explosivesPrecursorsAmendLicencePage.selectPrecursorFromList(explosivePrecursor);
+    await explosivePrecursorDetailsRep(pages, storeAmmonium, useAmmonium);
     return;
   }
   await pages.amendEPOnLicenceRepPage.answerNoAmendEPRep(c.NO);
 }
 
-async function explosivePrecursorDetailsRep(pages: Pages) {
+async function explosivePrecursorDetailsRep(pages: Pages, storeAmmonium: string, useAmmonium: string) {
   await pages.ePDetailsRepPage.answerAmmoniumNitrate(
     c.PRECURSOR_REASON,
     c.PRECURSOR_AMOUNT,
     c.PRECURSOR_AMOUNT_UNIT,
     c.PRECURSOR_CONCENTRATION,
   );
-  if (scenarioData.storeAmmonium === 'Home address') {
+  if (storeAmmonium === 'Home address') {
     await pages.ePDetailsRepPage.storeInUkAddress();
   } else {
     await pages.ePDetailsRepPage.storeInOtherAddress(c.PRECURSOR_STORE_OTHER_ADDRESS);
   }
 
-  if (scenarioData.useAmmonium === 'Home address') {
+  if (useAmmonium === 'Home address') {
     await pages.ePDetailsRepPage.useUkAddress();
   } else {
     await pages.ePDetailsRepPage.useOtherAddress(c.PRECURSOR_USE_OTHER_ADDRESS);
@@ -807,17 +941,23 @@ async function explosivePrecursorDetailsRep(pages: Pages) {
   await basePage.clickContinueOn(pages.explosivesPrecursorsSummaryRepPage.page);
 }
 
-async function answerRegulatedPoison(pages: Pages) {
-  if (scenarioData.amendPoisons === c.YES) {
+async function answerRegulatedPoison(
+  pages: Pages,
+  amendPoisons: 'Yes' | 'No',
+  poison: string,
+  storeDnp: string,
+  useDnp: string,
+) {
+  if (amendPoisons === c.YES) {
     await pages.regulatedPoisonsRepPage.answerYesRegulatedPoison(c.YES);
-    await pages.poisonsAmendLicencePage.selectPoisonFromList(scenarioData.poison);
-    await poisonDetailsReplace(pages);
+    await pages.poisonsAmendLicencePage.selectPoisonFromList(poison);
+    await poisonDetailsReplace(pages, storeDnp, useDnp);
     return;
   }
   await pages.regulatedPoisonsRepPage.answerNoRegulatedPoison(c.NO);
 }
 
-async function poisonDetailsReplace(pages: Pages) {
+async function poisonDetailsReplace(pages: Pages, storeDnp: string, useDnp: string) {
   await pages.poisonDetailsRepPage.answerDNP(
     c.POISON_REASON,
     c.POISON_AMOUNT,
@@ -826,13 +966,13 @@ async function poisonDetailsReplace(pages: Pages) {
     c.POISON_CONCENTRATION,
   );
 
-  if (scenarioData.storeDnp === 'Home address') {
+  if (storeDnp === 'Home address') {
     await pages.poisonDetailsRepPage.storeInUkAddress();
   } else {
     await pages.poisonDetailsRepPage.storeInOtherAddress(c.POISON_STORE_OTHER_ADDRESS);
   }
 
-  if (scenarioData.useDnp === 'Home address') {
+  if (useDnp === 'Home address') {
     await pages.poisonDetailsRepPage.useUkAddress();
   } else {
     await pages.poisonDetailsRepPage.useOtherAddress(c.POISON_USE_OTHER_ADDRESS);
