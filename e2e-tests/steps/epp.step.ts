@@ -13,20 +13,15 @@ let scenarioData: EppScenarioData;
 //********************************************************************  Journey Test start from here ***********************************************************************//
 //**************************************************************************************************************************************************************************//
 
-Given('Test data has been created for {string} scenarios', async ({ }, product: string) => {
-  if (product !== 'EPP') {
-    throw new Error(`Unsupported product data setup: ${product}`);
-  }
-});
-
-Given('I selected the data for scenario {string} - {string}', async ({ }, scenarioId: string, _description: string) => {
-  scenarioData = getEppScenarioData(scenarioId);
-});
-
-When('I visit the EPP page and access application link', async ({ pages }) => {
+Given('I visit the EPP page', async ({ pages }) => {
   await pages.homePageEppPage.openEPPPage();
   const title = await pages.whatTypeOfApplicationPage.expectedPageTitle();
   await expect(pages.whatTypeOfApplicationPage.page).toHaveTitle(title + ' – GOV.UK');
+});
+
+When('I fill out my answers to the EPP questionnaire for {string}', async ({ pages }, description: string) => {
+  const { scenarioId, questionnaire } = getEppQuestionnaire(description);
+  scenarioData = getEppScenarioData(scenarioId);
 
   switch (scenarioData.applicationType) {
     case 'Apply for a new licence':
@@ -38,185 +33,69 @@ When('I visit the EPP page and access application link', async ({ pages }) => {
     case 'Renew a licence':
       await pages.whatTypeOfApplicationPage.clickRenewApplication();
       break;
-    default:
+    case 'Replace a licence':
       await pages.whatTypeOfApplicationPage.clickReplaceApplication();
       await answerWhyDoYouNeedRepLicence(pages);
       await replaceCommonQuestions(pages);
       break;
-  }
-});
-
-When('I fill out my answers for new application form', async ({ pages }) => {
-  switch (scenarioData.applicationType) {
-    case 'Apply for a new licence':
-      await pages.namePageNLPage.answerNameDetails(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
-      await answerAnyOtherNamesNL(pages);
-      await answerYourDetailsSectionNL(pages);
-      await answerAddressDetailsNL(pages);
-      await pages.whatAreYourContactDetailsNLPage.whatAreYourContactDetailsEPP(c.CONTACT_PHONE_PRIMARY, c.CONTACT_EMAIL_PRIMARY);
-      await chooseIdentityDocumentAndUploadEvidenceNL(pages);
-      await answerOtherLicenceNL(pages);
-      await answerCriminalRecordNL(pages);
-      await answerMedicalQuestions(pages);
-      await doesYourLicenceNeedCoverEPNL(pages);
-      await doesYourLicenceNeedCoverRegulatedPoisonsNL(pages);
-      await counterSignatoryDetailsNL(pages);
-      await pages.checkYourAnswerNewAppEppNLPage.newAppSummaryPage();
-      break;
     default:
-      throw new Error(`Invalid journey for this step: ${scenarioData.applicationType}`);
+      throw new Error(`Invalid EPP application type: ${scenarioData.applicationType}`);
   }
-});
 
-When('I fill out my answers for new application form e2e', async ({ pages }) => {
-  switch (scenarioData.applicationType) {
-    case 'Apply for a new licence':
-      await pages.namePageNLPage.answerNameDetails(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
-      await answerAnyOtherNamesNL(pages);
-      await answerYourDetailsSectionNL(pages);
-      await answerAddressDetailsNL(pages);
-      await pages.whatAreYourContactDetailsNLPage.whatAreYourContactDetailsEPP(c.CONTACT_PHONE_PRIMARY, c.CONTACT_EMAIL_PRIMARY);
-      await chooseIdentityDocumentAndUploadEvidenceNL(pages);
-      await answerOtherLicenceNL(pages);
-      await answerCriminalRecordNL(pages);
-      await answerMedicalQuestions(pages);
-      await doesYourLicenceNeedCoverEPNL(pages);
-      await doesYourLicenceNeedCoverRegulatedPoisonsNL(pages);
-      await counterSignatoryDetailsNL(pages);
-      await pages.checkYourAnswerNewAppEppNLPage.newAppSummaryPage();
+
+  switch (questionnaire) {
+    case 'new-no':
+      await fillNewApplicationAnswers(pages, false);
+      break;
+    case 'new':
+      await fillNewApplicationAnswers(pages, true);
+      break;
+    case 'new-payment':
+      await fillNewApplicationAnswers(pages, true);
       await pages.newAppDeclarationEppNLPage.clickCheckBoxNewApp();
       break;
-    default:
-      throw new Error(`Invalid journey for this step: ${scenarioData.applicationType}`);
-  }
-});
-
-When('I complete new application form with all answers set to no and submit the form', async ({ pages }) => {
-  switch (scenarioData.applicationType) {
-    case 'Apply for a new licence':
-      await pages.namePageNLPage.answerNameDetails(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
-      await answerAnyOtherNamesNL(pages);
-      await answerYourDetailsSectionNL(pages);
-      await answerAddressDetailsNL(pages);
-      await pages.whatAreYourContactDetailsNLPage.whatAreYourContactDetailsEPP(c.CONTACT_PHONE_PRIMARY, c.CONTACT_EMAIL_PRIMARY);
-      await chooseIdentityDocumentAndUploadEvidenceNL(pages);
-      await answerOtherLicenceNL(pages);
-      await answerCriminalRecordNL(pages);
-      await answerMedicalQuestions(pages);
-      await doesYourLicenceNeedCoverEPNL(pages);
-      await doesYourLicenceNeedCoverRegulatedPoisonsNL(pages);
+    case 'renew':
+      await fillRenewApplicationAnswers(pages, true);
       break;
-    default:
-      throw new Error(`Invalid journey for this step: ${scenarioData.applicationType}`);
-  }
-});
-
-When('I complete renew application form with all answers set to no and submit the form', async ({ pages }) => {
-  switch (scenarioData.applicationType) {
-    case 'Renew a licence':
-      await pages.enterYourLicenceNumberRLPage.enterLicenceNumber(c.LICENCE_NUMBER);
-      await pages.namePageNLPage.answerNameDetails(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
-      await answerAnyOtherNamesNL(pages);
-      await answerYourDetailsSectionNL(pages);
-      await answerAddressDetailsNL(pages);
-      await pages.whatAreYourContactDetailsNLPage.whatAreYourContactDetailsEPP(c.CONTACT_PHONE_PRIMARY, c.CONTACT_EMAIL_PRIMARY);
-      await chooseIdentityDocumentAndUploadEvidenceNL(pages);
-      await answerOtherLicenceNL(pages);
-      await answerCriminalRecordNL(pages);
-      await answerMedicalQuestions(pages);
-      await doesYourLicenceNeedCoverEPNL(pages);
-      await doesYourLicenceNeedCoverRegulatedPoisonsNL(pages);
+    case 'renew-no':
+      await fillRenewApplicationAnswers(pages, false);
       break;
-    default:
-      throw new Error(`Invalid journey for this step: ${scenarioData.applicationType}`);
-  }
-});
-
-When('I fill out my answers for renew application form', async ({ pages }) => {
-  switch (scenarioData.applicationType) {
-    case 'Renew a licence':
-      await pages.enterYourLicenceNumberRLPage.enterLicenceNumber(c.LICENCE_NUMBER);
-      await pages.namePageNLPage.answerNameDetails(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
-      await answerAnyOtherNamesNL(pages);
-      await answerYourDetailsSectionNL(pages);
-      await answerAddressDetailsNL(pages);
-      await pages.whatAreYourContactDetailsNLPage.whatAreYourContactDetailsEPP(c.CONTACT_PHONE_PRIMARY, c.CONTACT_EMAIL_PRIMARY);
-      await chooseIdentityDocumentAndUploadEvidenceNL(pages);
-      await answerOtherLicenceNL(pages);
-      await answerCriminalRecordNL(pages);
-      await answerMedicalQuestions(pages);
-      await doesYourLicenceNeedCoverEPNL(pages);
-      await doesYourLicenceNeedCoverRegulatedPoisonsNL(pages);
-      await counterSignatoryDetailsNL(pages);
-      await pages.checkYourAnswerNewAppEppNLPage.newAppSummaryPage();
+    case 'amend':
+      await fillAmendApplicationAnswers(pages);
       break;
-    default:
-      throw new Error(`Invalid journey for this step: ${scenarioData.applicationType}`);
-  }
-});
-
-When('I fill out my answers for amend application form', async ({ pages }) => {
-  switch (scenarioData.applicationType) {
-    case 'Amend a licence':
-      await pages.licenceNumberPage.enterLicenceNumberToAmend(c.LICENCE_NUMBER);
-      await pages.whatIsNameOnLicencePage.answerNameOnLicence(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
-      await pages.dateOfBirthForLicencePage.answerDobLicence(c.DOB_DAY, c.DOB_MONTH, c.DOB_YEAR);
-      await pages.whatIsYourHomeAddressAmendLicencePage.homeAddressAmendLicence(
-        c.HOME_ADDRESS_LINE_1,
-        c.HOME_ADDRESS_LINE_2,
-        c.HOME_ADDRESS_CITY,
-        c.HOME_ADDRESS_COUNTY,
-        c.HOME_ADDRESS_POSTCODE,
-        c.COUNTRY_UK,
-      );
-      await pages.whatAreYourContactDetailsAmendLicencePage.whatAreYourContactDetailsAmend(c.CONTACT_PHONE_SECONDARY, c.CONTACT_EMAIL_SECONDARY);
-      await doYouNeedToAmendNameOnLicence(pages);
-      await doYouNeedToAmendHomeAddressOnLicence(pages);
-      await highLevelChangeInSubstanceAmendLicence(pages);
-      await counterSignatoryDetailsAmendLicence(pages);
-      await pages.checkYourAnswerAmendLicencePage.checkYourAnswers();
-      await pages.declarationAmendLicencePage.answerDeclarationAmendLicence();
+    case 'replace-stolen':
+      await fillStolenReplacementAnswers(pages);
       break;
-    default:
-      throw new Error(`Invalid journey for this step: ${scenarioData.applicationType}`);
-  }
-});
-
-When('I fill out my answers for licence was stolen on replace application form', async ({ pages }) => {
-  switch (scenarioData.replacementReason) {
-    case 'Licence was stolen':
-      await answerChangeInHomeAddress(pages);
-      await answerChangeInSubstances(pages);
-      await answerRegulatedEP(pages);
-      await answerRegulatedPoison(pages);
-      await replaceCounterSignatoryDetails(pages);
+    case 'replace-lost':
       await pages.checkYourAnswersRepPage.replaceCheckYouAnswers();
       break;
+    case 'replace-damaged':
+      await fillDamagedReplacementAnswers(pages);
+      break;
     default:
-      throw new Error(`Invalid replace journey for this step: ${scenarioData.replacementReason}`);
+      throw new Error(`Unsupported EPP questionnaire workflow: ${questionnaire}`);
   }
 });
 
-When('I fill out the answer for licence is lost on replace application form', async ({ pages }) => {
-  switch (scenarioData.replacementReason) {
-    case 'Licence is lost':
-      await pages.checkYourAnswersRepPage.replaceCheckYouAnswers();
+Then('I see the EPP result {string}', async ({ pages, page }, expectedResult: string) => {
+  switch (expectedResult) {
+    case 'New licence not required': {
+      const title = await pages.applicationSubmittedNewAppEppNLPage.expectedPageTitle();
+      await expect(pages.applicationSubmittedNewAppEppNLPage.page).toHaveTitle(title + ' – GOV.UK');
       break;
-    default:
-      throw new Error(`Invalid replace journey for this step: ${scenarioData.replacementReason}`);
-  }
-});
-
-When('I fill out the answer for licence is damaged on replace application form', async ({ pages }) => {
-  switch (scenarioData.replacementReason) {
-    case 'Licence is damaged':
-      await answerChangeInHomeAddress(pages);
-      await answerChangeInSubstances(pages);
-      await replaceCounterSignatoryDetails(pages);
-      await pages.checkYourAnswersRepPage.replaceCheckYouAnswers();
+    }
+    case 'Renew licence not required': {
+      const title = await pages.youDoNotNeedToApplyForLicencePage.expectedPageTitle();
+      await expect(pages.youDoNotNeedToApplyForLicencePage.page).toHaveTitle(title + ' – GOV.UK');
       break;
+    }
+    case 'Amendment form submitted': {
+      const title = await pages.amendmentSubmittedPage.expectedPageTitle();
+      await expect(pages.amendmentSubmittedPage.page).toHaveTitle(title + ' – GOV.UK');
+      break;
+    }
     default:
-      throw new Error(`Invalid replace journey for this step: ${scenarioData.replacementReason}`);
+      await expect(page.locator('h1').first()).toContainText(expectedResult);
   }
 });
 
@@ -247,6 +126,151 @@ Then('I should see {string} page', async ({ page }, pageName: string) => {
 //**************************************************************************************************************************************************************************//
 //********************************************************************  Helper functions start from here *****************************************************************//
 //**************************************************************************************************************************************************************************//
+
+type EppQuestionnaire =
+  | 'new-no'
+  | 'new'
+  | 'new-payment'
+  | 'renew'
+  | 'renew-no'
+  | 'amend'
+  | 'replace-stolen'
+  | 'replace-lost'
+  | 'replace-damaged';
+
+function getEppQuestionnaire(description: string): { scenarioId: string; questionnaire: EppQuestionnaire } {
+  switch (description) {
+    case 'Apply for a new licence - all answers no':
+      return { scenarioId: '1', questionnaire: 'new-no' };
+    case 'Apply for a new licence - EU passport':
+      return { scenarioId: '2', questionnaire: 'new' };
+    case 'Apply for a new licence - UK driving licence':
+      return { scenarioId: '3', questionnaire: 'new' };
+    case 'Apply for a new licence - EU passport - payment':
+      return { scenarioId: '2', questionnaire: 'new-payment' };
+    case 'Apply for a new licence - UK driving licence - payment':
+      return { scenarioId: '3', questionnaire: 'new-payment' };
+    case 'Renew a licence - British passport':
+      return { scenarioId: '4', questionnaire: 'renew' };
+    case 'Renew a licence - EU passport':
+      return { scenarioId: '5', questionnaire: 'renew' };
+    case 'Renew a licence - all answers no':
+      return { scenarioId: '6', questionnaire: 'renew-no' };
+    case 'Amend a licence - multiple changes':
+      return { scenarioId: '7', questionnaire: 'amend' };
+    case 'Amend a licence - address only':
+      return { scenarioId: '8', questionnaire: 'amend' };
+    case 'Replace a licence - stolen':
+      return { scenarioId: '9', questionnaire: 'replace-stolen' };
+    case 'Replace a licence - lost':
+      return { scenarioId: '10', questionnaire: 'replace-lost' };
+    case 'Replace a licence - damaged':
+      return { scenarioId: '11', questionnaire: 'replace-damaged' };
+    default:
+      throw new Error(`Invalid EPP questionnaire description: ${description}`);
+  }
+}
+
+async function visitEppApplication(pages: Pages) {
+  // await pages.homePageEppPage.openEPPPage();
+  // const title = await pages.whatTypeOfApplicationPage.expectedPageTitle();
+  // await expect(pages.whatTypeOfApplicationPage.page).toHaveTitle(title + ' – GOV.UK');
+
+  switch (scenarioData.applicationType) {
+    case 'Apply for a new licence':
+      await pages.whatTypeOfApplicationPage.clickApplyNewLicence();
+      break;
+    case 'Amend a licence':
+      await pages.whatTypeOfApplicationPage.clickAmendLicence();
+      break;
+    case 'Renew a licence':
+      await pages.whatTypeOfApplicationPage.clickRenewApplication();
+      break;
+    case 'Replace a licence':
+      await pages.whatTypeOfApplicationPage.clickReplaceApplication();
+      await answerWhyDoYouNeedRepLicence(pages);
+      await replaceCommonQuestions(pages);
+      break;
+    default:
+      throw new Error(`Invalid EPP application type: ${scenarioData.applicationType}`);
+  }
+}
+
+async function fillNewApplicationAnswers(pages: Pages, completeSummary: boolean) {
+  await pages.namePageNLPage.answerNameDetails(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
+  await answerAnyOtherNamesNL(pages);
+  await answerYourDetailsSectionNL(pages);
+  await answerAddressDetailsNL(pages);
+  await pages.whatAreYourContactDetailsNLPage.whatAreYourContactDetailsEPP(c.CONTACT_PHONE_PRIMARY, c.CONTACT_EMAIL_PRIMARY);
+  await chooseIdentityDocumentAndUploadEvidenceNL(pages);
+  await answerOtherLicenceNL(pages);
+  await answerCriminalRecordNL(pages);
+  await answerMedicalQuestions(pages);
+  await doesYourLicenceNeedCoverEPNL(pages);
+  await doesYourLicenceNeedCoverRegulatedPoisonsNL(pages);
+
+  if (completeSummary) {
+    await counterSignatoryDetailsNL(pages);
+    await pages.checkYourAnswerNewAppEppNLPage.newAppSummaryPage();
+  }
+}
+
+async function fillRenewApplicationAnswers(pages: Pages, completeSummary: boolean) {
+  await pages.enterYourLicenceNumberRLPage.enterLicenceNumber(c.LICENCE_NUMBER);
+  await pages.namePageNLPage.answerNameDetails(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
+  await answerAnyOtherNamesNL(pages);
+  await answerYourDetailsSectionNL(pages);
+  await answerAddressDetailsNL(pages);
+  await pages.whatAreYourContactDetailsNLPage.whatAreYourContactDetailsEPP(c.CONTACT_PHONE_PRIMARY, c.CONTACT_EMAIL_PRIMARY);
+  await chooseIdentityDocumentAndUploadEvidenceNL(pages);
+  await answerOtherLicenceNL(pages);
+  await answerCriminalRecordNL(pages);
+  await answerMedicalQuestions(pages);
+  await doesYourLicenceNeedCoverEPNL(pages);
+  await doesYourLicenceNeedCoverRegulatedPoisonsNL(pages);
+
+  if (completeSummary) {
+    await counterSignatoryDetailsNL(pages);
+    await pages.checkYourAnswerNewAppEppNLPage.newAppSummaryPage();
+  }
+}
+
+async function fillAmendApplicationAnswers(pages: Pages) {
+  await pages.licenceNumberPage.enterLicenceNumberToAmend(c.LICENCE_NUMBER);
+  await pages.whatIsNameOnLicencePage.answerNameOnLicence(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
+  await pages.dateOfBirthForLicencePage.answerDobLicence(c.DOB_DAY, c.DOB_MONTH, c.DOB_YEAR);
+  await pages.whatIsYourHomeAddressAmendLicencePage.homeAddressAmendLicence(
+    c.HOME_ADDRESS_LINE_1,
+    c.HOME_ADDRESS_LINE_2,
+    c.HOME_ADDRESS_CITY,
+    c.HOME_ADDRESS_COUNTY,
+    c.HOME_ADDRESS_POSTCODE,
+    c.COUNTRY_UK,
+  );
+  await pages.whatAreYourContactDetailsAmendLicencePage.whatAreYourContactDetailsAmend(c.CONTACT_PHONE_SECONDARY, c.CONTACT_EMAIL_SECONDARY);
+  await doYouNeedToAmendNameOnLicence(pages);
+  await doYouNeedToAmendHomeAddressOnLicence(pages);
+  await highLevelChangeInSubstanceAmendLicence(pages);
+  await counterSignatoryDetailsAmendLicence(pages);
+  await pages.checkYourAnswerAmendLicencePage.checkYourAnswers();
+  await pages.declarationAmendLicencePage.answerDeclarationAmendLicence();
+}
+
+async function fillStolenReplacementAnswers(pages: Pages) {
+  await answerChangeInHomeAddress(pages);
+  await answerChangeInSubstances(pages);
+  await answerRegulatedEP(pages);
+  await answerRegulatedPoison(pages);
+  await replaceCounterSignatoryDetails(pages);
+  await pages.checkYourAnswersRepPage.replaceCheckYouAnswers();
+}
+
+async function fillDamagedReplacementAnswers(pages: Pages) {
+  await answerChangeInHomeAddress(pages);
+  await answerChangeInSubstances(pages);
+  await replaceCounterSignatoryDetails(pages);
+  await pages.checkYourAnswersRepPage.replaceCheckYouAnswers();
+}
 
 async function answerAnyOtherNamesNL(pages: Pages) {
   if (scenarioData.otherNames === c.YES) {

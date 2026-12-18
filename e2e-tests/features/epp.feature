@@ -1,109 +1,30 @@
-@EppRegression
-Feature: EPP- Explosives precursors and poisons licensing
+@EppRegression @EppRegressionCI
+Feature: EPP - Explosives precursors and poisons licensing
 
-  Background:
-    Given Test data has been created for "EPP" scenarios
+  Scenario Outline: Complete an EPP application questionnaire
+    Given I visit the EPP page
+    When I fill out my answers to the EPP questionnaire for "<Description>"
+    Then I see the EPP result "<Expected result>"
 
-  @EppRegressionCI
-  Scenario Outline: EPP Test 1 - New application for licence
-    Given I selected the data for scenario "<Scenario ID>" - "<Description>"
-    When I visit the EPP page and access application link
-    And I complete new application form with all answers set to no and submit the form
-    Then I see page that says you don't need to apply for new licence
-    Examples:
-      | Scenario ID | Description                      |
-      | 1           | New Licence all answers no route |
+    Examples: CI regression scenarios
+      | Scenario ID | Description                                  | Expected result          |
+      |           1 | Apply for a new licence - all answers no     | New licence not required |
+      |           2 | Apply for a new licence - EU passport        | Declaration              |
+      |           3 | Apply for a new licence - UK driving licence | Declaration              |
+      |           4 | Renew a licence - British passport           | Declaration              |
+      |           5 | Renew a licence - EU passport                | Declaration              |
+      |           7 | Amend a licence - multiple changes           | Amendment form submitted |
+      |           8 | Amend a licence - address only               | Amendment form submitted |
+      |           9 | Replace a licence - stolen                   | Declaration              |
+      |          10 | Replace a licence - lost                     | Declaration              |
+      |          11 | Replace a licence - damaged                  | Declaration              |
 
-## Note: Submit payment page cannot be automated in CI due to whitelisting issue.
-## Hence, the below scenarios are commented out for now.
-  @EppRegressionCI
-  Scenario Outline: EPP Test 2 - New application for licence
-    Given I selected the data for scenario "<Scenario ID>" - "<Description>"
-    When I visit the EPP page and access application link
-    And I fill out my answers for new application form
-    Then I am navigated to "Declaration" page
-    Examples:
-      | Scenario ID | Description |
-      | 2           | New Licence |
-      | 3           | New Licence |
+    Examples: Payment scenarios
+      | Scenario ID | Description                                            | Expected result       |
+      |           2 | Apply for a new licence - EU passport - payment        | Enter payment details |
+      |           3 | Apply for a new licence - UK driving licence - payment | Enter payment details |
+    # Payment-page examples remain outside CI because of the existing whitelist limitation.
 
-## Note: Submit payment page cannot be automated in CI due to whitelisting issue.
-## Hence, the below scenarios are commented out for now.
-  @EppRegressionCI
-  Scenario Outline: EPP Test 3 - Renew application for licence
-    Given I selected the data for scenario "<Scenario ID>" - "<Description>"
-    When I visit the EPP page and access application link
-    And I fill out my answers for renew application form
-    Then I am navigated to "Declaration" page
-    Examples:
-      | Scenario ID | Description                           |
-      | 4           | Renew a application- British passport |
-      | 5           | Renew my application- EU passport     |
-
-  Scenario Outline: EPP Test 4 - Renew application for licence answering no to all questions
-    Given I selected the data for scenario "<Scenario ID>" - "<Description>"
-    When I visit the EPP page and access application link
-    And I complete renew application form with all answers set to no and submit the form
-    Then I see page that says you don't need to apply for renew licence
-    Examples:
-      | Scenario ID | Description                                |
-      | 6           | Renew a application with no to all answers |
-
-  @EppRegressionCI
-  Scenario Outline: EPP Test 5 - Amend application for licence
-    Given I selected the data for scenario "<Scenario ID>" - "<Description>"
-    When I visit the EPP page and access application link
-    And I fill out my answers for amend application form
-    Then I am able to see Amendment form submitted page
-    Examples:
-      | Scenario ID | Description     |
-      | 7           | Amend a licence |
-      | 8           | Amend a licence |
-
-## Note: Submit payment page cannot be automated in CI due to whitelisting issue.
-## Hence, the below scenarios are commented out for now.
-  @EppRegressionCI
-  Scenario Outline: EPP Test 6 - Replace application for licence
-    Given I selected the data for scenario "<Scenario ID>" - "<Description>"
-    When I visit the EPP page and access application link
-    And I fill out my answers for licence was stolen on replace application form
-    Then I am navigated to "Declaration" page
-    Examples:
-      | Scenario ID | Description        |
-      | 9           | Licence was Stolen |
-
-## Note: Submit payment page cannot be automated in CI due to whitelisting issue.
-## Hence, the below scenarios are commented out for now.
-  @EppRegressionCI
-  Scenario Outline: EPP Test 7 - Replace application for licence
-    Given I selected the data for scenario "<Scenario ID>" - "<Description>"
-    When I visit the EPP page and access application link
-    And I fill out the answer for licence is lost on replace application form
-    Then I am navigated to "Declaration" page
-    Examples:
-      | Scenario ID | Description     |
-      | 10          | Licence is Lost |
-
-## Note: Submit payment page cannot be automated in CI due to whitelisting issue.
-## Hence, the below scenarios are commented out for now.
-  @EppRegressionCI
-  Scenario Outline: EPP Test 8 - Replace application for licence
-    Given I selected the data for scenario "<Scenario ID>" - "<Description>"
-    When I visit the EPP page and access application link
-    And I fill out the answer for licence is damaged on replace application form
-    Then I am navigated to "Declaration" page
-    Examples:
-      | Scenario ID | Description        |
-      | 11          | Licence is Damaged |
-
-
-  # # Note: This is commented out because payment page cannot be react in jenkins due to whitelisting issue
-  # Scenario Outline: EPP Test E2E New application
-  #   Given I selected the data for scenario "<Scenario ID>" - "<Description>"
-  #   When I visit the EPP page and access application link
-  #   And I fill out my answers for new application form e2e
-  #   Then I should see "Enter payment details" page
-  #   Examples:
-  #     | Scenario ID | Description |
-  #     | 2           | New Licence |
-  #     | 3           | New Licence |
+    Examples: No answers required scenarios
+      | Scenario ID | Description                      | Expected result            |
+      |           6 | Renew a licence - all answers no | Renew licence not required |
