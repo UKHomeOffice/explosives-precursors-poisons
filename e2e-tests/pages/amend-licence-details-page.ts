@@ -14,12 +14,12 @@ export class amendLicenceDetailsPage extends basePage {
   }
 
   async answerYesAmendLicenceDetails(value: string): Promise<void> {
-    await this.chooseYesNo(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 
   async answerNoAmendLicenceDetails(value: string): Promise<void> {
-    await this.chooseYesNo(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 }

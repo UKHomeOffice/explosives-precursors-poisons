@@ -21,13 +21,13 @@ export class whichIdentityDocUseEppNLPage extends basePage {
   }
 
   async answerIdentityDocBritishPassport(passportNumber: string): Promise<void> {
-    await this.pickRadioByText('British passport');
+    await this.selectCheckboxOptionWithText('British passport');
     await this.fillField(this.passportNumberLabelInput, passportNumber);
     await this.clickContinueButton();
   }
 
   async answerIdentityDocEU(passportNumber: string): Promise<void> {
-    await this.pickRadioByText('Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein');
+    await this.selectCheckboxOptionWithText('Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein');
     if (await this.euPassportInput.count()) {
       await this.fillField(this.euPassportInput, passportNumber);
     } else {
@@ -37,7 +37,7 @@ export class whichIdentityDocUseEppNLPage extends basePage {
   }
 
   async answerIdentityUKDrivingLicence(drivingLicenceNumber: string): Promise<void> {
-    await this.pickRadioByText('UK driving licence');
+    await this.selectCheckboxOptionWithText('UK driving licence');
     await this.fillField(this.drivingLicenceLabelInput, drivingLicenceNumber);
     await this.clickContinueButton();
   }

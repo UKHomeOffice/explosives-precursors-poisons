@@ -10,12 +10,12 @@ export class amendEPOnLicenceRepPage extends basePage {
   }
 
   async answerYesAmendEPRep(value: string): Promise<void> {
-    await this.pickRadioByText(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 
   async answerNoAmendEPRep(value: string): Promise<void> {
-    await this.pickRadioByText(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 }

@@ -14,17 +14,17 @@ export class regulatedPoisonsAmendLicencePage extends basePage {
   }
 
   async yesNeedToAmendPoison(value: string): Promise<void> {
-    await this.chooseYesNo(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 
   async noNeedToAmendPoison(value: string): Promise<void> {
-    await this.chooseYesNo(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 
   async answerNeedToAmendPoison(value: string): Promise<boolean> {
-    await this.chooseYesNo(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
     return (value || '').toLowerCase() === 'yes';
   }

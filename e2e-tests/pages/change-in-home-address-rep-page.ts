@@ -10,12 +10,12 @@ export class changeInHomeAddressRepPage extends basePage {
   }
 
   async answerYesChangeInHomeAddress(value: string): Promise<void> {
-    await this.pickRadioByText(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 
   async answerNoChangeInHomeAddress(value: string): Promise<void> {
-    await this.pickRadioByText(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 }

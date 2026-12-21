@@ -10,12 +10,12 @@ export class changeInHomeAddressAmendLicencePage extends basePage {
   }
 
   async answerYesAmendHomeAddressOnLicence(value: string): Promise<void> {
-    await this.chooseYesNo(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 
   async answerNoAmendHomeAddressOnLicence(value: string): Promise<void> {
-    await this.chooseYesNo(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 }

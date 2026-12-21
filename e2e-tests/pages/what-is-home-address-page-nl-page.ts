@@ -26,7 +26,7 @@ export class whatIsHomeAddressPageNLPage extends basePage {
       : 'What is your home address?';
   }
 
-  async answerHomeAddress(
+  async completeWhatIsYourHomeAddressPage(
     addressLine1: string,
     addressLine2: string,
     city: string,
@@ -44,7 +44,6 @@ export class whatIsHomeAddressPageNLPage extends basePage {
     await this.fillField(this.postcodeInput, postcode);
     await this.fillField(this.countryInput, countryValue);
     await this.fillDate(day, month, year);
-
     await this.clickContinueButton();
   }
 }

@@ -10,12 +10,12 @@ export class haveAnyOfYourDetailsChangedRepPage extends basePage {
   }
 
   async answerYesHaveDetailsChanged(value: string): Promise<void> {
-    await this.pickRadioByText(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 
   async answerNoHaveDetailsChanged(value: string): Promise<void> {
-    await this.pickRadioByText(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 }

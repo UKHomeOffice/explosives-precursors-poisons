@@ -17,19 +17,19 @@ export class whichIdentityDocumentDoYouUseRepPage extends basePage {
   }
 
   async answerIdentityDocBritishPassport(passportNumber: string): Promise<void> {
-    await this.pickRadioByText('British passport');
+    await this.selectCheckboxOptionWithText('British passport');
     await this.fillField(this.britishPassportInput, passportNumber);
     await this.clickContinueButton();
   }
 
   async answerIdentityDocEU(passportNumber: string): Promise<void> {
-    await this.pickRadioByText('Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein');
+    await this.selectCheckboxOptionWithText('Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein');
     await this.fillField(this.euPassportInput, passportNumber);
     await this.clickContinueButton();
   }
 
   async answerIdentityUKDrivingLicence(drivingLicenceNumber: string): Promise<void> {
-    await this.pickRadioByText('UK driving licence');
+    await this.selectCheckboxOptionWithText('UK driving licence');
     await this.fillField(this.drivingLicenceInput, drivingLicenceNumber);
     await this.clickContinueButton();
   }

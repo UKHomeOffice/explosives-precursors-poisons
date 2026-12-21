@@ -10,12 +10,12 @@ export class regulatedPoisonsRepPage extends basePage {
   }
 
   async answerYesRegulatedPoison(value: string): Promise<void> {
-    await this.pickRadioByText(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 
   async answerNoRegulatedPoison(value: string): Promise<void> {
-    await this.pickRadioByText(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 }

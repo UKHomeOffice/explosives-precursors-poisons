@@ -26,7 +26,7 @@ export class previousAddressPageNLPage extends basePage {
       : 'Previous address';
   }
 
-  async answerPreviousHomeAddress(
+  async completePreviousHomeAddressPage(
     addressLine1: string,
     addressLine2: string,
     city: string,
@@ -47,9 +47,6 @@ export class previousAddressPageNLPage extends basePage {
     await this.clickContinueButton();
   }
 
-  async addPreviousAddress(): Promise<void> {
-    await this.clickContinueButton();
-  }
 }
 
 

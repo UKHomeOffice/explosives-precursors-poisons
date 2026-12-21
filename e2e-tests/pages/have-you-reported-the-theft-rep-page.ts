@@ -10,12 +10,12 @@ export class haveYouReportedTheTheftRepPage extends basePage {
   }
 
   async answerYesReportedTheft(value: string): Promise<void> {
-    await this.pickRadioByText(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 
   async answerNoReportedTheft(value: string): Promise<void> {
-    await this.pickRadioByText(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 }

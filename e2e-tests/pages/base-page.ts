@@ -85,8 +85,13 @@ export class basePage {
     await page.getByRole('radio', { name: /^no$/i }).first().check();
   }
 
-  async selectRadio(optionText: string) {
-    await this.page.getByRole('radio', { name: optionText, exact: true }).check();
+  async selectCheckboxOptionWithText(optionText: string) {
+    if (!optionText || optionText.trim() === '') {
+      throw new Error('Checkbox OR Radio option text value cannot be null or blank.');
+    }
+
+    await this.page.getByRole('radio', { name: optionText, exact: true })
+      .or(this.page.getByRole('checkbox', { name: optionText, exact: true })).check();
   }
 
   async fillField(locator: Locator, value: string) {
@@ -104,69 +109,8 @@ export class basePage {
     await this.firstFileInput.setInputFiles(filePath);
   }
 
-  async clickLinkByText(text: string) {
-    await this.page.getByRole('link', { name: text, exact: true }).click();
-  }
 
-  protected async chooseYesNo(value: string) {
-    const normalized = (value || '').toLowerCase();
-    if (normalized === c.YES.toLowerCase()) {
-      await this.yesRadio.check();
-      return;
-    }
-    await this.noRadio.check();
-  }
 
-  protected async pickRadioByText(text: string) {
-    const strict = this.page.getByRole('radio', { name: text }).first();
-    if (await strict.isVisible().catch(() => false)) {
-      await strict.check();
-      return;
-    }
-
-    const loose = this.page.getByRole('radio', { name: new RegExp(text, 'i') }).first();
-    if (await loose.isVisible().catch(() => false)) {
-      await loose.check();
-      return;
-    }
-
-    const byValue = this.page.locator(`input[type="radio"][value="${text.toLowerCase()}"]`).first();
-    if (await byValue.isVisible().catch(() => false)) {
-      await byValue.check();
-      return;
-    }
-
-    await this.firstRadioInput.check();
-  }
-
-  protected async pickCheckboxByText(text: string) {
-    const strict = this.page.getByRole('checkbox', { name: text }).first();
-    if (await strict.isVisible().catch(() => false)) {
-      await strict.check();
-      return;
-    }
-
-    const loose = this.page.getByRole('checkbox', { name: new RegExp(text, 'i') }).first();
-    if (await loose.isVisible().catch(() => false)) {
-      await loose.check();
-      return;
-    }
-
-    const byLabel = this.page.getByLabel(new RegExp(text, 'i')).first();
-    if (await byLabel.isVisible().catch(() => false)) {
-      await byLabel.check();
-      return;
-    }
-
-    if (await this.firstCheckboxInput.isVisible().catch(() => false)) {
-      await this.firstCheckboxInput.check();
-      return;
-    }
-
-    if (await this.firstRadioInput.isVisible().catch(() => false)) {
-      await this.firstRadioInput.check();
-    }
-  }
 
   protected async fillAny(labels: string[], value: string) {
     for (const label of labels) {

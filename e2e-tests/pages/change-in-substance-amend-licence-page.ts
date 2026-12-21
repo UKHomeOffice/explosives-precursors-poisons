@@ -14,17 +14,17 @@ export class changeInSubstanceAmendLicencePage extends basePage {
   }
 
   async answerYesAmendSubstance(value: string): Promise<void> {
-    await this.chooseYesNo(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 
   async answerNoAmendSubstance(value: string): Promise<void> {
-    await this.chooseYesNo(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 
   async answerNeedToAmendSubstance(value: string): Promise<boolean> {
-    await this.chooseYesNo(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
     return (value || '').toLowerCase() === 'yes';
   }

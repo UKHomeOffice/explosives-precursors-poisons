@@ -10,22 +10,22 @@ export class whyDoYouNeedReplacementLicenceRepPage extends basePage {
   }
 
   async licenceWasStolen(): Promise<void> {
-    await this.pickRadioByText('Licence was stolen');
+    await this.selectCheckboxOptionWithText('Licence was stolen');
     await this.clickContinueButton();
   }
 
   async licenceIsLost(): Promise<void> {
-    await this.pickRadioByText('Licence is lost');
+    await this.selectCheckboxOptionWithText('Licence is lost');
     await this.clickContinueButton();
   }
 
   async licenceIsDamaged(): Promise<void> {
-    await this.pickRadioByText('Licence is damaged');
+    await this.selectCheckboxOptionWithText('Licence is damaged');
     await this.clickContinueButton();
   }
 
   async licenceIsDestroyed(): Promise<void> {
-    await this.pickRadioByText('Licence is destroyed');
+    await this.selectCheckboxOptionWithText('Licence is destroyed');
     await this.clickContinueButton();
   }
 }

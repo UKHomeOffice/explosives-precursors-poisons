@@ -13,21 +13,13 @@ export class namePageNLPage extends basePage {
       : 'Your name – Apply for an explosives and precursor chemicals licence';
   }
 
-  async answerNameDetails(titleText: string, firstName: string, middleName: string, lastName: string): Promise<void> {
+  async completeYourNamePage(titleText: string, firstName: string, middleName: string, lastName: string, option: string): Promise<void> {
     const title = this.page.getByLabel('Title', { exact: true }).first();
     await title.selectOption({ label: titleText });
     await this.fillAny(['First name', 'new-renew-first-name'], firstName);
     await this.fillAny(['Middle name', 'new-renew-middle-name'], middleName);
     await this.fillAny(['Last name', 'new-renew-last-name'], lastName);
-  }
-
-  async answerYesToOtherNameQuestion(): Promise<void> {
-    await this.page.getByRole('radio', { name: /^yes$/i }).first().check();
-    await this.clickContinueButton();
-  }
-
-  async answerNoToOtherNameQuestion(): Promise<void> {
-    await this.page.getByRole('radio', { name: /^no$/i }).first().check();
+    await this.selectCheckboxOptionWithText(option);
     await this.clickContinueButton();
   }
 }

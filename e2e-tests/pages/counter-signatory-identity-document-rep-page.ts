@@ -17,19 +17,19 @@ export class counterSignatoryIdentityDocumentRepPage extends basePage {
   }
 
   async answerCounterSignatoryDocBritishPassport(passportNumber: string): Promise<void> {
-    await this.pickRadioByText('British passport');
+    await this.selectCheckboxOptionWithText('British passport');
     await this.fillField(this.britishPassportInput, passportNumber);
     await this.clickContinueButton();
   }
 
   async answerCounterSignatoryDocEU(passportNumber: string): Promise<void> {
-    await this.pickRadioByText('Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein');
+    await this.selectCheckboxOptionWithText('Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein');
     await this.fillField(this.euPassportInput, passportNumber);
     await this.clickContinueButton();
   }
 
   async answerCounterSignatoryDocUKDrivingLicence(drivingLicenceNumber: string): Promise<void> {
-    await this.pickRadioByText('UK driving licence');
+    await this.selectCheckboxOptionWithText('UK driving licence');
     await this.fillField(this.drivingLicenceInput, drivingLicenceNumber);
     await this.clickContinueButton();
   }

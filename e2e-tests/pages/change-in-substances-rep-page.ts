@@ -10,12 +10,12 @@ export class changeInSubstancesRepPage extends basePage {
   }
 
   async answerYesChangeInSubstances(value: string): Promise<void> {
-    await this.pickRadioByText(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 
   async answerNoChangeInSubstances(value: string): Promise<void> {
-    await this.pickRadioByText(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 }

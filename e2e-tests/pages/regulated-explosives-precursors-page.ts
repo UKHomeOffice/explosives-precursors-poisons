@@ -14,17 +14,17 @@ export class regulatedExplosivesPrecursorsPage extends basePage {
   }
 
   async answerYesAmendExplosivePrecursorsOnLicence(value: string): Promise<void> {
-    await this.chooseYesNo(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 
   async answerNoAmendExplosivePrecursorsOnLicence(value: string): Promise<void> {
-    await this.chooseYesNo(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 
   async answerNeedToAmendExplosivePrecursors(value: string): Promise<boolean> {
-    await this.chooseYesNo(value);
+    await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
     return (value || '').toLowerCase() === 'yes';
   }
