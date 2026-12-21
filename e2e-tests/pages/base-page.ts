@@ -29,8 +29,8 @@ export class basePage {
   }
 
 
-  async assertPageTitle(page: Page, title: string) {
-    await expect(page).toHaveTitle(title + ' – Explosives precursors and poisons licensing – GOV.UK');
+  async assertPageTitle(title: string) {
+    await expect(this.page).toHaveTitle(title + ' – Explosives precursors and poisons licensing – GOV.UK');
   }
 
   async clickContinueButton() {
