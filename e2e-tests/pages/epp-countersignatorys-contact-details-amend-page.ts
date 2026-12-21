@@ -18,14 +18,10 @@ export class eppCountersignatorysContactDetailsAmendPage extends basePage {
       : "Countersignatory's contact details";
   }
 
-  async answerCounterSignatoryContactDetailsAmendLicence(phone: string, email: string): Promise<void> {
+  async completeCountersignatorysContactDetailsAmendPage(phone: string, email: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.fillField(this.phoneInput, phone);
     await this.fillField(this.emailInput, email);
     await this.clickContinueButton();
   }
 }
-
-
-
-
-

@@ -193,28 +193,28 @@ When('I fill out my answers to the EPP questionnaire for {string}', async ({ pag
       break;
     case 'T6: Amend a licence - multiple changes':
       await pages.eppWhatTypeOfApplicationDoYouNeedToMakePage.completeWhatTypeOfApplicationDoYouNeedToMakePage('Amend a licence');
-      await pages.eppEnterYourLicenceNumberAmendPage.enterLicenceNumberToAmend(c.LICENCE_NUMBER);
-      await pages.eppWhatIsYourNameOnTheLicenceAmendPage.answerNameOnLicence(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
-      await pages.eppWhatIsYourDateOfBirthAmendPage.answerDobLicence(c.DOB_DAY, c.DOB_MONTH, c.DOB_YEAR);
-      await pages.eppWhatIsYourHomeAddressAmendPage.homeAddressAmendLicence(c.HOME_ADDRESS_LINE_1, c.HOME_ADDRESS_LINE_2, c.HOME_ADDRESS_CITY, c.HOME_ADDRESS_COUNTY, c.HOME_ADDRESS_POSTCODE, c.COUNTRY_UK);
-      await pages.eppWhatAreYourContactDetailsAmendPage.whatAreYourContactDetailsAmend(c.CONTACT_PHONE_SECONDARY, c.CONTACT_EMAIL_SECONDARY);
-      await pages.eppAmendYourLicencePage.answerYesAmendLicenceDetails(c.YES);
+      await pages.eppEnterYourLicenceNumberAmendPage.completeEnterYourLicenceNumberAmendPage(c.LICENCE_NUMBER);
+      await pages.eppWhatIsYourNameOnTheLicenceAmendPage.completeWhatIsYourNameOnTheLicenceAmendPage(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
+      await pages.eppWhatIsYourDateOfBirthAmendPage.completeWhatIsYourDateOfBirthAmendPage(c.DOB_DAY, c.DOB_MONTH, c.DOB_YEAR);
+      await pages.eppWhatIsYourHomeAddressAmendPage.completeWhatIsYourHomeAddressAmendPage(c.HOME_ADDRESS_LINE_1, c.HOME_ADDRESS_LINE_2, c.HOME_ADDRESS_CITY, c.HOME_ADDRESS_COUNTY, c.HOME_ADDRESS_POSTCODE, c.COUNTRY_UK);
+      await pages.eppWhatAreYourContactDetailsAmendPage.completeWhatAreYourContactDetailsAmendPage(c.CONTACT_PHONE_SECONDARY, c.CONTACT_EMAIL_SECONDARY);
+      await pages.eppAmendYourLicencePage.completeAmendYourLicencePage(c.YES);
       await pages.eppWhatIsYourNewNameAmendPage.answerYourNewName(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME, c.NEW_NAME_DATE_DAY, c.NEW_NAME_DATE_MONTH, c.NEW_NAME_DATE_YEAR);
       await pages.eppWhichIdentityDocumentDoYouWantToUseNewPage.completeIdentityDocBritishPassport(c.IDENTITY_PASSPORT_UK_NUMBER);
       await pages.eppUploadBritishPassportNewPage.completeUploadBritishPassportNewPage(c.UPLOAD_EVIDENCE_FILE);
-      await pages.eppChangeInHomeAddressAmendPage.answerYesAmendHomeAddressOnLicence(c.YES);
-      await pages.eppWhatIsYourNewAddressAmendPage.answerNewAddress(c.NEW_ADDRESS_LINE_1, c.NEW_ADDRESS_LINE_2, c.NEW_ADDRESS_CITY, c.NEW_ADDRESS_COUNTY, c.NEW_ADDRESS_POSTCODE, c.COUNTRY_UK, c.NEW_ADDRESS_DATE_DAY, c.NEW_ADDRESS_DATE_MONTH, c.NEW_ADDRESS_DATE_YEAR);
-      await pages.eppUploadProofOfAddressAmendPage.answerEPPAddressProofUpload(c.UPLOAD_EVIDENCE_FILE);
+      await pages.eppChangeInHomeAddressAmendPage.completeChangeInHomeAddressAmendPage(c.YES);
+      await pages.eppWhatIsYourNewAddressAmendPage.completeWhatIsYourNewAddressAmendPage(c.NEW_ADDRESS_LINE_1, c.NEW_ADDRESS_LINE_2, c.NEW_ADDRESS_CITY, c.NEW_ADDRESS_COUNTY, c.NEW_ADDRESS_POSTCODE, c.COUNTRY_UK, c.NEW_ADDRESS_DATE_DAY, c.NEW_ADDRESS_DATE_MONTH, c.NEW_ADDRESS_DATE_YEAR);
+      await pages.eppUploadProofOfAddressAmendPage.completeUploadProofOfAddressAmendPage(c.UPLOAD_EVIDENCE_FILE);
       {
-        const shouldAmendSubstance = await pages.eppChangeInSubstancesAmendPage.answerNeedToAmendSubstance('Yes');
+        const shouldAmendSubstance = await pages.eppChangeInSubstancesAmendPage.completeChangeInSubstancesAmendPage('Yes');
         if (shouldAmendSubstance) {
-          const shouldAmendExplosivePrecursors = await pages.eppRegulatedExplosivesPrecursorsAmendPage.answerNeedToAmendExplosivePrecursors('Yes');
+          const shouldAmendExplosivePrecursors = await pages.eppRegulatedExplosivesPrecursorsAmendPage.completeRegulatedExplosivesPrecursorsAmendPage('Yes');
           if (shouldAmendExplosivePrecursors) {
             await pages.eppExplosivesPrecursorsPage.completeExplosivesPrecursorsPage('Sodium perchlorate above 40% (weight by weight)');
             await pages.eppAmmoniumNitrateAtOrAbove16NitrogenPage.completeSelectedChemicalPage(c.PRECURSOR_REASON, c.PRECURSOR_AMOUNT, c.PRECURSOR_AMOUNT_UNIT, c.PRECURSOR_CONCENTRATION, 'Store in uk address', 'Use in other address', c.PRECURSOR_STORE_OTHER_ADDRESS);
             await pages.eppExplosivesPrecursorsOnYourLicenceNewPage.completeExplosivesPrecursorsOnYourLicenceNewPage();
           }
-          const shouldAmendPoisons = await pages.eppRegulatedPoisonsAmendPage.answerNeedToAmendPoison('Yes');
+          const shouldAmendPoisons = await pages.eppRegulatedPoisonsAmendPage.completeRegulatedPoisonsAmendPage('Yes');
           if (shouldAmendPoisons) {
             await pages.eppPoisonsPage.completePoisonsPage('Bromomethane');
             await pages.epp24DinitrophenolDNPAndItsCompoundsIncludingDinitrophenolatePage.completePoisonSelectionPage(c.POISON_REASON, c.POISON_AMOUNT, c.POISON_AMOUNT_UNIT, c.POISON_COMPOUND_OR_SALT, c.POISON_CONCENTRATION, 'Store poison in uk address', 'Use poison in other address', c.OTHER_ADDRESS);
@@ -222,34 +222,34 @@ When('I fill out my answers to the EPP questionnaire for {string}', async ({ pag
           }
         }
       }
-      await pages.eppCountersignatoryDetailsAmendPage.answerCounterSignatoryDetailsAmendLicence(c.TITLE_MR, c.COUNTERSIGNATORY_FIRST_NAME, c.COUNTERSIGNATORY_MIDDLE_NAME, c.COUNTERSIGNATORY_LAST_NAME, c.COUNTERSIGNATORY_KNOWN_FOR, c.COUNTERSIGNATORY_KNOWN_HOW, c.COUNTERSIGNATORY_OCCUPATION);
-      await pages.eppCountersignatoryAddressAmendPage.answerCounterSignatoryAddressAmendLicence(c.COUNTERSIGNATORY_ADDRESS_LINE_1, c.COUNTERSIGNATORY_ADDRESS_LINE_2, c.COUNTERSIGNATORY_CITY, c.COUNTERSIGNATORY_POSTCODE);
-      await pages.eppCountersignatorysContactDetailsAmendPage.answerCounterSignatoryContactDetailsAmendLicence(c.CONTACT_PHONE_SECONDARY, c.CONTACT_EMAIL_COUNTERSIGNATORY);
-      await pages.eppWhatIsYourCountersignatorysIdentityDocumentAmendPage.selectCounterSignatoryIdentityDocument('Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein', c.IDENTITY_PASSPORT_UK_NUMBER, c.IDENTITY_PASSPORT_EU_NUMBER, c.IDENTITY_UK_DRIVING_LICENCE_NUMBER);
-      await pages.eppCheckYourAnswersAmendPage.checkYourAnswers();
-      await pages.eppDeclarationAmendPage.answerDeclarationAmendLicence();
+      await pages.eppCountersignatoryDetailsAmendPage.completeCountersignatoryDetailsAmendPage(c.TITLE_MR, c.COUNTERSIGNATORY_FIRST_NAME, c.COUNTERSIGNATORY_MIDDLE_NAME, c.COUNTERSIGNATORY_LAST_NAME, c.COUNTERSIGNATORY_KNOWN_FOR, c.COUNTERSIGNATORY_KNOWN_HOW, c.COUNTERSIGNATORY_OCCUPATION);
+      await pages.eppCountersignatoryAddressAmendPage.completeCountersignatoryAddressAmendPage(c.COUNTERSIGNATORY_ADDRESS_LINE_1, c.COUNTERSIGNATORY_ADDRESS_LINE_2, c.COUNTERSIGNATORY_CITY, c.COUNTERSIGNATORY_POSTCODE);
+      await pages.eppCountersignatorysContactDetailsAmendPage.completeCountersignatorysContactDetailsAmendPage(c.CONTACT_PHONE_SECONDARY, c.CONTACT_EMAIL_COUNTERSIGNATORY);
+      await pages.eppWhatIsYourCountersignatorysIdentityDocumentAmendPage.completeWhatIsYourCountersignatorysIdentityDocumentAmendPage('Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein', c.IDENTITY_PASSPORT_UK_NUMBER, c.IDENTITY_PASSPORT_EU_NUMBER, c.IDENTITY_UK_DRIVING_LICENCE_NUMBER);
+      await pages.eppCheckYourAnswersAmendPage.completeCheckYourAnswersAmendPage();
+      await pages.eppDeclarationAmendPage.completeDeclarationAmendPage();
       break;
     case 'T7: Amend a licence - address only':
       await pages.eppWhatTypeOfApplicationDoYouNeedToMakePage.completeWhatTypeOfApplicationDoYouNeedToMakePage('Amend a licence');
-      await pages.eppEnterYourLicenceNumberAmendPage.enterLicenceNumberToAmend(c.LICENCE_NUMBER);
-      await pages.eppWhatIsYourNameOnTheLicenceAmendPage.answerNameOnLicence(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
-      await pages.eppWhatIsYourDateOfBirthAmendPage.answerDobLicence(c.DOB_DAY, c.DOB_MONTH, c.DOB_YEAR);
-      await pages.eppWhatIsYourHomeAddressAmendPage.homeAddressAmendLicence(c.HOME_ADDRESS_LINE_1, c.HOME_ADDRESS_LINE_2, c.HOME_ADDRESS_CITY, c.HOME_ADDRESS_COUNTY, c.HOME_ADDRESS_POSTCODE, c.COUNTRY_UK);
-      await pages.eppWhatAreYourContactDetailsAmendPage.whatAreYourContactDetailsAmend(c.CONTACT_PHONE_SECONDARY, c.CONTACT_EMAIL_SECONDARY);
-      await pages.eppAmendYourLicencePage.answerNoAmendLicenceDetails(c.NO);
-      await pages.eppChangeInHomeAddressAmendPage.answerYesAmendHomeAddressOnLicence(c.YES);
-      await pages.eppWhatIsYourNewAddressAmendPage.answerNewAddress(c.NEW_ADDRESS_LINE_1, c.NEW_ADDRESS_LINE_2, c.NEW_ADDRESS_CITY, c.NEW_ADDRESS_COUNTY, c.NEW_ADDRESS_POSTCODE, c.COUNTRY_UK, c.NEW_ADDRESS_DATE_DAY, c.NEW_ADDRESS_DATE_MONTH, c.NEW_ADDRESS_DATE_YEAR);
-      await pages.eppUploadProofOfAddressAmendPage.answerEPPAddressProofUpload(c.UPLOAD_EVIDENCE_FILE);
+      await pages.eppEnterYourLicenceNumberAmendPage.completeEnterYourLicenceNumberAmendPage(c.LICENCE_NUMBER);
+      await pages.eppWhatIsYourNameOnTheLicenceAmendPage.completeWhatIsYourNameOnTheLicenceAmendPage(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
+      await pages.eppWhatIsYourDateOfBirthAmendPage.completeWhatIsYourDateOfBirthAmendPage(c.DOB_DAY, c.DOB_MONTH, c.DOB_YEAR);
+      await pages.eppWhatIsYourHomeAddressAmendPage.completeWhatIsYourHomeAddressAmendPage(c.HOME_ADDRESS_LINE_1, c.HOME_ADDRESS_LINE_2, c.HOME_ADDRESS_CITY, c.HOME_ADDRESS_COUNTY, c.HOME_ADDRESS_POSTCODE, c.COUNTRY_UK);
+      await pages.eppWhatAreYourContactDetailsAmendPage.completeWhatAreYourContactDetailsAmendPage(c.CONTACT_PHONE_SECONDARY, c.CONTACT_EMAIL_SECONDARY);
+      await pages.eppAmendYourLicencePage.completeAmendYourLicencePage(c.NO);
+      await pages.eppChangeInHomeAddressAmendPage.completeChangeInHomeAddressAmendPage(c.YES);
+      await pages.eppWhatIsYourNewAddressAmendPage.completeWhatIsYourNewAddressAmendPage(c.NEW_ADDRESS_LINE_1, c.NEW_ADDRESS_LINE_2, c.NEW_ADDRESS_CITY, c.NEW_ADDRESS_COUNTY, c.NEW_ADDRESS_POSTCODE, c.COUNTRY_UK, c.NEW_ADDRESS_DATE_DAY, c.NEW_ADDRESS_DATE_MONTH, c.NEW_ADDRESS_DATE_YEAR);
+      await pages.eppUploadProofOfAddressAmendPage.completeUploadProofOfAddressAmendPage(c.UPLOAD_EVIDENCE_FILE);
       {
-        const shouldAmendSubstance = await pages.eppChangeInSubstancesAmendPage.answerNeedToAmendSubstance('No');
+        const shouldAmendSubstance = await pages.eppChangeInSubstancesAmendPage.completeChangeInSubstancesAmendPage('No');
         if (shouldAmendSubstance) {
-          const shouldAmendExplosivePrecursors = await pages.eppRegulatedExplosivesPrecursorsAmendPage.answerNeedToAmendExplosivePrecursors('No');
+          const shouldAmendExplosivePrecursors = await pages.eppRegulatedExplosivesPrecursorsAmendPage.completeRegulatedExplosivesPrecursorsAmendPage('No');
           if (shouldAmendExplosivePrecursors) {
             await pages.eppExplosivesPrecursorsPage.completeExplosivesPrecursorsPage('N/A');
             await pages.eppAmmoniumNitrateAtOrAbove16NitrogenPage.completeSelectedChemicalPage(c.PRECURSOR_REASON, c.PRECURSOR_AMOUNT, c.PRECURSOR_AMOUNT_UNIT, c.PRECURSOR_CONCENTRATION, 'Store in other address', 'Use in other address', c.PRECURSOR_STORE_OTHER_ADDRESS);
             await pages.eppExplosivesPrecursorsOnYourLicenceNewPage.completeExplosivesPrecursorsOnYourLicenceNewPage();
           }
-          const shouldAmendPoisons = await pages.eppRegulatedPoisonsAmendPage.answerNeedToAmendPoison('No');
+          const shouldAmendPoisons = await pages.eppRegulatedPoisonsAmendPage.completeRegulatedPoisonsAmendPage('No');
           if (shouldAmendPoisons) {
             await pages.eppPoisonsPage.completePoisonsPage('Mercury and its compounds');
             await pages.epp24DinitrophenolDNPAndItsCompoundsIncludingDinitrophenolatePage.completePoisonSelectionPage(c.POISON_REASON, c.POISON_AMOUNT, c.POISON_AMOUNT_UNIT, c.POISON_COMPOUND_OR_SALT, c.POISON_CONCENTRATION, 'Store poison in other address', 'Use poison in uk address', c.OTHER_ADDRESS);
@@ -257,12 +257,12 @@ When('I fill out my answers to the EPP questionnaire for {string}', async ({ pag
           }
         }
       }
-      await pages.eppCountersignatoryDetailsAmendPage.answerCounterSignatoryDetailsAmendLicence(c.TITLE_MR, c.COUNTERSIGNATORY_FIRST_NAME, c.COUNTERSIGNATORY_MIDDLE_NAME, c.COUNTERSIGNATORY_LAST_NAME, c.COUNTERSIGNATORY_KNOWN_FOR, c.COUNTERSIGNATORY_KNOWN_HOW, c.COUNTERSIGNATORY_OCCUPATION);
-      await pages.eppCountersignatoryAddressAmendPage.answerCounterSignatoryAddressAmendLicence(c.COUNTERSIGNATORY_ADDRESS_LINE_1, c.COUNTERSIGNATORY_ADDRESS_LINE_2, c.COUNTERSIGNATORY_CITY, c.COUNTERSIGNATORY_POSTCODE);
-      await pages.eppCountersignatorysContactDetailsAmendPage.answerCounterSignatoryContactDetailsAmendLicence(c.CONTACT_PHONE_SECONDARY, c.CONTACT_EMAIL_COUNTERSIGNATORY);
-      await pages.eppWhatIsYourCountersignatorysIdentityDocumentAmendPage.selectCounterSignatoryIdentityDocument('UK driving licence', c.IDENTITY_PASSPORT_UK_NUMBER, c.IDENTITY_PASSPORT_EU_NUMBER, c.IDENTITY_UK_DRIVING_LICENCE_NUMBER);
-      await pages.eppCheckYourAnswersAmendPage.checkYourAnswers();
-      await pages.eppDeclarationAmendPage.answerDeclarationAmendLicence();
+      await pages.eppCountersignatoryDetailsAmendPage.completeCountersignatoryDetailsAmendPage(c.TITLE_MR, c.COUNTERSIGNATORY_FIRST_NAME, c.COUNTERSIGNATORY_MIDDLE_NAME, c.COUNTERSIGNATORY_LAST_NAME, c.COUNTERSIGNATORY_KNOWN_FOR, c.COUNTERSIGNATORY_KNOWN_HOW, c.COUNTERSIGNATORY_OCCUPATION);
+      await pages.eppCountersignatoryAddressAmendPage.completeCountersignatoryAddressAmendPage(c.COUNTERSIGNATORY_ADDRESS_LINE_1, c.COUNTERSIGNATORY_ADDRESS_LINE_2, c.COUNTERSIGNATORY_CITY, c.COUNTERSIGNATORY_POSTCODE);
+      await pages.eppCountersignatorysContactDetailsAmendPage.completeCountersignatorysContactDetailsAmendPage(c.CONTACT_PHONE_SECONDARY, c.CONTACT_EMAIL_COUNTERSIGNATORY);
+      await pages.eppWhatIsYourCountersignatorysIdentityDocumentAmendPage.completeWhatIsYourCountersignatorysIdentityDocumentAmendPage('UK driving licence', c.IDENTITY_PASSPORT_UK_NUMBER, c.IDENTITY_PASSPORT_EU_NUMBER, c.IDENTITY_UK_DRIVING_LICENCE_NUMBER);
+      await pages.eppCheckYourAnswersAmendPage.completeCheckYourAnswersAmendPage();
+      await pages.eppDeclarationAmendPage.completeDeclarationAmendPage();
       break;
     case 'T8: Replace a licence - stolen':
       await pages.eppWhatTypeOfApplicationDoYouNeedToMakePage.completeWhatTypeOfApplicationDoYouNeedToMakePage('Replace a licence');

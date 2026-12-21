@@ -13,12 +13,8 @@ export class eppCheckYourAnswersAmendPage extends basePage {
       : "Check your answers";
   }
 
-  async checkYourAnswers(): Promise<void> {
+  async completeCheckYourAnswersAmendPage(): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.clickContinueButton();
   }
 }
-
-
-
-
-

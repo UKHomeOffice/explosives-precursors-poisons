@@ -20,7 +20,9 @@ export class eppDeclarationAmendPage extends basePage {
       : "Declaration";
   }
 
-  async answerDeclarationAmendLicence(): Promise<void> {
+  async completeDeclarationAmendPage(): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
+
     if (await this.declarationCheckbox.isVisible().catch(() => false)) {
       await this.declarationCheckbox.check();
     } else {

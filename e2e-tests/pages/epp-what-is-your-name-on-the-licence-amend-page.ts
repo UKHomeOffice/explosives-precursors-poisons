@@ -22,7 +22,8 @@ export class eppWhatIsYourNameOnTheLicenceAmendPage extends basePage {
       : "What is your name on the licence?";
   }
 
-  async answerNameOnLicence(titleValue: string, firstName: string, middleName: string, lastName: string): Promise<void> {
+  async completeWhatIsYourNameOnTheLicenceAmendPage(titleValue: string, firstName: string, middleName: string, lastName: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.titleSelect.selectOption(titleValue);
     await this.fillField(this.firstNameInput, firstName);
     await this.fillField(this.middleNameInput, middleName);

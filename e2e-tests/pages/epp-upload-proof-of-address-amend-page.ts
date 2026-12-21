@@ -16,7 +16,8 @@ export class eppUploadProofOfAddressAmendPage extends basePage {
       : "Upload proof of address";
   }
 
-  async answerEPPAddressProofUpload(filePath: string): Promise<void> {
+  async completeUploadProofOfAddressAmendPage(filePath: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.uploadInput.setInputFiles(filePath);
     await this.uploadInput.setInputFiles(filePath);
 

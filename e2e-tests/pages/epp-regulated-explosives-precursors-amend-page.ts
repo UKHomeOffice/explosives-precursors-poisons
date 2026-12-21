@@ -13,24 +13,10 @@ export class eppRegulatedExplosivesPrecursorsAmendPage extends basePage {
       : "Regulated explosives precursors";
   }
 
-  async answerYesAmendExplosivePrecursorsOnLicence(value: string): Promise<void> {
-    await this.selectCheckboxOptionWithText(value);
-    await this.clickContinueButton();
-  }
-
-  async answerNoAmendExplosivePrecursorsOnLicence(value: string): Promise<void> {
-    await this.selectCheckboxOptionWithText(value);
-    await this.clickContinueButton();
-  }
-
-  async answerNeedToAmendExplosivePrecursors(value: string): Promise<boolean> {
+  async completeRegulatedExplosivesPrecursorsAmendPage(value: string): Promise<boolean> {
+    await this.assertPageTitle(await this.expectedPageTitle()); 
     await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
     return (value || '').toLowerCase() === 'yes';
   }
 }
-
-
-
-
-

@@ -22,12 +22,13 @@ export class eppCountersignatoryAddressAmendPage extends basePage {
       : "Countersignatory address";
   }
 
-  async answerCounterSignatoryAddressAmendLicence(
+  async completeCountersignatoryAddressAmendPage(
     addressLine1: string,
     addressLine2: string,
     city: string,
     postcode: string,
   ): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.fillField(this.line1Input, addressLine1);
     await this.fillField(this.line2Input, addressLine2);
     await this.fillField(this.cityInput, city);
@@ -35,8 +36,3 @@ export class eppCountersignatoryAddressAmendPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-
-

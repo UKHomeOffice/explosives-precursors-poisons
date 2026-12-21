@@ -18,7 +18,7 @@ export class eppWhatIsYourNewAddressAmendPage extends basePage {
       : "What is your new address?";
   }
 
-  async answerNewAddress(
+  async completeWhatIsYourNewAddressAmendPage(
     addressLine1: string,
     addressLine2: string,
     city: string,
@@ -29,6 +29,7 @@ export class eppWhatIsYourNewAddressAmendPage extends basePage {
     month: string,
     year: string,
   ): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.fillAny(['Address line 1', 'Address line 1 (or building name)'], addressLine1);
     await this.fillAny(['Address line 2 (optional)', 'Address line 2'], addressLine2);
     await this.fillAny(['Town or city', 'Town'], city);

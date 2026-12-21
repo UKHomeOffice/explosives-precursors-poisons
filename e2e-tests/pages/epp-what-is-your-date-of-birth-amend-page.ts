@@ -13,7 +13,9 @@ export class eppWhatIsYourDateOfBirthAmendPage extends basePage {
       : "What is your date of birth?";
   }
 
-  async answerDobLicence(day: string, month: string, year: string): Promise<void> {
+  async completeWhatIsYourDateOfBirthAmendPage(day: string, month: string, year: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.fillDate(day, month, year);
     await this.clickContinueButton();
   }

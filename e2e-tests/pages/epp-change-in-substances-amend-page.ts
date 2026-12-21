@@ -13,24 +13,10 @@ export class eppChangeInSubstancesAmendPage extends basePage {
       : "Change in substances";
   }
 
-  async answerYesAmendSubstance(value: string): Promise<void> {
-    await this.selectCheckboxOptionWithText(value);
-    await this.clickContinueButton();
-  }
-
-  async answerNoAmendSubstance(value: string): Promise<void> {
-    await this.selectCheckboxOptionWithText(value);
-    await this.clickContinueButton();
-  }
-
-  async answerNeedToAmendSubstance(value: string): Promise<boolean> {
+  async completeChangeInSubstancesAmendPage(value: string): Promise<boolean> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
     return (value || '').toLowerCase() === 'yes';
   }
 }
-
-
-
-
-
