@@ -12,13 +12,9 @@ export class eppMedicalDeclarationPage extends basePage {
       ? "Error: Medical declaration"
       : "Medical declaration";
   }
-
-  async MedicalDeclareEpp(): Promise<void> {
-    await this.page.getByLabel('I have read and agree to this medical declaration', { exact: true }).first().check();
+  async completeMedicalDeclarationPage(text: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
+    await this.selectCheckboxOptionWithText(text);
     await this.clickContinueButton();
   }
 }
-
-
-
-

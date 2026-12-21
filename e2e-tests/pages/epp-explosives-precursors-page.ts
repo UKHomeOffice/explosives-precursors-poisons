@@ -69,7 +69,8 @@ export class eppExplosivesPrecursorsPage extends basePage {
     await this.choose('Sulfuric acid above 15% (weight by weight)');
   }
 
-  async selectPrecursorFromList(precursor: string): Promise<void> {
+  async completeExplosivesPrecursorsPage(precursor: string): Promise<void> {
+    // await this.assertPageTitle(await this.expectedPageTitle());
     const map: Record<string, () => Promise<void>> = {
       'Ammonium nitrate at or above 16% nitrogen': () => this.selectAmmonium(),
       'Hexamine': () => this.selectHexamine(),

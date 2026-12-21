@@ -19,26 +19,17 @@ export class eppOtherLicencesPage extends basePage {
       : "Other licences";
   }
 
-  async selectOtherLicences(licenceType: string, response: string): Promise<void> {
-    const normalized = (response || '').toLowerCase() === c.YES.toLowerCase()
-      ? c.YES.toLowerCase()
-      : c.NO.toLowerCase();
-    const selector = `input[type="radio"][name*="${licenceType}"][value="${normalized}"]`;
-    const radio = this.page.locator(selector).first();
-    if (await radio.isVisible().catch(() => false)) {
-      await radio.check();
-      return;
-    }
 
-    if (normalized === c.YES.toLowerCase()) {
-      await this.yesChoice.check();
-      return;
-    }
+  async completeOtherLicencesPage(firearmsLicence: string, firearmsOpt: string, shotgunLicence: string, shotgunOpt: string, refusedLicence: string, refusedOpt: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
 
-    await this.noChoice.check();
+    const firearmsSelector = `input[type="radio"][name*="${firearmsLicence}"][value="${firearmsOpt.toLowerCase()}"]`;
+    const shotgunSelector = `input[type="radio"][name*="${shotgunLicence}"][value="${shotgunOpt.toLowerCase()}"]`;
+    const refusedSelector = `input[type="radio"][name*="${refusedLicence}"][value="${refusedOpt.toLowerCase()}"]`;
+
+    await this.page.locator(firearmsSelector).first().check();
+    await this.page.locator(shotgunSelector).first().check();
+    await this.page.locator(refusedSelector).first().check();
+    await this.clickContinueButton();
   }
 }
-
-
-
-

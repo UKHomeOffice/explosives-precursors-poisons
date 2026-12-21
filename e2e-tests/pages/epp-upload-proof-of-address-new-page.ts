@@ -16,10 +16,10 @@ export class eppUploadProofOfAddressNewPage extends basePage {
       : "Upload proof of address";
   }
 
-  async answerEPPAddressProofUpload(filePath: string): Promise<void> {
+  async completeUploadProofOfAddressNewPage(filePath: string): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
     await this.uploadInput.setInputFiles(filePath);
     await this.uploadInput.setInputFiles(filePath);
-
     await this.clickContinueButton();
   }
 }

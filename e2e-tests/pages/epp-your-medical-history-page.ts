@@ -19,23 +19,15 @@ export class eppYourMedicalHistoryPage extends basePage {
       : "Your medical history";
   }
 
-  async selectMedicalAdviceAndReceivedTreatment(fieldKey: string, response: string): Promise<void> {
-    const normalized = (response || '').toLowerCase() === c.YES.toLowerCase()
-      ? c.YES.toLowerCase()
-      : c.NO.toLowerCase();
-    const selector = `#new-renew-${fieldKey}-${normalized}`;
-    const radio = this.page.locator(selector).first();
-    if (await radio.isVisible().catch(() => false)) {
-      await radio.check();
-      return;
-    }
+    async completeYourMedicalHistoryPage(hasSeenDoctor: string, hasSeenDoctorOpt: string, receivedTreatment: string, receivedTreatmentOpt: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
 
-    if (normalized === c.YES.toLowerCase()) {
-      await this.yesChoice.check();
-      return;
-    }
+    const hasSeenDoctorSelector = `#new-renew-${hasSeenDoctor}-${hasSeenDoctorOpt.toLowerCase()}`;
+    const receivedTreatmentSelector = `#new-renew-${receivedTreatment}-${receivedTreatmentOpt.toLowerCase()}`;
 
-    await this.noChoice.check();
+    await this.page.locator(hasSeenDoctorSelector).first().check();
+    await this.page.locator(receivedTreatmentSelector).first().check();
+    await this.clickContinueButton();
   }
 }
 

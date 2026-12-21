@@ -28,7 +28,7 @@ export class eppYourDoctorsContactDetailsPage extends basePage {
       : "Your doctor’s contact details";
   }
 
-  async answerDoctorContactDetails(
+  async completeYourDoctorsContactDetailsPage(
     doctorName: string,
     addressLine1: string,
     addressLine2: string,
@@ -37,6 +37,7 @@ export class eppYourDoctorsContactDetailsPage extends basePage {
     postcode: string,
     countryValue: string,
   ): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
     await this.fillField(this.doctorNameInput, doctorName);
     await this.fillField(this.addressLine1Input, addressLine1);
     await this.fillField(this.addressLine2Input, addressLine2);
@@ -44,7 +45,6 @@ export class eppYourDoctorsContactDetailsPage extends basePage {
     await this.fillField(this.countyInput, countyValue);
     await this.fillField(this.postcodeInput, postcode);
     await this.fillField(this.countryInput, countryValue);
-
     await this.clickContinueButton();
   }
 }

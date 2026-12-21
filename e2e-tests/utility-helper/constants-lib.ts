@@ -68,7 +68,7 @@ export class ConstantsLib {
   static readonly POISON_AMOUNT_UNIT = 'grams';
   static readonly POISON_COMPOUND_OR_SALT = 'DNP salt needed';
   static readonly POISON_CONCENTRATION = '8';
-  static readonly POISON_STORE_OTHER_ADDRESS = 'store 243, chesterfield cr04wr';
+  static readonly OTHER_ADDRESS = 'store 243, chesterfield cr04wr';
   static readonly POISON_USE_OTHER_ADDRESS = 'use 243, chesterfield cr04wr';
   static readonly HOME_ADDRESS_LINE_1 = '1 Test Street';
   static readonly HOME_ADDRESS_LINE_2 = 'Test Area';

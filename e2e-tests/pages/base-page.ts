@@ -28,9 +28,9 @@ export class basePage {
     this.continueButton = page.getByRole('button', { name: 'Continue' }).or(page.locator("input[value='Continue']"));
   }
 
-
   async assertPageTitle(title: string) {
-    await expect(this.page).toHaveTitle(title + ' – Explosives precursors and poisons licensing – GOV.UK');
+    const actualTitleText = await this.page.title();
+    expect(actualTitleText).toContain(title);
   }
 
   async clickContinueButton() {

@@ -13,12 +13,8 @@ export class eppExplosivesPrecursorsOnYourLicenceNewPage extends basePage {
       : "Explosives precursors on your licence";
   }
 
-  async addAnotherExplosivePrecursors(): Promise<void> {
-    await this.clickContinueButton();
-  }
-
-  async explosiveAndPrecursorsSummary(): Promise<void> {
+  async completeExplosivesPrecursorsOnYourLicenceNewPage(): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.clickContinueButton();
   }
 }
-

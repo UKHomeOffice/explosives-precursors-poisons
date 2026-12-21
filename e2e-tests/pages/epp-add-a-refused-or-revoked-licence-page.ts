@@ -21,14 +21,18 @@ export class eppAddARefusedOrRevokedLicencePage extends basePage {
       : "Add a refused or revoked licence";
   }
 
-  async reasonAndDateFirearmRefused(reason: string, day: string, month: string, year: string): Promise<void> {
+  async completeAddARefusedOrRevokedLicenceFirearmRefusedPage(reason: string, day: string, month: string, year: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.firearmsOption.check();
     await this.fillField(this.reasonInput, reason);
     await this.fillDate(day, month, year);
     await this.clickContinueButton();
   }
 
-  async reasonAndDateShotGunRefused(reason: string, day: string, month: string, year: string): Promise<void> {
+  async completeAddARefusedOrRevokedLicenceShotGunRefusedPage(reason: string, day: string, month: string, year: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.shotgunOption.check();
     await this.fillField(this.reasonInput, reason);
     await this.fillDate(day, month, year);

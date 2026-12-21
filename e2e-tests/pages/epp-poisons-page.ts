@@ -113,7 +113,7 @@ export class eppPoisonsPage extends basePage {
     await this.choose('Zinc phosphide');
   }
 
-  async selectPoisonFromList(poison: string): Promise<void> {
+  async completePoisonsPage(poison: string): Promise<void> {
     const map: Record<string, () => Promise<void>> = {
       '2,4- Dinitrophenol and derivatives including sodium dinitrophenolate': () => this.select24Dinitrophenol(),
       '2,4-dinitrophenol and its compounds including dinitrophenolate': () => this.select24Dinitrophenol(),

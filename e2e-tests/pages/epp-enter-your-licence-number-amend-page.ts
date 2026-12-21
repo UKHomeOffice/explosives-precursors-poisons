@@ -17,6 +17,8 @@ export class eppEnterYourLicenceNumberAmendPage extends basePage {
   }
 
   async enterLicenceNumberToAmend(licenceNumber: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.fillField(this.licenceNumberInput, licenceNumber);
     await this.clickContinueButton();
   }

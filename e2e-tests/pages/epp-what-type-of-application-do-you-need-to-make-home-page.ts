@@ -19,7 +19,7 @@ export class eppWhatTypeOfApplicationDoYouNeedToMakeHomePage extends basePage {
   }
 
   async openEPPPage(): Promise<void> {
-    await this.page.goto('/application-type');
+    await this.page.goto('/');
 
     if (await this.acceptCookiesButton.isVisible().catch(() => false)) {
       await this.acceptCookiesButton.click();
@@ -28,6 +28,8 @@ export class eppWhatTypeOfApplicationDoYouNeedToMakeHomePage extends basePage {
     if (await this.hideCookieBannerButton.isVisible().catch(() => false)) {
       await this.hideCookieBannerButton.click();
     }
+
+    await this.assertPageTitle(await this.expectedPageTitle());
   }
 }
 

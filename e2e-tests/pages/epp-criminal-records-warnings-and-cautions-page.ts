@@ -13,17 +13,9 @@ export class eppCriminalRecordsWarningsAndCautionsPage extends basePage {
       : "Criminal records, warnings and cautions";
   }
 
-  async answerYesCriminalQuestions(): Promise<void> {
-    await this.page.getByRole('radio', { name: /^yes$/i }).first().check();
-    await this.clickContinueButton();
-  }
-
-  async answerNoCriminalQuestions(): Promise<void> {
-    await this.page.getByRole('radio', { name: /^no$/i }).first().check();
+  async completeCriminalRecordsWarningsAndCautionsPage(option: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
+    await this.selectCheckboxOptionWithText(option);
     await this.clickContinueButton();
   }
 }
-
-
-
-

@@ -16,7 +16,9 @@ export class eppOtherNationalitiesPage extends basePage {
       : "Other nationalities";
   }
 
-  async answerOtherNationalitiesQuestions(nationality: string): Promise<void> {
+  async completeOtherNationalitiesPage(nationality: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.fillField(this.nationalityInput, nationality);
     await this.clickContinueButton();
   }

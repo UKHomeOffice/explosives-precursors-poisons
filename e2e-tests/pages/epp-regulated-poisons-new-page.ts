@@ -19,22 +19,9 @@ export class eppRegulatedPoisonsNewPage extends basePage {
       : "Regulated poisons";
   }
 
-  async selectRegulatedPoisonRadioButton(responseRegulated: string): Promise<void> {
-    const normalized = (responseRegulated || '').toLowerCase() === c.YES.toLowerCase()
-      ? c.YES.toLowerCase()
-      : c.NO.toLowerCase();
-    const radio = normalized === c.YES.toLowerCase() ? this.yesChoice : this.noChoice;
-    if (await radio.isVisible().catch(() => false)) {
-      await radio.check();
-    } else if (normalized === c.YES.toLowerCase()) {
-      await this.yesChoice.check();
-    } else {
-      await this.noChoice.check();
-    }
+  async completeRegulatedPoisonsNewPage(responseRegulated: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
+    await this.selectCheckboxOptionWithText(responseRegulated);
     await this.clickContinueButton();
   }
 }
-
-
-
-

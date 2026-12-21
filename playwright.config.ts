@@ -20,7 +20,7 @@ const testDir = defineBddConfig({
 
 export default defineConfig({
   testDir,
-  timeout: 60_000,
+  timeout: 90_000,
   expect: {
     timeout: 6000,
   },

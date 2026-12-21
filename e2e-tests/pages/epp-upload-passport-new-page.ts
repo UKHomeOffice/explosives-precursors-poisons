@@ -13,7 +13,9 @@ export class eppUploadPassportNewPage extends basePage {
       : "Upload passport";
   }
 
-  async uploadEUPassportEvidenceEpp(filePath: string): Promise<void> {
+  async completeUploadPassportNewPage(filePath: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.uploadFirstInput(filePath);
     await this.clickContinueButton();
   }

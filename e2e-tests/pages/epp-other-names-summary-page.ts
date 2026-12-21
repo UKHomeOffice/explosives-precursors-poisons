@@ -13,7 +13,8 @@ export class eppOtherNamesSummaryPage extends basePage {
       : "Other names summary";
   }
 
-  async answerOtherNamesSummary(): Promise<void> {
+  async completeOtherNamesSummaryPage(): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.clickContinueButton();
   }
 }

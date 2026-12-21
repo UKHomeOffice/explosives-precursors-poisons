@@ -13,12 +13,8 @@ export class eppPoisonsOnYourLicenceNewPage extends basePage {
       : "Poisons on your licence";
   }
 
-  async addAnotherPoison(): Promise<void> {
-    await this.page.getByRole('link', { name: 'Add another explosives precursors', exact: true }).click();
-  }
-
-  async PoisonOnLicenceSummary(): Promise<void> {
+  async completePoisonsOnYourLicenceNewPage(): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.clickContinueButton();
   }
 }
-

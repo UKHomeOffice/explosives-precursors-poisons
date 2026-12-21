@@ -34,28 +34,34 @@ export class eppAmmoniumNitrateAtOrAbove16NitrogenPage extends basePage {
       : "Ammonium nitrate at or above 16% nitrogen";
   }
 
-  async answerAmmoniumNitrate(reason: string, amount: string, amountUnit: string, concentration: string): Promise<void> {
+
+  async completeSelectedChemicalPage(reason: string, amount: string, amountUnit: string, concentration: string, storeAddress: string, useAddress: string, addressValue: string): Promise<void> {
+    // await this.assertPageTitle(await this.expectedPageTitle());
     await this.fillField(this.reasonInput, reason);
     await this.fillField(this.amountInput, amount);
     await this.amountUnitInput.selectOption(amountUnit);
     await this.fillField(this.concentrationInput, concentration);
-  }
 
-  async storeInUkAddress(): Promise<void> {
-    await this.homeStoreOption.click();
-  }
+    switch (storeAddress.toLowerCase()) {
+      case 'store in uk address':
+        await this.homeStoreOption.click();
+        break;
+      case 'store in other address':
+        await this.otherStoreOption.click();
+        await this.fillField(this.storeOtherAddressInput, addressValue);
+        break;
+    }
 
-  async storeInOtherAddress(otherAddress: string): Promise<void> {
-    await this.otherStoreOption.click();
-    await this.fillField(this.storeOtherAddressInput, otherAddress);
-  }
+    switch (useAddress.toLowerCase()) {
+      case 'use in uk address':
+        await this.homeUseOption.click();
+        break;
+      case 'use in other address':
+        await this.otherUseOption.click();
+        await this.fillField(this.useOtherAddressInput, addressValue);
+        break;
+    }
 
-  async useUkAddress(): Promise<void> {
-    await this.homeUseOption.click();
-  }
-
-  async useOtherAddress(otherAddress: string): Promise<void> {
-    await this.otherUseOption.click();
-    await this.fillField(this.useOtherAddressInput, otherAddress);
+    await this.clickContinueButton();
   }
 }

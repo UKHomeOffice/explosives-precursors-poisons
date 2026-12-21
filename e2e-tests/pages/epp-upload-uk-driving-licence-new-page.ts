@@ -13,12 +13,9 @@ export class eppUploadUKDrivingLicenceNewPage extends basePage {
       : "Upload UK driving licence";
   }
 
-  async uploadUKDrivingLicenceEpp(filePath: string): Promise<void> {
+  async completeUploadUKDrivingLicenceNewPage(filePath: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.uploadFirstInput(filePath);
     await this.clickContinueButton();
   }
 }
-
-
-
-

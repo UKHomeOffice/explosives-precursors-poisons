@@ -63,7 +63,6 @@ import { eppRegulatedExplosivesPrecursorsAmendPage } from '../pages/epp-regulate
 import { eppRegulatedPoisonsAmendPage } from '../pages/epp-regulated-poisons-amend-page';
 import { eppRegulatedPoisonsNewPage } from '../pages/epp-regulated-poisons-new-page';
 import { eppRegulatedPoisonsReplacePage } from '../pages/epp-regulated-poisons-replace-page';
-import { eppPreviousAddressesForLast5YearsPage } from '../pages/epp-previous-addresses-for-last-5-years-page';
 import { eppUploadBritishPassportNewPage } from '../pages/epp-upload-british-passport-new-page';
 import { eppUploadBritishPassportReplacePage } from '../pages/epp-upload-british-passport-replace-page';
 import { eppUploadCertificateOfGoodConductOptionalNewPage } from '../pages/epp-upload-certificate-of-good-conduct-optional-new-page';
@@ -162,7 +161,6 @@ export type Pages = {
   eppRegulatedPoisonsAmendPage: eppRegulatedPoisonsAmendPage;
   eppRegulatedPoisonsNewPage: eppRegulatedPoisonsNewPage;
   eppRegulatedPoisonsReplacePage: eppRegulatedPoisonsReplacePage;
-  eppPreviousAddressesForLast5YearsPage: eppPreviousAddressesForLast5YearsPage;
   eppUploadBritishPassportNewPage: eppUploadBritishPassportNewPage;
   eppUploadBritishPassportReplacePage: eppUploadBritishPassportReplacePage;
   eppUploadCertificateOfGoodConductOptionalNewPage: eppUploadCertificateOfGoodConductOptionalNewPage;
@@ -264,7 +262,6 @@ export const test = base.extend<{ pages: Pages }>({
       eppRegulatedPoisonsAmendPage: new eppRegulatedPoisonsAmendPage(page),
       eppRegulatedPoisonsNewPage: new eppRegulatedPoisonsNewPage(page),
       eppRegulatedPoisonsReplacePage: new eppRegulatedPoisonsReplacePage(page),
-      eppPreviousAddressesForLast5YearsPage: new eppPreviousAddressesForLast5YearsPage(page),
       eppUploadBritishPassportNewPage: new eppUploadBritishPassportNewPage(page),
       eppUploadBritishPassportReplacePage: new eppUploadBritishPassportReplacePage(page),
       eppUploadCertificateOfGoodConductOptionalNewPage: new eppUploadCertificateOfGoodConductOptionalNewPage(page),

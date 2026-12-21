@@ -20,13 +20,16 @@ export class eppWhichIdentityDocumentDoYouWantToUseNewPage extends basePage {
       : "Which identity document do you want to use?";
   }
 
-  async answerIdentityDocBritishPassport(passportNumber: string): Promise<void> {
+  async completeIdentityDocBritishPassport(passportNumber: string): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.selectCheckboxOptionWithText('British passport');
     await this.fillField(this.passportNumberLabelInput, passportNumber);
     await this.clickContinueButton();
   }
 
-  async answerIdentityDocEU(passportNumber: string): Promise<void> {
+  async completeIdentityDocEU(passportNumber: string): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectCheckboxOptionWithText('Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein');
     if (await this.euPassportInput.count()) {
       await this.fillField(this.euPassportInput, passportNumber);
@@ -36,7 +39,8 @@ export class eppWhichIdentityDocumentDoYouWantToUseNewPage extends basePage {
     await this.clickContinueButton();
   }
 
-  async answerIdentityUKDrivingLicence(drivingLicenceNumber: string): Promise<void> {
+  async completeIdentityUKDrivingLicence(drivingLicenceNumber: string): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectCheckboxOptionWithText('UK driving licence');
     await this.fillField(this.drivingLicenceLabelInput, drivingLicenceNumber);
     await this.clickContinueButton();
