@@ -9,8 +9,8 @@ export class checkYourAnswerNewAppEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Check your answers'
-      : 'Check your answers';
+      ? "Error: Check your answers"
+      : "Check your answers";
   }
 
   async newAppSummaryPage(): Promise<void> {

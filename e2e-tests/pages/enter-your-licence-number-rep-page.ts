@@ -13,7 +13,11 @@ export class enterYourLicenceNumberRepPage extends basePage {
     this.byLabelInput = this.page.getByLabel('Licence number', { exact: true }).first();
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Enter your licence number"
+      : "Enter your licence number";
   }
 
   async answerLicenceNumber(licenceNumber: string): Promise<void> {

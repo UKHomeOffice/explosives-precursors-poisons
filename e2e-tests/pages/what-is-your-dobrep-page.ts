@@ -6,7 +6,11 @@ export class whatIsYourDOBRepPage extends basePage {
     super(page);
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: What is your date of birth?"
+      : "What is your date of birth?";
   }
 
   async answerDOB(day: string, month: string, year: string): Promise<void> {

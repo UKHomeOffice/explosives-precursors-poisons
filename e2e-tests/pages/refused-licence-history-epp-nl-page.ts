@@ -9,8 +9,8 @@ export class refusedLicenceHistoryEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Revoked or refused licence history'
-      : 'Revoked or refused licence history';
+      ? "Error: Revoked or refused licence history"
+      : "Revoked or refused licence history";
   }
 
   async addAnotherRefusal(): Promise<void> {

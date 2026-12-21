@@ -12,8 +12,8 @@ export class explosivesPrecursorsAmendLicencePage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Explosives precursors'
-      : 'Explosives precursors';
+      ? "Error: Explosives precursors"
+      : "Explosives precursors";
   }
 
   private async choose(label: string) {

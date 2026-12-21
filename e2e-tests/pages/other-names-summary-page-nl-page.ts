@@ -9,8 +9,8 @@ export class otherNamesSummaryPageNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Other names summary'
-      : 'Other names summary';
+      ? "Error: Other names summary"
+      : "Other names summary";
   }
 
   async answerOtherNamesSummary(): Promise<void> {

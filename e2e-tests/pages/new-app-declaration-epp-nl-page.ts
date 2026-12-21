@@ -18,8 +18,8 @@ export class newAppDeclarationEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Declaration'
-      : 'Declaration';
+      ? "Error: Declaration"
+      : "Declaration";
   }
 
   async clickCheckBoxNewApp(): Promise<void> {

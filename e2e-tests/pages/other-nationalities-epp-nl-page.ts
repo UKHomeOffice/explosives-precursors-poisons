@@ -12,8 +12,8 @@ export class otherNationalitiesEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Other nationalities'
-      : 'Other nationalities';
+      ? "Error: Other nationalities"
+      : "Other nationalities";
   }
 
   async answerOtherNationalitiesQuestions(nationality: string): Promise<void> {

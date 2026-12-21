@@ -11,7 +11,11 @@ export class whatIsYourNameOnTheLicenceRepPage extends basePage {
     this.middleNameInput = this.page.getByLabel('Middle names (optional)', { exact: true }).first();
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: What is your name on the licence?"
+      : "What is your name on the licence?";
   }
 
   async answerNameOnLicence(title: string, firstName: string, middleName: string, lastName: string): Promise<void> {

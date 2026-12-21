@@ -6,7 +6,11 @@ export class uploadCertificateOfGoodConductRepPage extends basePage {
     super(page);
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Upload certificate of good conduct (optional)"
+      : "Upload certificate of good conduct (optional)";
   }
 
   async answerCertificateOfGoodConduct(filePath: string): Promise<void> {

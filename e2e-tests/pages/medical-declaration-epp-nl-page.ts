@@ -9,8 +9,8 @@ export class medicalDeclarationEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Medical declaration'
-      : 'Medical declaration';
+      ? "Error: Medical declaration"
+      : "Medical declaration";
   }
 
   async MedicalDeclareEpp(): Promise<void> {

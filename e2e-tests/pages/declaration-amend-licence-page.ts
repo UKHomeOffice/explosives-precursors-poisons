@@ -13,7 +13,11 @@ export class declarationAmendLicencePage extends basePage {
     this.submitButton = this.page.getByRole('button', { name: /^submit$/i }).first();
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Declaration"
+      : "Declaration";
   }
 
   async answerDeclarationAmendLicence(): Promise<void> {

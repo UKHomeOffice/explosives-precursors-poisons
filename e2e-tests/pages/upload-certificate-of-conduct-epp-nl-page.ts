@@ -14,8 +14,8 @@ export class uploadCertificateOfConductEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Upload UK driving licence'
-      : 'Upload UK driving licence';
+      ? "Error: Upload certificate of good conduct (optional)"
+      : "Upload certificate of good conduct (optional)";
   }
 
   async uploadCertificateConductEpp(filePath: string): Promise<void> {

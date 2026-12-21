@@ -15,8 +15,8 @@ export class regulatedPoisonsEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Regulated poisons'
-      : 'Regulated poisons';
+      ? "Error: Regulated poisons"
+      : "Regulated poisons";
   }
 
   async selectRegulatedPoisonRadioButton(responseRegulated: string): Promise<void> {

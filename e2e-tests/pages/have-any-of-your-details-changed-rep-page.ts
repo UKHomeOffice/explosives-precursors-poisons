@@ -6,7 +6,11 @@ export class haveAnyOfYourDetailsChangedRepPage extends basePage {
     super(page);
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Have any of your details changed since the licence was issued?"
+      : "Have any of your details changed since the licence was issued?";
   }
 
   async answerYesHaveDetailsChanged(value: string): Promise<void> {

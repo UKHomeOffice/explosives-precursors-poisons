@@ -6,7 +6,11 @@ export class uploadPassportRepPage extends basePage {
     super(page);
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Upload passport"
+      : "Upload passport";
   }
 
   async answerEUPassport(filePath: string): Promise<void> {

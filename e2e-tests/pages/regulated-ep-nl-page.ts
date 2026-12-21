@@ -12,7 +12,11 @@ export class regulatedEpNLPage extends basePage {
     this.noChoice = this.page.locator('#new-renew-regulated-explosives-precursors-options-no').first();
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Regulated explosives precursors"
+      : "Regulated explosives precursors";
   }
 
   async selectRegulatedEPRadioButton(responseRegulated: string): Promise<void> {

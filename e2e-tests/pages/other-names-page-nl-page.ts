@@ -14,8 +14,8 @@ export class otherNamesPageNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Other names – Apply for an explosives and precursor chemicals licence'
-      : 'Other names – Apply for an explosives and precursor chemicals licence';
+      ? "Error: Other names"
+      : "Other names";
   }
 
   async answerOtherNameDetails(

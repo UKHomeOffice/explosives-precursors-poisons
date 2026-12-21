@@ -24,8 +24,8 @@ export class counterDetailsEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Countersignatory details'
-      : 'Countersignatory details';
+      ? "Error: Countersignatory details"
+      : "Countersignatory details";
   }
 
   async answerCounterSignatoryDetails(

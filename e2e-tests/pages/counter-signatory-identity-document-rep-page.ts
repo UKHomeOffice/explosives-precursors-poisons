@@ -13,7 +13,11 @@ export class counterSignatoryIdentityDocumentRepPage extends basePage {
     this.drivingLicenceInput = this.page.locator('#replace-countersignatory-Uk-driving-licence-number').first();
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: What is your countersignatory’s identity document?"
+      : "What is your countersignatory’s identity document?";
   }
 
   async answerCounterSignatoryDocBritishPassport(passportNumber: string): Promise<void> {

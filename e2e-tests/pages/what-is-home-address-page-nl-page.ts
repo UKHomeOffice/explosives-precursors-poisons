@@ -22,8 +22,8 @@ export class whatIsHomeAddressPageNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: What is your home address?'
-      : 'What is your home address?';
+      ? "Error: What is your home address?"
+      : "What is your home address?";
   }
 
   async completeWhatIsYourHomeAddressPage(

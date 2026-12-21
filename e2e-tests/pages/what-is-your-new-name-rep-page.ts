@@ -11,7 +11,11 @@ export class whatIsYourNewNameRepPage extends basePage {
     this.middleNameInput = this.page.getByLabel('Middle names (optional)', { exact: true }).first();
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: What is your new name?"
+      : "What is your new name?";
   }
 
   async answerNameOnLicence(

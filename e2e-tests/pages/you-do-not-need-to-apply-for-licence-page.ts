@@ -10,8 +10,8 @@ export class youDoNotNeedToApplyForLicencePage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: You do not need to apply for a licence – Renew an explosives and precursor chemicals licence'
-      : 'You do not need to apply for a licence – Renew an explosives and precursor chemicals licence';
+      ? "Error: You do not need to apply for a licence"
+      : "You do not need to apply for a licence";
   }
 }
 

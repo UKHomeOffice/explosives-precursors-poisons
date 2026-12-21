@@ -6,7 +6,11 @@ export class whyDoYouNeedReplacementLicenceRepPage extends basePage {
     super(page);
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Why do you need a replacement licence?"
+      : "Why do you need a replacement licence?";
   }
 
   async licenceWasStolen(): Promise<void> {

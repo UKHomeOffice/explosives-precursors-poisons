@@ -9,8 +9,8 @@ export class whatAreYourContactDetailsAmendLicencePage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: What are your contact details?'
-      : 'What are your contact details?';
+      ? "Error: What are your contact details?"
+      : "What are your contact details?";
   }
 
   async whatAreYourContactDetailsAmend(phoneValue: string, emailValue: string): Promise<void> {

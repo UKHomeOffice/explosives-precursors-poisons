@@ -12,8 +12,8 @@ export class poisonsAmendLicencePage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Poisons'
-      : 'Poisons';
+      ? "Error: Poisons"
+      : "Poisons";
   }
 
   private async choose(label: string) {

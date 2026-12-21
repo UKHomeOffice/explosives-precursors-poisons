@@ -11,7 +11,11 @@ export class whatIsYourHomeAddressAmendLicencePage extends basePage {
     this.countryTypeaheadInput = this.page.locator('#amend-country').first();
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: What is your home address?"
+      : "What is your home address?";
   }
 
   async homeAddressAmendLicence(

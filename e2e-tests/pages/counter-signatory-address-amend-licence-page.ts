@@ -18,8 +18,8 @@ export class counterSignatoryAddressAmendLicencePage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Countersignatory address'
-      : 'Countersignatory address';
+      ? "Error: Countersignatory address"
+      : "Countersignatory address";
   }
 
   async answerCounterSignatoryAddressAmendLicence(

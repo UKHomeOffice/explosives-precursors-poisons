@@ -12,8 +12,8 @@ export class uploadProofOfAddressAmendLicencePage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Upload proof of address'
-      : 'Upload proof of address';
+      ? "Error: Upload proof of address"
+      : "Upload proof of address";
   }
 
   async answerEPPAddressProofUpload(filePath: string): Promise<void> {

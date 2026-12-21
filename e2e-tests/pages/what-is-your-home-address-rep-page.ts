@@ -6,7 +6,11 @@ export class whatIsYourHomeAddressRepPage extends basePage {
     super(page);
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: What is your home address?"
+      : "What is your home address?";
   }
 
   async answerHomeAddress(

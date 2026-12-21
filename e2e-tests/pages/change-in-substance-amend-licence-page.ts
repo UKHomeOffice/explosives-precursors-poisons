@@ -9,8 +9,8 @@ export class changeInSubstanceAmendLicencePage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Change in substances'
-      : 'Change in substances';
+      ? "Error: Change in substances"
+      : "Change in substances";
   }
 
   async answerYesAmendSubstance(value: string): Promise<void> {

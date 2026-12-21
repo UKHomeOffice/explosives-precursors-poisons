@@ -9,8 +9,8 @@ export class amendLicenceDetailsPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Amend your licence'
-      : 'Amend your licence';
+      ? "Error: Amend your licence"
+      : "Amend your licence";
   }
 
   async answerYesAmendLicenceDetails(value: string): Promise<void> {

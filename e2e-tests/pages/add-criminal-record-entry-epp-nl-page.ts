@@ -9,8 +9,8 @@ export class addCriminalRecordEntryEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Add criminal record entry'
-      : 'Add criminal record entry';
+      ? "Error: Add criminal record entry"
+      : "Add criminal record entry";
   }
 
   async answerCriminalRecordEntry(offenceName: string, country: string, day: string, month: string, year: string): Promise<void> {

@@ -20,8 +20,8 @@ export class yourDetailsPageNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Your details'
-      : 'Your details';
+      ? "Error: Your details"
+      : "Your details";
   }
 
   private async fillTypeahead(input: import('@playwright/test').Locator, value: string, fieldId: string) {

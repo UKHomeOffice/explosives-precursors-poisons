@@ -13,7 +13,7 @@ export const { Given, When, Then } = createBdd(test);
 Given('I visit the EPP page', async ({ pages }) => {
   await pages.homePageEppPage.openEPPPage();
   const title = await pages.whatTypeOfApplicationPage.expectedPageTitle();
-  await expect(pages.whatTypeOfApplicationPage.page).toHaveTitle(title + ' – GOV.UK');
+  await expect(pages.whatTypeOfApplicationPage.page.locator('h1').first()).toHaveText(title);
 });
 
 When('I fill out my answers to the EPP questionnaire for {string}', async ({ pages }, description: string) => {
@@ -432,17 +432,17 @@ Then('I see the EPP result {string}', async ({ pages, page }, expectedResult: st
   switch (expectedResult) {
     case 'New licence not required': {
       const title = await pages.applicationSubmittedNewAppEppNLPage.expectedPageTitle();
-      await expect(pages.applicationSubmittedNewAppEppNLPage.page).toHaveTitle(title + ' – GOV.UK');
+      await expect(pages.applicationSubmittedNewAppEppNLPage.page.locator('h1').first()).toHaveText(title);
       break;
     }
     case 'Renew licence not required': {
       const title = await pages.youDoNotNeedToApplyForLicencePage.expectedPageTitle();
-      await expect(pages.youDoNotNeedToApplyForLicencePage.page).toHaveTitle(title + ' – GOV.UK');
+      await expect(pages.youDoNotNeedToApplyForLicencePage.page.locator('h1').first()).toHaveText(title);
       break;
     }
     case 'Amendment form submitted': {
       const title = await pages.amendmentSubmittedPage.expectedPageTitle();
-      await expect(pages.amendmentSubmittedPage.page).toHaveTitle(title + ' – GOV.UK');
+      await expect(pages.amendmentSubmittedPage.page.locator('h1').first()).toHaveText(title);
       break;
     }
     default:

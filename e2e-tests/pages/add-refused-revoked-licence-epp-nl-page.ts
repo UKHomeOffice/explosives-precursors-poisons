@@ -17,8 +17,8 @@ export class addRefusedRevokedLicenceEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Add a refused or revoked licence'
-      : 'Add a refused or revoked licence';
+      ? "Error: Add a refused or revoked licence"
+      : "Add a refused or revoked licence";
   }
 
   async reasonAndDateFirearmRefused(reason: string, day: string, month: string, year: string): Promise<void> {

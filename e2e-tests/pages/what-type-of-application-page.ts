@@ -9,8 +9,8 @@ export class whatTypeOfApplicationPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: What type of application do you need to make? – Explosives precursors and poisons licensing'
-      : 'What type of application do you need to make? – Explosives precursors and poisons licensing';
+      ? "Error: What type of application do you need to make?"
+      : "What type of application do you need to make?";
   }
 
 

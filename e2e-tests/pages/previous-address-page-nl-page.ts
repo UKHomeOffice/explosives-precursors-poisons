@@ -22,8 +22,8 @@ export class previousAddressPageNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Previous address'
-      : 'Previous address';
+      ? "Error: Previous address"
+      : "Previous address";
   }
 
   async completePreviousHomeAddressPage(

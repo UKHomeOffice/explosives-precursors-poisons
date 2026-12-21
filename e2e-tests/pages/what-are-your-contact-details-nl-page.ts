@@ -9,8 +9,8 @@ export class whatAreYourContactDetailsNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: What are your contact details?'
-      : 'What are your contact details?';
+      ? "Error: What are your contact details?"
+      : "What are your contact details?";
   }
 
   async whatAreYourContactDetailsEPP(phoneValue: string, emailValue: string): Promise<void> {

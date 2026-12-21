@@ -14,8 +14,8 @@ export class whatIsYourNewAddressAmendLicencePage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: What is your new address?'
-      : 'What is your new address?';
+      ? "Error: What is your new address?"
+      : "What is your new address?";
   }
 
   async answerNewAddress(

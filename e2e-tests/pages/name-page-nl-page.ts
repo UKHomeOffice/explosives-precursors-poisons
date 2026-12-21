@@ -9,8 +9,8 @@ export class namePageNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Your name – Apply for an explosives and precursor chemicals licence'
-      : 'Your name – Apply for an explosives and precursor chemicals licence';
+      ? "Error: Your name"
+      : "Your name";
   }
 
   async completeYourNamePage(titleText: string, firstName: string, middleName: string, lastName: string, option: string): Promise<void> {

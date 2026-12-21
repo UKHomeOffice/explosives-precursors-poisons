@@ -28,12 +28,9 @@ export class basePage {
     this.continueButton = page.getByRole('button', { name: 'Continue' }).or(page.locator("input[value='Continue']"));
   }
 
-  async assertPageTitleContains(titleText: string) {
-    await expect(this.pageTitle).toContainText(titleText);
-  }
 
   async assertPageTitle(page: Page, title: string) {
-    await expect(page).toHaveTitle(title + ' – GOV.UK');
+    await expect(page).toHaveTitle(title + ' – Explosives precursors and poisons licensing – GOV.UK');
   }
 
   async clickContinueButton() {
@@ -66,25 +63,6 @@ export class basePage {
     await page.getByRole('button', { name: /continue/i }).first().click();
   }
 
-  static async chooseYesNoForNameFragment(page: Page, nameFragment: string, value: string) {
-    const yesNo = (value || '').toLowerCase() === c.YES.toLowerCase() ? c.YES.toLowerCase() : c.NO.toLowerCase();
-    const radio = page.locator(`input[type="radio"][name*="${nameFragment}"][value="${yesNo}"]`).first();
-    if (await radio.isVisible().catch(() => false)) {
-      const alreadyChecked = await radio.isChecked().catch(() => false);
-      if (!alreadyChecked) {
-        await radio.click({ force: true });
-      }
-      return;
-    }
-
-    if (yesNo === c.YES.toLowerCase()) {
-      await page.getByRole('radio', { name: /^yes$/i }).first().check();
-      return;
-    }
-
-    await page.getByRole('radio', { name: /^no$/i }).first().check();
-  }
-
   async selectCheckboxOptionWithText(optionText: string) {
     if (!optionText || optionText.trim() === '') {
       throw new Error('Checkbox OR Radio option text value cannot be null or blank.');
@@ -108,9 +86,6 @@ export class basePage {
   async uploadFirstInput(filePath: string) {
     await this.firstFileInput.setInputFiles(filePath);
   }
-
-
-
 
   protected async fillAny(labels: string[], value: string) {
     for (const label of labels) {

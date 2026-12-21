@@ -16,8 +16,8 @@ export class whichIdentityDocUseEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Which identity document do you want to use?'
-      : 'Which identity document do you want to use?';
+      ? "Error: Which identity document do you want to use?"
+      : "Which identity document do you want to use?";
   }
 
   async answerIdentityDocBritishPassport(passportNumber: string): Promise<void> {

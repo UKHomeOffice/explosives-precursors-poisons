@@ -6,7 +6,11 @@ export class poisonsOnLicenceSummaryNLPage extends basePage {
     super(page);
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Poisons on your licence"
+      : "Poisons on your licence";
   }
 
   async addAnotherPoison(): Promise<void> {

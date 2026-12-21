@@ -6,7 +6,11 @@ export class changeInHomeAddressAmendLicencePage extends basePage {
     super(page);
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Change in home address"
+      : "Change in home address";
   }
 
   async answerYesAmendHomeAddressOnLicence(value: string): Promise<void> {

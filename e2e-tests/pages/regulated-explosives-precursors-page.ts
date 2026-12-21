@@ -9,8 +9,8 @@ export class regulatedExplosivesPrecursorsPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Regulated explosives precursors'
-      : 'Regulated explosives precursors';
+      ? "Error: Regulated explosives precursors"
+      : "Regulated explosives precursors";
   }
 
   async answerYesAmendExplosivePrecursorsOnLicence(value: string): Promise<void> {

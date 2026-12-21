@@ -29,7 +29,11 @@ export class poisonDetailsRepPage extends basePage {
     this.usageAddressInput = this.page.locator('#poison-use-other-address').first();
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Thallium and its salts"
+      : "Thallium and its salts";
   }
 
   async answerDNP(reason: string, amount: string, amountUnit: string, compoundOrSalt: string, concentration: string): Promise<void> {

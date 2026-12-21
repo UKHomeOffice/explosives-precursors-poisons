@@ -10,8 +10,8 @@ export class amendmentSubmittedPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Amendment submitted – Amend an explosives and precursor chemicals licence'
-      : 'Amendment submitted – Amend an explosives and precursor chemicals licence';
+      ? "Error: Amendment submitted"
+      : "Amendment submitted";
   }
 }
 

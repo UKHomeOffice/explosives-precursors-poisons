@@ -6,7 +6,11 @@ export class criminalRecordSummaryEppNLPage extends basePage {
     super(page);
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Your criminal record"
+      : "Your criminal record";
   }
 
   async addAnotherCriminalRecord(): Promise<void> {

@@ -12,8 +12,8 @@ export class summaryPreviousAddressLast5YearsEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Previous addresses for last 5 years'
-      : 'Previous addresses for last 5 years';
+      ? "Error: Previous addresses for last 5 years"
+      : "Previous addresses for last 5 years";
   }
 
   async answerSummaryForPreviousAddress(): Promise<void> {

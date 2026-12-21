@@ -6,7 +6,11 @@ export class haveYouReportedTheTheftRepPage extends basePage {
     super(page);
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Have you reported the theft to the police?"
+      : "Have you reported the theft to the police?";
   }
 
   async answerYesReportedTheft(value: string): Promise<void> {

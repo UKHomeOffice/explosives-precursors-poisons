@@ -11,7 +11,11 @@ export class homePageEppPage extends basePage {
     this.hideCookieBannerButton = this.page.locator('#hide-cookie-banner');
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: What type of application do you need to make?"
+      : "What type of application do you need to make?";
   }
 
   async openEPPPage(): Promise<void> {

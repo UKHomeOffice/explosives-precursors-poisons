@@ -11,7 +11,11 @@ export class counterSignatoryContactDetailsRepPage extends basePage {
     this.emailInput = this.page.locator('#replace-countersignatory-email').first();
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Countersignatory's contact details"
+      : "Countersignatory's contact details";
   }
 
   async answerCounterSignatoryContactDetails(phone: string, email: string): Promise<void> {

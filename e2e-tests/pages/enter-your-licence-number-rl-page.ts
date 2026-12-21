@@ -9,7 +9,11 @@ export class enterYourLicenceNumberRLPage extends basePage {
     this.licenceNumberInput = this.page.locator('#new-renew-licence-number').first();
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Enter your licence number"
+      : "Enter your licence number";
   }
 
   async enterLicenceNumber(licenceNumber: string): Promise<void> {

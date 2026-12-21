@@ -16,8 +16,8 @@ export class counterSignatoryIdentityDocumentsEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: What is your countersignatory\'s identity document?'
-      : 'What is your countersignatory\'s identity document?';
+      ? "Error: What is your countersignatory's identity document?"
+      : "What is your countersignatory's identity document?";
   }
 
   async britishPassportCounterSignatoryIdentityDocuments(passportNumber: string): Promise<void> {

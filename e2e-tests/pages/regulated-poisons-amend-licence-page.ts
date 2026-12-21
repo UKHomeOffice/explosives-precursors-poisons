@@ -9,8 +9,8 @@ export class regulatedPoisonsAmendLicencePage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Regulated poisons'
-      : 'Regulated poisons';
+      ? "Error: Regulated poisons"
+      : "Regulated poisons";
   }
 
   async yesNeedToAmendPoison(value: string): Promise<void> {

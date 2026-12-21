@@ -14,8 +14,8 @@ export class counterSignatoryContactDetailsAmendLicencePage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Countersignatory\'s contact details'
-      : 'Countersignatory\'s contact details';
+      ? "Error: Countersignatory's contact details"
+      : "Countersignatory's contact details";
   }
 
   async answerCounterSignatoryContactDetailsAmendLicence(phone: string, email: string): Promise<void> {

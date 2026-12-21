@@ -30,8 +30,8 @@ export class ammoniumNitrateOrAbove16NitrogenNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Ammonium nitrate at or above 16% nitrogen'
-      : 'Ammonium nitrate at or above 16% nitrogen';
+      ? "Error: Ammonium nitrate at or above 16% nitrogen"
+      : "Ammonium nitrate at or above 16% nitrogen";
   }
 
   async answerAmmoniumNitrate(reason: string, amount: string, amountUnit: string, concentration: string): Promise<void> {

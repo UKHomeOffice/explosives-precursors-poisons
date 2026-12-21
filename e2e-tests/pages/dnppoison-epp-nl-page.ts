@@ -32,8 +32,8 @@ export class dNPPoisonEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: 2,4-dinitrophenol (DNP) and its compounds including dinitrophenolate'
-      : '2,4-dinitrophenol (DNP) and its compounds including dinitrophenolate';
+      ? "Error: 2,4-dinitrophenol (DNP) and its compounds including dinitrophenolate"
+      : "2,4-dinitrophenol (DNP) and its compounds including dinitrophenolate";
   }
 
   async answerDNP(reason: string, amount: string, amountUnit: string, compoundOrSalt: string, concentration: string): Promise<void> {

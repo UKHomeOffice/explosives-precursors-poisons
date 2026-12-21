@@ -9,8 +9,8 @@ export class checkYourAnswerAmendLicencePage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Check your answers'
-      : 'Check your answers';
+      ? "Error: Check your answers"
+      : "Check your answers";
   }
 
   async checkYourAnswers(): Promise<void> {

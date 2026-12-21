@@ -6,7 +6,11 @@ export class crimeReportDetailsRepPage extends basePage {
     super(page);
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Crime report details"
+      : "Crime report details";
   }
 
   async answerCrimeDetails(policeForce: string, crimeNumber: string): Promise<void> {

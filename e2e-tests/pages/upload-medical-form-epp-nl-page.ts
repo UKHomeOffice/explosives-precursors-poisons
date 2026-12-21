@@ -9,8 +9,8 @@ export class uploadMedicalFormEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Upload Your medical form(optional)'
-      : 'Upload Your medical form(optional)';
+      ? "Error: Upload your medical form (optional)"
+      : "Upload your medical form (optional)";
   }
 
   async uploadMedicalFormEpp(filePath: string): Promise<void> {

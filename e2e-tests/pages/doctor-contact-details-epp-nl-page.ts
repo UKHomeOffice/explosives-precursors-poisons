@@ -24,8 +24,8 @@ export class doctorContactDetailsEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Your doctor’s contact details'
-      : 'Your doctor’s contact details';
+      ? "Error: Your doctor’s contact details"
+      : "Your doctor’s contact details";
   }
 
   async answerDoctorContactDetails(

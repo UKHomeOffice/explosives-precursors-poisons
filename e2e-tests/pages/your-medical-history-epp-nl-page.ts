@@ -15,8 +15,8 @@ export class yourMedicalHistoryEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Your medical history'
-      : 'Your medical history';
+      ? "Error: Your medical history"
+      : "Your medical history";
   }
 
   async selectMedicalAdviceAndReceivedTreatment(fieldKey: string, response: string): Promise<void> {

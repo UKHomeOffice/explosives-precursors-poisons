@@ -6,7 +6,11 @@ export class explosivesPrecursorSummaryAmendLicencePage extends basePage {
     super(page);
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Explosives precursors on your licence"
+      : "Explosives precursors on your licence";
   }
 
   async explosiveAndPrecursorsSummaryAmendLicence(): Promise<void> {

@@ -15,7 +15,11 @@ export class whatIsNameOnLicencePage extends basePage {
     this.lastNameInput = this.page.locator('#amend-lastname').first();
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: What is your name on the licence?"
+      : "What is your name on the licence?";
   }
 
   async answerNameOnLicence(titleValue: string, firstName: string, middleName: string, lastName: string): Promise<void> {

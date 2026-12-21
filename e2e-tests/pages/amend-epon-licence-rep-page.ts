@@ -6,7 +6,11 @@ export class amendEPOnLicenceRepPage extends basePage {
     super(page);
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Regulated explosives precursors"
+      : "Regulated explosives precursors";
   }
 
   async answerYesAmendEPRep(value: string): Promise<void> {

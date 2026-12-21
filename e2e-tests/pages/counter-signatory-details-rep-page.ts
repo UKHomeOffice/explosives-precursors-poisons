@@ -21,7 +21,11 @@ export class counterSignatoryDetailsRepPage extends basePage {
     this.occupationInput = this.page.locator('#replace-countersignatory-occupation').first();
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Countersignatory details"
+      : "Countersignatory details";
   }
 
   async answerCounterSignatoryDetails(

@@ -15,8 +15,8 @@ export class otherLicencesEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Other licences'
-      : 'Other licences';
+      ? "Error: Other licences"
+      : "Other licences";
   }
 
   async selectOtherLicences(licenceType: string, response: string): Promise<void> {

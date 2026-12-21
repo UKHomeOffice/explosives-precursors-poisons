@@ -23,7 +23,11 @@ export class ePDetailsRepPage extends basePage {
     this.useOtherOption = this.page.locator('#where-to-use-precursor-use-precursors-other-address-value').first();
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Nitromethane above 30% (weight by weight)"
+      : "Nitromethane above 30% (weight by weight)";
   }
 
   async answerAmmoniumNitrate(reason: string, amount: string, amountUnit: string, concentration: string): Promise<void> {

@@ -9,8 +9,8 @@ export class criminalRecordWarningsEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Criminal records, warnings and cautions'
-      : 'Criminal records, warnings and cautions';
+      ? "Error: Criminal records, warnings and cautions"
+      : "Criminal records, warnings and cautions";
   }
 
   async answerYesCriminalQuestions(): Promise<void> {

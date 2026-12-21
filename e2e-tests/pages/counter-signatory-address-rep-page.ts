@@ -15,7 +15,11 @@ export class counterSignatoryAddressRepPage extends basePage {
     this.postcodeInput = this.page.locator('#replace-countersignatory-postcode').first();
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Countersignatory address"
+      : "Countersignatory address";
   }
 
   async answerCounterSignatoryAddress(addressLine1: string, addressLine2: string, city: string, postcode: string): Promise<void> {

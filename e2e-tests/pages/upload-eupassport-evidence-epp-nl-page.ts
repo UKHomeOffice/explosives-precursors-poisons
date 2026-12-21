@@ -9,8 +9,8 @@ export class uploadEUPassportEvidenceEppNLPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: Upload passport'
-      : 'Upload passport';
+      ? "Error: Upload passport"
+      : "Upload passport";
   }
 
   async uploadEUPassportEvidenceEpp(filePath: string): Promise<void> {

@@ -6,7 +6,11 @@ export class whatAreYourContactDetailsRepPage extends basePage {
     super(page);
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: What are your contact details?"
+      : "What are your contact details?";
   }
 
   async answerContactDetails(phone: string, email: string): Promise<void> {

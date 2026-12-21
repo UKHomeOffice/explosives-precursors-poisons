@@ -6,7 +6,11 @@ export class changeInSubstancesRepPage extends basePage {
     super(page);
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Change in substances"
+      : "Change in substances";
   }
 
   async answerYesChangeInSubstances(value: string): Promise<void> {

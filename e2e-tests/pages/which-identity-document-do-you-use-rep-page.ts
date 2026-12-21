@@ -13,7 +13,11 @@ export class whichIdentityDocumentDoYouUseRepPage extends basePage {
     this.drivingLicenceInput = this.page.locator('#replace-driving-licence-number').first();
   }
   async expectedPageTitle(): Promise<string> {
-    return (await this.page.title()) || '';
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Which identity document do you want to use?"
+      : "Which identity document do you want to use?";
   }
 
   async answerIdentityDocBritishPassport(passportNumber: string): Promise<void> {
