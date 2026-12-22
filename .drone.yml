@@ -28,6 +28,7 @@ include_default_and_feature_branches: &include_default_and_feature_branches
     - master
     - feature/*
     - deps-*
+    - EPP-*
     
 trigger:
   branch:
@@ -285,9 +286,19 @@ steps:
       - node --version
       - yarn install --frozen-lockfile    
       - yarn playwright install --with-deps
+      - apt-get update && apt-get install -y --no-install-recommends default-jre-headless
       - test -s /root/.dockersock/branch_url.txt || (echo "Missing deployed branch URL at /root/.dockersock/branch_url.txt" && exit 1)
       - echo "Running Playwright e2e against https://$(cat /root/.dockersock/branch_url.txt)"
-      - CI=true PLAYWRIGHT_BASE_URL="https://$(cat /root/.dockersock/branch_url.txt)" yarn test:e2e:ci
+      - |
+        rm -rf allure-results allure-report
+        set +e
+        CI=true PLAYWRIGHT_BASE_URL="https://$(cat /root/.dockersock/branch_url.txt)" yarn test:e2e:ci
+        test_exit_code=$?
+        yarn allure:generate
+        report_exit_code=$?
+        set -e
+        if [ "$test_exit_code" -ne 0 ]; then exit "$test_exit_code"; fi
+        exit "$report_exit_code"
     when:
       branch:
         <<: *include_default_and_feature_branches
@@ -304,6 +315,7 @@ steps:
       branch:
         <<: *include_default_and_feature_branches
       event: pull_request
+      status: [success, failure]
     depends_on:
       - e2e_tests
 
@@ -314,18 +326,19 @@ steps:
       - name: dockersock
         path: /root/.dockersock
     commands:
-      - apk add --no-cache bash curl jq zip
+      - apk add --no-cache bash curl jq
       - test -n "$DRONE_PULL_REQUEST" || (echo "Missing DRONE_PULL_REQUEST. This step only supports pull_request builds." && exit 1)
       - export DRONE_REPO="$${DRONE_REPO:-$GIT_REPO}"
       - test -n "$DRONE_REPO" || (echo "Missing repository slug (DRONE_REPO/GIT_REPO)." && exit 1)
       - test -s /root/.dockersock/github_app_token_for_pr_report.txt || (echo "Missing GitHub App token file from generate_github_app_token_for_pr_report step." && exit 1)
       - export GITHUB_APP_TOKEN="$(cat /root/.dockersock/github_app_token_for_pr_report.txt)"
+      - trap 'rm -f /root/.dockersock/github_app_token_for_pr_report.txt' EXIT
       - bash bin/publish_e2e_test_report.sh
-      - rm -f /root/.dockersock/github_app_token_for_pr_report.txt
     when:
       branch:
         <<: *include_default_and_feature_branches
       event: pull_request
+      status: [success, failure]
     depends_on:
       - generate_github_app_token_for_pr_report
 
@@ -520,17 +533,6 @@ steps:
     depends_on:
       - cron_clone_repos
 
-  - name: cron_setup_nightly_e2e
-    <<: *node_image
-    environment:
-      NOTIFY_STUB: true
-    commands:
-      - yarn install --frozen-lockfile
-      - yarn run postinstall
-    when:
-      cron: nightly_e2e_playwright
-      event: cron
-
   - name: cron_nightly_e2e_tests
     pull: if-not-exists
     image: mcr.microsoft.com/playwright:v1.64.0-noble
@@ -541,12 +543,15 @@ steps:
       - name: dockersock
         path: /root/.dockersock
     commands:
+      - rm -f /root/.dockersock/nightly-playwright-run-output.txt /root/.dockersock/nightly-playwright-report.json /root/.dockersock/nightly-playwright-summary.txt /root/.dockersock/nightly-playwright-summary.json /root/.dockersock/nightly-playwright-exit-code.txt /root/.dockersock/nightly-allure-report-url.txt /root/.dockersock/nightly-allure-report-build.txt /root/.dockersock/github_app_token_nightly.txt
+      - rm -rf allure-results allure-report
       - npm install -g n
       - n 24.24.0
       - hash -r
       - node --version
       - yarn install --frozen-lockfile
       - yarn playwright install --with-deps
+      - apt-get update && apt-get install -y --no-install-recommends default-jre-headless
       - |
         test -n "$NIGHTLY_E2E_BASE_URL" || (echo "Missing NIGHTLY_E2E_BASE_URL environment value." && exit 1)
 
@@ -558,24 +563,72 @@ steps:
 
         run_output_path="/root/.dockersock/nightly-playwright-run-output.txt"
         summary_output_path="/root/.dockersock/nightly-playwright-summary.txt"
-
-        rm -f "$run_output_path" "$summary_output_path"
-        yarn bddgen
-
+        json_output_path="/root/.dockersock/nightly-playwright-report.json"
+        summary_json_path="/root/.dockersock/nightly-playwright-summary.json"
+        exit_code_path="/root/.dockersock/nightly-playwright-exit-code.txt"
         set +e
-        PLAYWRIGHT_BASE_URL="$base_url" yarn test:e2e:ci --reporter=line > "$run_output_path" 2>&1
-        playwright_exit_code=$?
+        yarn bddgen
+        bddgen_exit_code=$?
+        status_write_exit_code=0
+        if [ "$bddgen_exit_code" -eq 0 ]; then
+          CI=true PLAYWRIGHT_BASE_URL="$base_url" PLAYWRIGHT_JSON_OUTPUT_NAME="$json_output_path" \
+            yarn playwright test --grep EppRegressionCI --reporter=line,json,allure-playwright > "$run_output_path" 2>&1
+          playwright_exit_code=$?
+          printf '%s:%s\n' "$DRONE_BUILD_NUMBER" "$playwright_exit_code" > "$exit_code_path" || status_write_exit_code=$?
+        else
+          playwright_exit_code=unavailable
+          printf '%s:unavailable\n' "$DRONE_BUILD_NUMBER" > "$exit_code_path" || status_write_exit_code=$?
+        fi
+        if [ -s "$run_output_path" ]; then tail -n 60 "$run_output_path"; fi
+        node bin/summarise_playwright_report.js "$json_output_path" "$summary_output_path" "$playwright_exit_code" "$summary_json_path" "$DRONE_BUILD_NUMBER"
+        summary_exit_code=$?
+        report_exit_code=1
+        if [ -d allure-results ] && find allure-results -name '*-result.json' -print -quit | grep -q .; then
+          yarn allure:generate
+          report_exit_code=$?
+        else
+          echo "No Allure results were produced; report cannot be generated." >&2
+        fi
         set -e
-
-        tail -n 60 "$run_output_path" || true
-        node bin/summarise_playwright_report.js "$run_output_path" "$summary_output_path"
-
-        exit "$playwright_exit_code"
+        if [ "$bddgen_exit_code" -ne 0 ]; then exit "$bddgen_exit_code"; fi
+        if [ "$playwright_exit_code" -ne 0 ]; then exit "$playwright_exit_code"; fi
+        if [ "$status_write_exit_code" -ne 0 ] || [ "$summary_exit_code" -ne 0 ] || [ "$report_exit_code" -ne 0 ]; then exit 1; fi
     when:
       cron: nightly_e2e_playwright
       event: cron
+  - name: cron_generate_github_app_token_for_report
+    <<: *github_app_token_step
+    environment:
+      <<: *github_app_token_secrets_ukho
+      OUTPUT_TOKEN_FILE: /root/.dockersock/github_app_token_nightly.txt
+    when:
+      cron: nightly_e2e_playwright
+      event: cron
+      status: [success, failure]
     depends_on:
-      - cron_setup_nightly_e2e
+      - cron_nightly_e2e_tests
+
+  - name: cron_publish_nightly_allure_report
+    <<: *node_image
+    volumes:
+      - name: dockersock
+        path: /root/.dockersock
+    commands:
+      - apk add --no-cache bash curl jq
+      - rm -f /root/.dockersock/nightly-allure-report-url.txt /root/.dockersock/nightly-allure-report-build.txt
+      - export DRONE_REPO="$${DRONE_REPO:-$GIT_REPO}"
+      - test -s /root/.dockersock/github_app_token_nightly.txt || (echo "Missing GitHub App token for nightly report." && exit 1)
+      - export GITHUB_APP_TOKEN="$(cat /root/.dockersock/github_app_token_nightly.txt)"
+      - trap 'rm -f /root/.dockersock/github_app_token_nightly.txt' EXIT
+      - unset DRONE_PULL_REQUEST
+      - REPORT_URL_FILE=/root/.dockersock/nightly-allure-report-url.txt bash bin/publish_e2e_test_report.sh
+      - printf '%s\n' "$DRONE_BUILD_NUMBER" > /root/.dockersock/nightly-allure-report-build.txt
+    when:
+      cron: nightly_e2e_playwright
+      event: cron
+      status: [success, failure]
+    depends_on:
+      - cron_generate_github_app_token_for_report
 
   - name: cron_notify_slack_nightly_e2e
     pull: if-not-exists
@@ -587,38 +640,10 @@ steps:
       - name: dockersock
         path: /root/.dockersock
     commands:
-      - apk add --no-cache curl jq
+      - apk add --no-cache curl
       - test -n "$SLACK_WEBHOOK" || (echo "Missing slack_sas_hof_e2e_tests_webhook secret." && exit 1)
-      - test -f /root/.dockersock/nightly-playwright-summary.txt || printf "Playwright Nightly Summary\nSummary artifact missing.\n" > /root/.dockersock/nightly-playwright-summary.txt
       - |
-        payload=$(jq -n \
-          --arg status "$DRONE_BUILD_STATUS" \
-          --arg repo "$DRONE_REPO" \
-          --arg branch "$DRONE_BRANCH" \
-          --arg commit "$DRONE_COMMIT_SHA" \
-          --arg build_number "$DRONE_BUILD_NUMBER" \
-          --arg build_link "$DRONE_BUILD_LINK" \
-          --arg environment "$NIGHTLY_E2E_BASE_URL" \
-          --rawfile summary /root/.dockersock/nightly-playwright-summary.txt \
-          '{
-            text: ("Nightly Playwright Tests for " + $repo + " finished with status: " + $status),
-            blocks: [
-              {
-                type: "section",
-                text: {
-                  type: "mrkdwn",
-                  text: ("*Nightly Playwright Tests Summary*\\nStatus: " + $status + "\\nBranch: " + $branch + "\\nEnvironment: " + $environment + "\\nBuild: #" + $build_number + " " + $build_link)
-                }
-              },
-              {
-                type: "section",
-                text: {
-                  type: "mrkdwn",
-                  text: ("```" + $summary + "```")
-                }
-              }
-            ]
-          }')
+        payload=$(node bin/summarise_playwright_report.js --slack-payload /root/.dockersock)
         http_code=$(curl -sS -o /tmp/slack_response.txt -w "%{http_code}" \
           -X POST \
           -H "Content-type: application/json" \
@@ -635,7 +660,7 @@ steps:
         - success
         - failure
     depends_on:
-      - cron_nightly_e2e_tests
+      - cron_publish_nightly_allure_report
 
   - name: cron_trivy_scan_node_packages
     image: 340268328991.dkr.ecr.eu-west-2.amazonaws.com/acp/trivy/client:latest
