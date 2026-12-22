@@ -6,7 +6,7 @@ import { test } from '../fixture/fixtures';
 const { When, Then } = createBdd(test);
 
 When('I submit the current EPP page', async ({ pages }) => {
-  await pages.eppWhatTypeOfApplicationDoYouNeedToMakePage.clickContinueButton();
+  await pages.basePage.clickContinueButton();
 });
 
 When('I choose the EPP application type {string}', async ({ pages }, applicationType: string) => {

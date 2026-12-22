@@ -4,7 +4,7 @@
   "description": "Explosives Precursors and Poisons form",
   "main": "index.js",
   "engines": {
-    "node": ">=24.22.3 <25.0.0"
+    "node": ">=24.24.0 <25.0.0"
   },
   "scripts": {
     "start": "node server.js",
@@ -14,6 +14,7 @@
     "test": "NODE_ENV=test yarn run test:lint && yarn run test:unit",
     "bddgen": "bddgen",
     "test:e2e": "bddgen && playwright test",
+    "test:e2e:ci": "bddgen && playwright test --grep EppRegressionCI",
     "test:e2e:headed": "bddgen && playwright test --headed",
     "test:e2e:debug": "bddgen && playwright test --debug",
     "test:e2e:report": "playwright show-report",
@@ -42,6 +43,7 @@
     "notifications-node-client": "^8.4.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "1.64.0",
     "@types/node": "^20.19.0",
     "dotenv": "^17.4.2",

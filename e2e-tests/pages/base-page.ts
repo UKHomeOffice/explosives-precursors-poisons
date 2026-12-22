@@ -1,4 +1,5 @@
 import { expect, Locator, Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 export class basePage {
   readonly page: Page;
@@ -90,5 +91,23 @@ export class basePage {
 
   async getErrorSummaryListText(): Promise<string | null> {
     return await this.errorSummaryList.textContent();
+  }
+
+  async assertAccessibility(pageName: string, state: string) {
+    const results = await this.scanForAccessibilityIssues();
+    expect.soft(results.violations, `${pageName} (${state}): ${JSON.stringify(results.violations, null, 2)}`).toEqual([]);
+  }
+
+  async scanForAccessibilityIssues() {
+    await this.page.waitForLoadState('load');
+    await expect(this.page.getByRole('heading', { level: 1 })).toBeVisible();
+
+    return new AxeBuilder({ page: this.page })
+      .setLegacyMode()
+      .withTags([
+        'wcag2a',
+        'wcag2aa',
+      ])
+      .analyze();
   }
 }
