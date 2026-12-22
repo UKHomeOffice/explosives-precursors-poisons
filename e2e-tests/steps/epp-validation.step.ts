@@ -38,10 +38,7 @@ When('I complete my EPP home address with postcode {string}', async ({ pages }, 
 });
 
 When('I upload {int} EPP test document(s)', async ({ page, pages }, count: number) => {
-  const image = Buffer.from(
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=',
-    'base64',
-  );
+  const image = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=', 'base64',);
   for (let index = 1; index <= count; index++) {
     const name = `epp-validation-${index}.png`;
     await page.locator('#file-upload').setInputFiles({ name, mimeType: 'image/png', buffer: image });
@@ -329,7 +326,6 @@ Then('I should see {string} error message displayed', async ({ pages }, expected
   expect(expectedErrorMessage).toEqual(actualErrorMessageLocator!);
 });
 
-
 Then('I should see {string} error summary', async ({ pages }, expectedErrorMessage: string) => {
   const expectedErrorArray = expectedErrorMessage.trim().split('¬');
 
@@ -340,11 +336,6 @@ Then('I should see {string} error summary', async ({ pages }, expectedErrorMessa
     .split(/\r?\n/);    // handle all newline types
 
   expect(actualErrorArray).toEqual(expectedErrorArray);
-});
-
-Then('I see the following EPP error summary:', async ({ pages }, table: DataTable) => {
-  await expect(pages.basePage.errorSummaryItems)
-    .toHaveText(table.raw().map(row => row[0]));
 });
 
 Then('I see the EPP page heading {string}', async ({ page }, heading: string) => {
