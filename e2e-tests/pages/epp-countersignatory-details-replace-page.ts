@@ -28,7 +28,7 @@ export class eppCountersignatoryDetailsReplacePage extends basePage {
       : "Countersignatory details";
   }
 
-  async answerCounterSignatoryDetails(
+  async completeCountersignatoryDetailsReplacePage(
     title: string,
     firstName: string,
     middleName: string,
@@ -37,6 +37,7 @@ export class eppCountersignatoryDetailsReplacePage extends basePage {
     knownHow: string,
     occupation: string,
   ): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.titleSelect.selectOption({ label: title });
     await this.fillField(this.firstNameInput, firstName);
     await this.fillField(this.middleNameInput, middleName);

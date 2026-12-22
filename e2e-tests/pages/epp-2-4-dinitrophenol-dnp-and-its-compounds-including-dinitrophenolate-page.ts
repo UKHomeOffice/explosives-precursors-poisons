@@ -66,36 +66,4 @@ export class epp24DinitrophenolDNPAndItsCompoundsIncludingDinitrophenolatePage e
 
     await this.clickContinueButton();
   }
-
-  // async storePoisonInUkAddress(): Promise<void> {
-  //   await this.storeHomeOption.check();
-  // }
-
-  // async storePoisonInOtherAddress(otherAddress: string): Promise<void> {
-  //   await this.storeOtherOption.check();
-  //   await this.fillField(this.storeOtherAddressInput, otherAddress);
-  // }
-
-  // async usePoisonUkAddress(): Promise<void> {
-  //   await this.useHomeOption.check();
-  // }
-
-  // async usePoisonOtherAddress(otherAddress: string): Promise<void> {
-  //   if (!(await this.useOtherOption.isChecked().catch(() => false))) {
-  //     const byLabel = this.page.getByRole('checkbox', { name: /^Other address$/i }).nth(1);
-  //     if (await byLabel.isVisible().catch(() => false)) {
-  //       await byLabel.check({ force: true });
-  //     } else {
-  //       await this.useOtherOption.check({ force: true });
-  //     }
-  //   }
-
-  //   if (await this.useOtherAddressInput.isVisible().catch(() => false)) {
-  //     await this.fillField(this.useOtherAddressInput, otherAddress);
-  //   }
-  // }
 }
-
-
-
-

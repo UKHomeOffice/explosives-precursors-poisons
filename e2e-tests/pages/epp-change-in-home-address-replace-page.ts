@@ -13,12 +13,8 @@ export class eppChangeInHomeAddressReplacePage extends basePage {
       : "Change in home address";
   }
 
-  async answerYesChangeInHomeAddress(value: string): Promise<void> {
-    await this.selectCheckboxOptionWithText(value);
-    await this.clickContinueButton();
-  }
-
-  async answerNoChangeInHomeAddress(value: string): Promise<void> {
+  async completeChangeInHomeAddressReplacePage(value: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }

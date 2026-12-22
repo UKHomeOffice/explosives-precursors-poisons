@@ -22,7 +22,7 @@ export class eppWhatIsYourNewNameReplacePage extends basePage {
       : "What is your new name?";
   }
 
-  async answerNameOnLicence(
+  async completeWhatIsYourNewNameReplacePage(
     title: string,
     firstName: string,
     middleName: string,
@@ -31,6 +31,7 @@ export class eppWhatIsYourNewNameReplacePage extends basePage {
     month: string,
     year: string,
   ): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.titleSelect.selectOption({ label: title });
     await this.fillField(this.firstNameInput, firstName);
     await this.fillField(this.middleNameInput, middleName);

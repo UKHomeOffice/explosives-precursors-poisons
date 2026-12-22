@@ -13,14 +13,11 @@ export class eppHaveYouReportedTheTheftToThePolicePage extends basePage {
       : "Have you reported the theft to the police?";
   }
 
-  async answerYesReportedTheft(value: string): Promise<void> {
+  async completeHaveYouReportedTheTheftToThePolicePage(value: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }
 
-  async answerNoReportedTheft(value: string): Promise<void> {
-    await this.selectCheckboxOptionWithText(value);
-    await this.clickContinueButton();
-  }
 }
 

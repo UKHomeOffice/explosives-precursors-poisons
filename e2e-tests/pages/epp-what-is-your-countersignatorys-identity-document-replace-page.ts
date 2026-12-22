@@ -20,41 +20,28 @@ export class eppWhatIsYourCountersignatorysIdentityDocumentReplacePage extends b
       : "What is your countersignatory’s identity document?";
   }
 
-  async answerCounterSignatoryDocBritishPassport(passportNumber: string): Promise<void> {
-    await this.selectCheckboxOptionWithText('British passport');
-    await this.fillField(this.britishPassportInput, passportNumber);
-    await this.clickContinueButton();
-  }
-
-  async answerCounterSignatoryDocEU(passportNumber: string): Promise<void> {
-    await this.selectCheckboxOptionWithText('Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein');
-    await this.fillField(this.euPassportInput, passportNumber);
-    await this.clickContinueButton();
-  }
-
-  async answerCounterSignatoryDocUKDrivingLicence(drivingLicenceNumber: string): Promise<void> {
-    await this.selectCheckboxOptionWithText('UK driving licence');
-    await this.fillField(this.drivingLicenceInput, drivingLicenceNumber);
-    await this.clickContinueButton();
-  }
-
-  async selectCounterSignatoryIdentityDocument(
+    async completeWhatIsYourCountersignatorysIdentityDocumentReplacePage(
     documentType: string,
     britishPassportNumber: string,
     euPassportNumber: string,
     drivingLicenceNumber: string,
   ): Promise<void> {
     if (documentType === 'British passport') {
-      await this.answerCounterSignatoryDocBritishPassport(britishPassportNumber);
-      return;
+      await this.selectCheckboxOptionWithText(documentType);
+      await this.fillField(this.britishPassportInput, britishPassportNumber);
     }
-
-    if (documentType.includes('Passport from the EU')) {
-      await this.answerCounterSignatoryDocEU(euPassportNumber);
-      return;
+    else if (documentType === 'Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein') {
+      await this.selectCheckboxOptionWithText(documentType);
+      await this.fillField(this.euPassportInput, euPassportNumber);
     }
-
-    await this.answerCounterSignatoryDocUKDrivingLicence(drivingLicenceNumber);
+    else if (documentType === 'UK driving licence') {
+      await this.selectCheckboxOptionWithText(documentType);
+      await this.fillField(this.drivingLicenceInput, drivingLicenceNumber);
+    }
+    else {
+      throw new Error(`Unsupported document type: ${documentType}`);
+    }
+    await this.clickContinueButton();
   }
 }
 

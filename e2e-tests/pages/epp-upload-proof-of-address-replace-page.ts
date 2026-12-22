@@ -13,7 +13,8 @@ export class eppUploadProofOfAddressReplacePage extends basePage {
       : "Upload proof of address";
   }
 
-  async answerProofOfAddress(filePath: string): Promise<void> {
+  async completeUploadProofOfAddressReplacePage(filePath: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.uploadFirstInput(filePath);
     await this.uploadFirstInput(filePath);
     

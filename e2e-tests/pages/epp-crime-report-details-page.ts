@@ -13,7 +13,8 @@ export class eppCrimeReportDetailsPage extends basePage {
       : "Crime report details";
   }
 
-  async answerCrimeDetails(policeForce: string, crimeNumber: string): Promise<void> {
+  async completeCrimeReportDetailsPage(policeForce: string, crimeNumber: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.fillByLabel('Which police force did you report this to?', policeForce);
     await this.fillByLabel('Crime number', crimeNumber);
     await this.clickContinueButton();

@@ -30,7 +30,3 @@ export class eppYourMedicalHistoryPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-

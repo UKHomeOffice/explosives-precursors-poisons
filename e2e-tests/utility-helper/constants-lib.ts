@@ -62,7 +62,7 @@ export class ConstantsLib {
   static readonly PRECURSOR_AMOUNT_UNIT = 'litres';
   static readonly PRECURSOR_CONCENTRATION = '3';
   static readonly PRECURSOR_STORE_OTHER_ADDRESS = 'store 243, chesterfield cr04wr';
-  static readonly PRECURSOR_USE_OTHER_ADDRESS = 'use 243, chesterfield cr04wr';
+  static readonly OTHER_ADDRESS = 'use 243, chesterfield cr04wr';
   static readonly POISON_REASON = 'Need for industrial purpose';
   static readonly POISON_AMOUNT = '5';
   static readonly POISON_AMOUNT_UNIT = 'grams';

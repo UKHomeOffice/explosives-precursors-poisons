@@ -13,7 +13,8 @@ export class eppWhatIsYourDateOfBirthReplacePage extends basePage {
       : "What is your date of birth?";
   }
 
-  async answerDOB(day: string, month: string, year: string): Promise<void> {
+  async completeWhatIsYourDateOfBirthReplacePage(day: string, month: string, year: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.fillDate(day, month, year);
     await this.clickContinueButton();
   }

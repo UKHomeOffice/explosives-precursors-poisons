@@ -14,7 +14,7 @@ export class eppExplosivesPrecursorsOnYourLicenceReplacePage extends basePage {
   }
 
   async explosiveAndPrecursorsSummaryRep(): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.clickContinueButton();
   }
 }
-

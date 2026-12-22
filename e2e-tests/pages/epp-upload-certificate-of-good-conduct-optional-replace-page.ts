@@ -13,7 +13,8 @@ export class eppUploadCertificateOfGoodConductOptionalReplacePage extends basePa
       : "Upload certificate of good conduct (optional)";
   }
 
-  async answerCertificateOfGoodConduct(filePath: string): Promise<void> {
+  async completeUploadCertificateOfGoodConductOptionalReplacePage(filePath: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.uploadFirstInput(filePath);
     await this.clickContinueButton();
   }

@@ -13,12 +13,8 @@ export class eppRegulatedPoisonsReplacePage extends basePage {
       : "Regulated poisons";
   }
 
-  async answerYesRegulatedPoison(value: string): Promise<void> {
-    await this.selectCheckboxOptionWithText(value);
-    await this.clickContinueButton();
-  }
-
-  async answerNoRegulatedPoison(value: string): Promise<void> {
+  async completeRegulatedPoisonsReplacePage(value: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }

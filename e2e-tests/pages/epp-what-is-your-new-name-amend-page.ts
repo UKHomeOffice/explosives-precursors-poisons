@@ -13,7 +13,7 @@ export class eppWhatIsYourNewNameAmendPage extends basePage {
       : "What is your new name?";
   }
 
-  async answerYourNewName(
+  async completeWhatIsYourNewNameAmendPage(
     titleValue: string,
     firstName: string,
     middleName: string,
@@ -22,6 +22,7 @@ export class eppWhatIsYourNewNameAmendPage extends basePage {
     month: string,
     year: string,
   ): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     const title = this.page.getByLabel('Title', { exact: true }).first();
     await title.selectOption({ label: titleValue });
     await this.fillAny(['First name'], firstName);

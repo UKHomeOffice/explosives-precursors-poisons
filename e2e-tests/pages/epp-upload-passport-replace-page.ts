@@ -13,7 +13,8 @@ export class eppUploadPassportReplacePage extends basePage {
       : "Upload passport";
   }
 
-  async answerEUPassport(filePath: string): Promise<void> {
+  async completeUploadPassportReplacePage(filePath: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.uploadFirstInput(filePath);
     await this.clickContinueButton();
   }

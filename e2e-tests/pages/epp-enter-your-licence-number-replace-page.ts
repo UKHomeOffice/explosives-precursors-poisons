@@ -20,7 +20,8 @@ export class eppEnterYourLicenceNumberReplacePage extends basePage {
       : "Enter your licence number";
   }
 
-  async answerLicenceNumber(licenceNumber: string): Promise<void> {
+  async completeEnterYourLicenceNumberReplacePage(licenceNumber: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     if (await this.byIdInput.isVisible().catch(() => false)) {
       await this.fillField(this.byIdInput, licenceNumber);
     } else {

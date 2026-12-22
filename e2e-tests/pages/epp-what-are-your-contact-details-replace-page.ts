@@ -13,7 +13,8 @@ export class eppWhatAreYourContactDetailsReplacePage extends basePage {
       : "What are your contact details?";
   }
 
-  async answerContactDetails(phone: string, email: string): Promise<void> {
+  async completeWhatAreYourContactDetailsReplacePage(phone: string, email: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.fillByLabel('Contact phone number', phone);
     await this.fillByLabel('Email address', email);
     await this.clickContinueButton();

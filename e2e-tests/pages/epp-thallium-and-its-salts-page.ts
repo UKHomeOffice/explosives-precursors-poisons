@@ -25,7 +25,7 @@ export class eppThalliumAndItsSaltsPage extends basePage {
     this.storeOtherOption = this.page.locator('#where-to-store-poison-store-poison-other-address-value').first();
     this.storageAddressInput = this.page.locator('#poison-store-other-address').first();
     this.useHomeOption = this.page.locator('#where-to-use-poison-use-poison-home-address').first();
-    this.useOtherOption = this.page.locator('#where-to-use-poison-use-poison-other-address').first();
+    this.useOtherOption = this.page.locator('#where-to-use-poison-use-poison-other-address-value').first();
     this.usageAddressInput = this.page.locator('#poison-use-other-address').first();
   }
   async expectedPageTitle(): Promise<string> {
@@ -36,7 +36,8 @@ export class eppThalliumAndItsSaltsPage extends basePage {
       : "Thallium and its salts";
   }
 
-  async answerDNP(reason: string, amount: string, amountUnit: string, compoundOrSalt: string, concentration: string): Promise<void> {
+  async completeThalliumAndItsSaltsPage(reason: string, amount: string, amountUnit: string, compoundOrSalt: string, concentration: string, storeAddress: string, useAddress: string, addressValue: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.fillField(this.reasonInput, reason);
     await this.fillField(this.amountInput, amount);
     const optionTexts = await this.unitSelect.locator('option').allTextContents();
@@ -44,55 +45,28 @@ export class eppThalliumAndItsSaltsPage extends basePage {
     await this.unitSelect.selectOption({ label: matched });
     await this.fillField(this.compoundInput, compoundOrSalt);
     await this.fillField(this.concentrationInput, concentration);
-  }
 
-  async storeInUkAddress(): Promise<void> {
-    await this.storeHomeOption.check();
-    await this.page.getByRole('checkbox').first().check();
-  }
-
-  async storeInOtherAddress(address: string): Promise<void> {
-    if (await this.storeOtherOption.isVisible().catch(() => false)) {
-      await this.storeOtherOption.check();
-    } else {
-      await this.page.getByRole('checkbox', { name: /other address/i }).first().check();
+    switch (storeAddress.toLowerCase()) {
+      case 'store in uk address':
+        await this.storeHomeOption.click();
+        break;
+      case 'store in other address':
+        await this.storeOtherOption.click();
+        await this.fillField(this.storeOtherOption, addressValue);
+        break;
     }
 
-    if (await this.storageAddressInput.isVisible().catch(() => false)) {
-      await this.fillField(this.storageAddressInput, address);
-    } else {
-      await this.fillAny([
-        'Storage address for the Thallium',
-        'Storage address',
-        'Address',
-      ], address);
-    }
-  }
-
-  async useUkAddress(): Promise<void> {
-    if (await this.useHomeOption.isVisible().catch(() => false)) {
-      await this.useHomeOption.check();
-      return;
-    }
-    await this.page.getByRole('checkbox').nth(2).check();
-  }
-
-  async useOtherAddress(address: string): Promise<void> {
-    if (await this.useOtherOption.isVisible().catch(() => false)) {
-      await this.useOtherOption.check();
-    } else {
-      await this.page.getByRole('checkbox', { name: /other address/i }).last().check();
+    switch (useAddress.toLowerCase()) {
+      case 'use in uk address':
+        await this.useHomeOption.click();
+        break;
+      case 'use in other address':
+        await this.useOtherOption.click();
+        await this.fillField(this.usageAddressInput, addressValue);
+        break;
     }
 
-    if (await this.usageAddressInput.isVisible().catch(() => false)) {
-      await this.fillField(this.usageAddressInput, address);
-    } else {
-      await this.fillAny([
-        'Usage address for the Thallium',
-        'Usage address',
-        'Address',
-      ], address);
-    }
+    await this.clickContinueButton();
   }
 }
 

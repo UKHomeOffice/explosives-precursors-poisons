@@ -13,12 +13,8 @@ export class eppAmendLicenceDetailsPage extends basePage {
       : "Amend licence details";
   }
 
-  async answerYesLicenceDetails(value: string): Promise<void> {
-    await this.selectCheckboxOptionWithText(value);
-    await this.clickContinueButton();
-  }
-
-  async answerNoLicenceDetails(value: string): Promise<void> {
+  async completeAmendLicenceDetailsPage(value: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectCheckboxOptionWithText(value);
     await this.clickContinueButton();
   }

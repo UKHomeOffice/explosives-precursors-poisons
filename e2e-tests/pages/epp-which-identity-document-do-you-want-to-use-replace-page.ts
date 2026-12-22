@@ -20,22 +20,10 @@ export class eppWhichIdentityDocumentDoYouWantToUseReplacePage extends basePage 
       : "Which identity document do you want to use?";
   }
 
-  async answerIdentityDocBritishPassport(passportNumber: string): Promise<void> {
-    await this.selectCheckboxOptionWithText('British passport');
-    await this.fillField(this.britishPassportInput, passportNumber);
-    await this.clickContinueButton();
-  }
-
-  async answerIdentityDocEU(passportNumber: string): Promise<void> {
+  async completeWhichIdentityDocumentDoYouWantToUseReplacePageEUPassport(passportNumber: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectCheckboxOptionWithText('Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein');
     await this.fillField(this.euPassportInput, passportNumber);
     await this.clickContinueButton();
   }
-
-  async answerIdentityUKDrivingLicence(drivingLicenceNumber: string): Promise<void> {
-    await this.selectCheckboxOptionWithText('UK driving licence');
-    await this.fillField(this.drivingLicenceInput, drivingLicenceNumber);
-    await this.clickContinueButton();
-  }
 }
-
