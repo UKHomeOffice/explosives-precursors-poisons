@@ -14,6 +14,7 @@ export class eppPoisonsOnYourLicenceReplacePage extends basePage {
   }
 
   async PoisonOnLicenceSummaryRep(): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.clickContinueButton();
   }
 }

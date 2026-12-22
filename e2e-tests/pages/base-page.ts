@@ -47,22 +47,6 @@ export class basePage {
     await this.fallbackContinueButton.click();
   }
 
-  static async clickContinueOn(page: Page) {
-    const visibleContinueButton = page.locator('button:visible').filter({ hasText: /^Continue$/ }).first();
-    if (await visibleContinueButton.isVisible().catch(() => false)) {
-      await visibleContinueButton.click();
-      return;
-    }
-
-    const inputContinueButton = page.locator("input[value='Continue']").first();
-    if (await inputContinueButton.isVisible().catch(() => false)) {
-      await inputContinueButton.click();
-      return;
-    }
-
-    await page.getByRole('button', { name: /continue/i }).first().click();
-  }
-
   async selectCheckboxOptionWithText(optionText: string) {
     if (!optionText || optionText.trim() === '') {
       throw new Error('Checkbox OR Radio option text value cannot be null or blank.');

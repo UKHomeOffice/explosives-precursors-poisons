@@ -25,119 +25,32 @@ export class eppPoisonsPage extends basePage {
     await this.clickContinueButton();
   }
 
-  async select24Dinitrophenol(): Promise<void> {
-    await this.choose('2,4- Dinitrophenol and derivatives including sodium dinitrophenolate');
-  }
-
-  async selectAluminiumPhosphide(): Promise<void> {
-    await this.choose('Aluminium phosphide');
-  }
-
-  async selectAluminiumSulfide(): Promise<void> {
-    await this.choose('Aluminium sulfide');
-  }
-
-  async selectArsenicCompounds(): Promise<void> {
-    await this.choose('Arsenic and its compounds');
-  }
-
-  async selectBariumSalts(): Promise<void> {
-    await this.choose('Barium salts');
-  }
-
-  async selectBromomethane(): Promise<void> {
-    await this.choose('Bromomethane');
-  }
-
-  async selectCalciumSulfide(): Promise<void> {
-    await this.choose('Calcium sulfide');
-  }
-
-  async selectCalciumPhosphide(): Promise<void> {
-    await this.choose('Calcium phosphide');
-  }
-
-  async selectChloropicrin(): Promise<void> {
-    await this.choose('Chloropicrin');
-  }
-
-  async selectFluoroaceticAcid(): Promise<void> {
-    await this.choose('Fluoroacetic acid and its salts; fluoracetamide');
-  }
-
-  async selectHydrogenCyanide(): Promise<void> {
-    await this.choose('Hydrogen cyanide and metal cyanides');
-  }
-
-  async selectLeadAcetates(): Promise<void> {
-    await this.choose('Lead acetates; compound of lead with acids from fixed oils');
-  }
-
-  async selectMagnesiumPhosphide(): Promise<void> {
-    await this.choose('Magnesium phosphide');
-  }
-
-  async selectMagnesiumSulfide(): Promise<void> {
-    await this.choose('Magnesium sulfide');
-  }
-
-  async selectMercuryCompounds(): Promise<void> {
-    await this.choose('Mercury and its compounds');
-  }
-
-  async selectOxalicAcid(): Promise<void> {
-    await this.choose('Oxalic acid above 10% (weight by weight)');
-  }
-
-  async selectPhenols(): Promise<void> {
-    await this.choose('Phenols above 60% w/w and their compounds');
-  }
-
-  async selectPhosphorusYellow(): Promise<void> {
-    await this.choose('Phosphorus yellow');
-  }
-
-  async selectSodiumSulfide(): Promise<void> {
-    await this.choose('Sodium sulfide');
-  }
-
-  async selectStrychnine(): Promise<void> {
-    await this.choose('Strychnine, its salts and quaternary compounds');
-  }
-
-  async selectThalliumSalts(): Promise<void> {
-    await this.choose('Thallium and its salts');
-  }
-
-  async selectZincPhosphide(): Promise<void> {
-    await this.choose('Zinc phosphide');
-  }
-
   async completePoisonsPage(poison: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     const map: Record<string, () => Promise<void>> = {
-      '2,4- Dinitrophenol and derivatives including sodium dinitrophenolate': () => this.select24Dinitrophenol(),
-      '2,4-dinitrophenol and its compounds including dinitrophenolate': () => this.select24Dinitrophenol(),
-      'Aluminium phosphide': () => this.selectAluminiumPhosphide(),
-      'Aluminium sulfide': () => this.selectAluminiumSulfide(),
-      'Arsenic and its compounds': () => this.selectArsenicCompounds(),
-      'Barium salts': () => this.selectBariumSalts(),
-      'Bromomethane': () => this.selectBromomethane(),
-      'Calcium sulfide': () => this.selectCalciumSulfide(),
-      'Calcium phosphide': () => this.selectCalciumPhosphide(),
-      'Chloropicrin': () => this.selectChloropicrin(),
-      'Fluoroacetic acid and its salts; fluoracetamide': () => this.selectFluoroaceticAcid(),
-      'Hydrogen cyanide and metal cyanides': () => this.selectHydrogenCyanide(),
-      'Lead acetates; compound of lead with acids from fixed oils': () => this.selectLeadAcetates(),
-      'Magnesium phosphide': () => this.selectMagnesiumPhosphide(),
-      'Magnesium sulfide': () => this.selectMagnesiumSulfide(),
-      'Mercury and its compounds': () => this.selectMercuryCompounds(),
-      'Oxalic acid above 10% (weight by weight)': () => this.selectOxalicAcid(),
-      'Phenols above 60% w/w and their compounds': () => this.selectPhenols(),
-      'Phosphorus yellow': () => this.selectPhosphorusYellow(),
-      'Sodium sulfide': () => this.selectSodiumSulfide(),
-      'Strychnine, its salts and quaternary compounds': () => this.selectStrychnine(),
-      'Thallium and its salts': () => this.selectThalliumSalts(),
-      'Zinc phosphide': () => this.selectZincPhosphide(),
+      '2,4- Dinitrophenol and derivatives including sodium dinitrophenolate': async () => await this.choose('2,4- Dinitrophenol and derivatives including sodium dinitrophenolate'),
+      '2,4-dinitrophenol and its compounds including dinitrophenolate': async () => await this.choose('2,4- Dinitrophenol and derivatives including sodium dinitrophenolate'),
+      'Aluminium phosphide': async () => await this.choose('Aluminium phosphide'),
+      'Aluminium sulfide': async () => await this.choose('Aluminium sulfide'),
+      'Arsenic and its compounds': async () => await this.choose('Arsenic and its compounds'),
+      'Barium salts': async () => await this.choose('Barium salts'),
+      'Bromomethane': async () => await this.choose('Bromomethane'),
+      'Calcium sulfide': async () => await this.choose('Calcium sulfide'),
+      'Calcium phosphide': async () => await this.choose('Calcium phosphide'),
+      'Chloropicrin': async () => await this.choose('Chloropicrin'),
+      'Fluoroacetic acid and its salts; fluoracetamide': async () => await this.choose('Fluoroacetic acid and its salts; fluoracetamide'),
+      'Hydrogen cyanide and metal cyanides': async () => await this.choose('Hydrogen cyanide and metal cyanides'),
+      'Lead acetates; compound of lead with acids from fixed oils': async () => await this.choose('Lead acetates; compound of lead with acids from fixed oils'),
+      'Magnesium phosphide': async () => await this.choose('Magnesium phosphide'),
+      'Magnesium sulfide': async () => await this.choose('Magnesium sulfide'),
+      'Mercury and its compounds': async () => await this.choose('Mercury and its compounds'),
+      'Oxalic acid above 10% (weight by weight)': async () => await this.choose('Oxalic acid above 10% (weight by weight)'),
+      'Phenols above 60% w/w and their compounds': async () => await this.choose('Phenols above 60% w/w and their compounds'),
+      'Phosphorus yellow': async () => await this.choose('Phosphorus yellow'),
+      'Sodium sulfide': async () => await this.choose('Sodium sulfide'),
+      'Strychnine, its salts and quaternary compounds': async () => await this.choose('Strychnine, its salts and quaternary compounds'),
+      'Thallium and its salts': async () => await this.choose('Thallium and its salts'),
+      'Zinc phosphide': async () => await this.choose('Zinc phosphide'),
     };
 
     if (!map[poison]) {

@@ -14,6 +14,7 @@ export class eppCheckYourAnswersReplacePage extends basePage {
   }
 
   async replaceCheckYouAnswers(): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.clickContinueButton();
   }
 }

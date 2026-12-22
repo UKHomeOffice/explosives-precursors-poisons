@@ -266,7 +266,7 @@ When('I fill out my answers to the EPP questionnaire for {string}', async ({ pag
       break;
     case 'T8: Replace a licence - stolen':
       await pages.eppWhatTypeOfApplicationDoYouNeedToMakePage.completeWhatTypeOfApplicationDoYouNeedToMakePage('Replace a licence');
-      await pages.eppWhyDoYouNeedAReplacementLicencePage.licenceWasStolen();
+      await pages.eppWhyDoYouNeedAReplacementLicencePage.completeWhyDoYouNeedAReplacementLicencePage('Licence was stolen');
       await pages.eppHaveYouReportedTheTheftToThePolicePage.completeHaveYouReportedTheTheftToThePolicePage(c.YES);
       await pages.eppCrimeReportDetailsPage.completeCrimeReportDetailsPage(c.CRIME_POLICE_FORCE, c.CRIME_NUMBER);
       await pages.eppEnterYourLicenceNumberReplacePage.completeEnterYourLicenceNumberReplacePage(c.LICENCE_NUMBER);
@@ -300,7 +300,7 @@ When('I fill out my answers to the EPP questionnaire for {string}', async ({ pag
       break;
     case 'T9: Replace a licence - lost':
       await pages.eppWhatTypeOfApplicationDoYouNeedToMakePage.completeWhatTypeOfApplicationDoYouNeedToMakePage('Replace a licence');
-      await pages.eppWhyDoYouNeedAReplacementLicencePage.licenceIsLost();
+      await pages.eppWhyDoYouNeedAReplacementLicencePage.completeWhyDoYouNeedAReplacementLicencePage('Licence is lost');
       await pages.eppEnterYourLicenceNumberReplacePage.completeEnterYourLicenceNumberReplacePage(c.LICENCE_NUMBER);
       await pages.eppWhatIsYourNameOnTheLicenceReplacePage.completeWhatIsYourNameOnTheLicenceReplacePage(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
       await pages.eppWhatIsYourDateOfBirthReplacePage.completeWhatIsYourDateOfBirthReplacePage(c.DOB_DAY, c.DOB_MONTH, c.DOB_YEAR);
@@ -311,7 +311,7 @@ When('I fill out my answers to the EPP questionnaire for {string}', async ({ pag
       break;
     case 'T10: Replace a licence - damaged':
       await pages.eppWhatTypeOfApplicationDoYouNeedToMakePage.completeWhatTypeOfApplicationDoYouNeedToMakePage('Replace a licence');
-      await pages.eppWhyDoYouNeedAReplacementLicencePage.licenceIsDamaged();
+      await pages.eppWhyDoYouNeedAReplacementLicencePage.completeWhyDoYouNeedAReplacementLicencePage('Licence is damaged');
       await pages.eppEnterYourLicenceNumberReplacePage.completeEnterYourLicenceNumberReplacePage(c.LICENCE_NUMBER);
       await pages.eppWhatIsYourNameOnTheLicenceReplacePage.completeWhatIsYourNameOnTheLicenceReplacePage(c.TITLE_MR, c.APPLICANT_FIRST_NAME, c.APPLICANT_MIDDLE_NAME, c.APPLICANT_LAST_NAME);
       await pages.eppWhatIsYourDateOfBirthReplacePage.completeWhatIsYourDateOfBirthReplacePage(c.DOB_DAY, c.DOB_MONTH, c.DOB_YEAR);

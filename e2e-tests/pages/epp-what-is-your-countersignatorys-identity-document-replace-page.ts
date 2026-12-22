@@ -12,7 +12,8 @@ export class eppWhatIsYourCountersignatorysIdentityDocumentReplacePage extends b
     this.euPassportInput = this.page.locator('#replace-countersignatory-EU-passport-number').first();
     this.drivingLicenceInput = this.page.locator('#replace-countersignatory-Uk-driving-licence-number').first();
   }
-  async expectedPageTitle(): Promise<string> {
+
+    async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 
     return title.startsWith('Error')
@@ -26,6 +27,7 @@ export class eppWhatIsYourCountersignatorysIdentityDocumentReplacePage extends b
     euPassportNumber: string,
     drivingLicenceNumber: string,
   ): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     if (documentType === 'British passport') {
       await this.selectCheckboxOptionWithText(documentType);
       await this.fillField(this.britishPassportInput, britishPassportNumber);

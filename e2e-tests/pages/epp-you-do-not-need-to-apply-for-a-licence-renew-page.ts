@@ -14,7 +14,3 @@ export class eppYouDoNotNeedToApplyForALicenceRenewPage extends basePage {
       : "You do not need to apply for a licence";
   }
 }
-
-
-
-

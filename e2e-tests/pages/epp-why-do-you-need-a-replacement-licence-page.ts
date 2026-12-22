@@ -13,21 +13,9 @@ export class eppWhyDoYouNeedAReplacementLicencePage extends basePage {
       : "Why do you need a replacement licence?";
   }
 
-  async licenceWasStolen(): Promise<void> {
+  async completeWhyDoYouNeedAReplacementLicencePage(reason: string): Promise<void> {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectCheckboxOptionWithText('Licence was stolen');
-    await this.clickContinueButton();
-  }
-
-  async licenceIsLost(): Promise<void> {
-    await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectCheckboxOptionWithText('Licence is lost');
-    await this.clickContinueButton();
-  }
-
-  async licenceIsDamaged(): Promise<void> {
-    await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectCheckboxOptionWithText('Licence is damaged');
+    await this.selectCheckboxOptionWithText(reason);
     await this.clickContinueButton();
   }
 }

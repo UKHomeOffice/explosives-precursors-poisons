@@ -19,8 +19,3 @@ export class eppUploadYourMedicalFormOptionalPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-
-

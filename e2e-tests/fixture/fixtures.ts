@@ -31,7 +31,6 @@ import { eppYourCriminalRecordPage } from '../pages/epp-your-criminal-record-pag
 import { eppCriminalRecordsWarningsAndCautionsPage } from '../pages/epp-criminal-records-warnings-and-cautions-page';
 import { eppWhatIsYourDateOfBirthAmendPage } from '../pages/epp-what-is-your-date-of-birth-amend-page';
 import { eppDeclarationAmendPage } from '../pages/epp-declaration-amend-page';
-import { eppDeclarationReplacePage } from '../pages/epp-declaration-replace-page';
 import { epp24DinitrophenolDNPAndItsCompoundsIncludingDinitrophenolatePage } from '../pages/epp-2-4-dinitrophenol-dnp-and-its-compounds-including-dinitrophenolate-page';
 import { eppYourDoctorsContactDetailsPage } from '../pages/epp-your-doctors-contact-details-page';
 import { eppEnterYourLicenceNumberReplacePage } from '../pages/epp-enter-your-licence-number-replace-page';
@@ -39,7 +38,6 @@ import { eppEnterYourLicenceNumberRenewPage } from '../pages/epp-enter-your-lice
 import { eppNitromethaneAbove30WeightByWeightPage } from '../pages/epp-nitromethane-above-30-weight-by-weight-page';
 import { eppExplosivesPrecursorsPage } from '../pages/epp-explosives-precursors-page';
 import { eppExplosivesPrecursorsOnYourLicenceReplacePage } from '../pages/epp-explosives-precursors-on-your-licence-replace-page';
-import { eppExplosivesPrecursorsOnYourLicenceAmendPage } from '../pages/epp-explosives-precursors-on-your-licence-amend-page';
 import { eppExplosivesPrecursorsOnYourLicenceNewPage } from '../pages/epp-explosives-precursors-on-your-licence-new-page';
 import { eppHaveAnyOfYourDetailsChangedSinceTheLicenceWasIssuedPage } from '../pages/epp-have-any-of-your-details-changed-since-the-licence-was-issued-page';
 import { eppHaveYouReportedTheTheftToThePolicePage } from '../pages/epp-have-you-reported-the-theft-to-the-police-page';
@@ -64,7 +62,6 @@ import { eppRegulatedPoisonsAmendPage } from '../pages/epp-regulated-poisons-ame
 import { eppRegulatedPoisonsNewPage } from '../pages/epp-regulated-poisons-new-page';
 import { eppRegulatedPoisonsReplacePage } from '../pages/epp-regulated-poisons-replace-page';
 import { eppUploadBritishPassportNewPage } from '../pages/epp-upload-british-passport-new-page';
-import { eppUploadBritishPassportReplacePage } from '../pages/epp-upload-british-passport-replace-page';
 import { eppUploadCertificateOfGoodConductOptionalNewPage } from '../pages/epp-upload-certificate-of-good-conduct-optional-new-page';
 import { eppUploadCertificateOfGoodConductOptionalReplacePage } from '../pages/epp-upload-certificate-of-good-conduct-optional-replace-page';
 import { eppUploadPassportNewPage } from '../pages/epp-upload-passport-new-page';
@@ -74,7 +71,6 @@ import { eppUploadProofOfAddressAmendPage } from '../pages/epp-upload-proof-of-a
 import { eppUploadProofOfAddressNewPage } from '../pages/epp-upload-proof-of-address-new-page';
 import { eppUploadProofOfAddressReplacePage } from '../pages/epp-upload-proof-of-address-replace-page';
 import { eppUploadUKDrivingLicenceNewPage } from '../pages/epp-upload-uk-driving-licence-new-page';
-import { eppUploadUKDrivingLicenceReplacePage } from '../pages/epp-upload-uk-driving-licence-replace-page';
 import { eppWhatAreYourContactDetailsAmendPage } from '../pages/epp-what-are-your-contact-details-amend-page';
 import { eppWhatAreYourContactDetailsNewPage } from '../pages/epp-what-are-your-contact-details-new-page';
 import { eppWhatAreYourContactDetailsReplacePage } from '../pages/epp-what-are-your-contact-details-replace-page';
@@ -129,7 +125,6 @@ export type Pages = {
   eppCriminalRecordsWarningsAndCautionsPage: eppCriminalRecordsWarningsAndCautionsPage;
   eppWhatIsYourDateOfBirthAmendPage: eppWhatIsYourDateOfBirthAmendPage;
   eppDeclarationAmendPage: eppDeclarationAmendPage;
-  eppDeclarationReplacePage: eppDeclarationReplacePage;
   epp24DinitrophenolDNPAndItsCompoundsIncludingDinitrophenolatePage: epp24DinitrophenolDNPAndItsCompoundsIncludingDinitrophenolatePage;
   eppYourDoctorsContactDetailsPage: eppYourDoctorsContactDetailsPage;
   eppEnterYourLicenceNumberReplacePage: eppEnterYourLicenceNumberReplacePage;
@@ -137,7 +132,6 @@ export type Pages = {
   eppNitromethaneAbove30WeightByWeightPage: eppNitromethaneAbove30WeightByWeightPage;
   eppExplosivesPrecursorsPage: eppExplosivesPrecursorsPage;
   eppExplosivesPrecursorsOnYourLicenceReplacePage: eppExplosivesPrecursorsOnYourLicenceReplacePage;
-  eppExplosivesPrecursorsOnYourLicenceAmendPage: eppExplosivesPrecursorsOnYourLicenceAmendPage;
   eppExplosivesPrecursorsOnYourLicenceNewPage: eppExplosivesPrecursorsOnYourLicenceNewPage;
   eppHaveAnyOfYourDetailsChangedSinceTheLicenceWasIssuedPage: eppHaveAnyOfYourDetailsChangedSinceTheLicenceWasIssuedPage;
   eppHaveYouReportedTheTheftToThePolicePage: eppHaveYouReportedTheTheftToThePolicePage;
@@ -162,7 +156,6 @@ export type Pages = {
   eppRegulatedPoisonsNewPage: eppRegulatedPoisonsNewPage;
   eppRegulatedPoisonsReplacePage: eppRegulatedPoisonsReplacePage;
   eppUploadBritishPassportNewPage: eppUploadBritishPassportNewPage;
-  eppUploadBritishPassportReplacePage: eppUploadBritishPassportReplacePage;
   eppUploadCertificateOfGoodConductOptionalNewPage: eppUploadCertificateOfGoodConductOptionalNewPage;
   eppUploadCertificateOfGoodConductOptionalReplacePage: eppUploadCertificateOfGoodConductOptionalReplacePage;
   eppUploadPassportNewPage: eppUploadPassportNewPage;
@@ -172,7 +165,6 @@ export type Pages = {
   eppUploadProofOfAddressNewPage: eppUploadProofOfAddressNewPage;
   eppUploadProofOfAddressReplacePage: eppUploadProofOfAddressReplacePage;
   eppUploadUKDrivingLicenceNewPage: eppUploadUKDrivingLicenceNewPage;
-  eppUploadUKDrivingLicenceReplacePage: eppUploadUKDrivingLicenceReplacePage;
   eppWhatAreYourContactDetailsAmendPage: eppWhatAreYourContactDetailsAmendPage;
   eppWhatAreYourContactDetailsNewPage: eppWhatAreYourContactDetailsNewPage;
   eppWhatAreYourContactDetailsReplacePage: eppWhatAreYourContactDetailsReplacePage;
@@ -230,7 +222,6 @@ export const test = base.extend<{ pages: Pages }>({
       eppCriminalRecordsWarningsAndCautionsPage: new eppCriminalRecordsWarningsAndCautionsPage(page),
       eppWhatIsYourDateOfBirthAmendPage: new eppWhatIsYourDateOfBirthAmendPage(page),
       eppDeclarationAmendPage: new eppDeclarationAmendPage(page),
-      eppDeclarationReplacePage: new eppDeclarationReplacePage(page),
       epp24DinitrophenolDNPAndItsCompoundsIncludingDinitrophenolatePage: new epp24DinitrophenolDNPAndItsCompoundsIncludingDinitrophenolatePage(page),
       eppYourDoctorsContactDetailsPage: new eppYourDoctorsContactDetailsPage(page),
       eppEnterYourLicenceNumberReplacePage: new eppEnterYourLicenceNumberReplacePage(page),
@@ -238,7 +229,6 @@ export const test = base.extend<{ pages: Pages }>({
       eppNitromethaneAbove30WeightByWeightPage: new eppNitromethaneAbove30WeightByWeightPage(page),
       eppExplosivesPrecursorsPage: new eppExplosivesPrecursorsPage(page),
       eppExplosivesPrecursorsOnYourLicenceReplacePage: new eppExplosivesPrecursorsOnYourLicenceReplacePage(page),
-      eppExplosivesPrecursorsOnYourLicenceAmendPage: new eppExplosivesPrecursorsOnYourLicenceAmendPage(page),
       eppExplosivesPrecursorsOnYourLicenceNewPage: new eppExplosivesPrecursorsOnYourLicenceNewPage(page),
       eppHaveAnyOfYourDetailsChangedSinceTheLicenceWasIssuedPage: new eppHaveAnyOfYourDetailsChangedSinceTheLicenceWasIssuedPage(page),
       eppHaveYouReportedTheTheftToThePolicePage: new eppHaveYouReportedTheTheftToThePolicePage(page),
@@ -263,7 +253,6 @@ export const test = base.extend<{ pages: Pages }>({
       eppRegulatedPoisonsNewPage: new eppRegulatedPoisonsNewPage(page),
       eppRegulatedPoisonsReplacePage: new eppRegulatedPoisonsReplacePage(page),
       eppUploadBritishPassportNewPage: new eppUploadBritishPassportNewPage(page),
-      eppUploadBritishPassportReplacePage: new eppUploadBritishPassportReplacePage(page),
       eppUploadCertificateOfGoodConductOptionalNewPage: new eppUploadCertificateOfGoodConductOptionalNewPage(page),
       eppUploadCertificateOfGoodConductOptionalReplacePage: new eppUploadCertificateOfGoodConductOptionalReplacePage(page),
       eppUploadPassportNewPage: new eppUploadPassportNewPage(page),
@@ -273,7 +262,6 @@ export const test = base.extend<{ pages: Pages }>({
       eppUploadProofOfAddressNewPage: new eppUploadProofOfAddressNewPage(page),
       eppUploadProofOfAddressReplacePage: new eppUploadProofOfAddressReplacePage(page),
       eppUploadUKDrivingLicenceNewPage: new eppUploadUKDrivingLicenceNewPage(page),
-      eppUploadUKDrivingLicenceReplacePage: new eppUploadUKDrivingLicenceReplacePage(page),
       eppWhatAreYourContactDetailsAmendPage: new eppWhatAreYourContactDetailsAmendPage(page),
       eppWhatAreYourContactDetailsNewPage: new eppWhatAreYourContactDetailsNewPage(page),
       eppWhatAreYourContactDetailsReplacePage: new eppWhatAreYourContactDetailsReplacePage(page),

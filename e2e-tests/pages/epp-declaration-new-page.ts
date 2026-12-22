@@ -23,6 +23,7 @@ export class eppDeclarationNewPage extends basePage {
   }
 
   async clickCheckBoxNewApp(): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
     await this.page.getByRole('heading', { name: /^Declaration$/i }).first().waitFor({ state: 'visible' });
 
     if (await this.declarationCheckbox.isVisible().catch(() => false)) {
