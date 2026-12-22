@@ -1,7 +1,6 @@
 import { expect } from '@playwright/test';
 import { createBdd } from 'playwright-bdd';
 import { test, type Pages } from '../fixture/fixtures';
-import { basePage } from '../pages/base-page';
 import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
 export const { Given, When, Then } = createBdd(test);

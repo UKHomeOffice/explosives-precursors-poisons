@@ -1,4 +1,5 @@
 import { test as base } from 'playwright-bdd';
+import { basePage } from '../pages/base-page';
 import { eppAddCriminalRecordEntryPage } from '../pages/epp-add-criminal-record-entry-page';
 import { eppAddARefusedOrRevokedLicencePage } from '../pages/epp-add-a-refused-or-revoked-licence-page';
 import { eppRegulatedExplosivesPrecursorsReplacePage } from '../pages/epp-regulated-explosives-precursors-replace-page';
@@ -93,6 +94,7 @@ import { eppYourDetailsPage } from '../pages/epp-your-details-page';
 import { eppYourMedicalHistoryPage } from '../pages/epp-your-medical-history-page';
 
 export type Pages = {
+  basePage: basePage;
   eppAddCriminalRecordEntryPage: eppAddCriminalRecordEntryPage;
   eppAddARefusedOrRevokedLicencePage: eppAddARefusedOrRevokedLicencePage;
   eppRegulatedExplosivesPrecursorsReplacePage: eppRegulatedExplosivesPrecursorsReplacePage;
@@ -190,6 +192,7 @@ export type Pages = {
 export const test = base.extend<{ pages: Pages }>({
   pages: async ({ page }, use) => {
     await use({
+      basePage: new basePage(page),
       eppAddCriminalRecordEntryPage: new eppAddCriminalRecordEntryPage(page),
       eppAddARefusedOrRevokedLicencePage: new eppAddARefusedOrRevokedLicencePage(page),
       eppRegulatedExplosivesPrecursorsReplacePage: new eppRegulatedExplosivesPrecursorsReplacePage(page),

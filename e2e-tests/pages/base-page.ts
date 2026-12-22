@@ -1,31 +1,28 @@
 import { expect, Locator, Page } from '@playwright/test';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
 export class basePage {
   readonly page: Page;
   readonly continueButton: Locator;
-  private readonly pageTitle;
+  readonly errorSummaryTitle: Locator;
+  readonly errorSummaryItems: Locator;
   private readonly visibleContinueButton;
   private readonly inputContinueButton;
   private readonly fallbackContinueButton;
   private readonly firstFileInput;
-  private readonly yesRadio;
-  private readonly noRadio;
-  private readonly firstRadioInput;
-  private readonly firstCheckboxInput;
+  readonly thereIsAProblemText: Locator;
+  readonly errorSummaryList: Locator;
 
   constructor(page: Page) {
     this.page = page;
-    this.pageTitle = page.locator('h1');
+    this.errorSummaryTitle = page.locator('#error-summary-title');
+    this.errorSummaryItems = page.locator('.govuk-error-summary__list a');
     this.visibleContinueButton = page.locator('button:visible').filter({ hasText: /^Continue$/ }).first();
     this.inputContinueButton = page.locator("input[value='Continue']").first();
     this.fallbackContinueButton = page.getByRole('button', { name: /continue/i }).first();
     this.firstFileInput = page.locator('input[type="file"]').first();
-    this.yesRadio = page.getByRole('radio', { name: /^yes$/i }).first();
-    this.noRadio = page.getByRole('radio', { name: /^no$/i }).first();
-    this.firstRadioInput = page.locator('input[type="radio"]').first();
-    this.firstCheckboxInput = page.locator('input[type="checkbox"]').first();
     this.continueButton = page.getByRole('button', { name: 'Continue' }).or(page.locator("input[value='Continue']"));
+    this.thereIsAProblemText = page.locator('#error-summary-title');
+    this.errorSummaryList = page.locator("[class='govuk-list govuk-error-summary__list']");
   }
 
   async assertPageTitle(title: string) {
@@ -85,5 +82,13 @@ export class basePage {
     await this.fillAny(['Day', 'day'], day);
     await this.fillAny(['Month', 'month'], month);
     await this.fillAny(['Year', 'year'], year);
+  }
+
+  async getThereIsAProblemTextErrorText(): Promise<string | null> {
+    return await this.thereIsAProblemText.textContent();
+  }
+
+  async getErrorSummaryListText(): Promise<string | null> {
+    return await this.errorSummaryList.textContent();
   }
 }
