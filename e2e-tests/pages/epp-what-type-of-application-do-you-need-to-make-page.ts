@@ -15,7 +15,7 @@ export class eppWhatTypeOfApplicationDoYouNeedToMakePage extends basePage {
 
   async completeWhatTypeOfApplicationDoYouNeedToMakePage(applicationType: string): Promise<void> {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectCheckboxOptionWithText(applicationType);
+    await this.selectCheckboxOrRadioOptionWithText(applicationType);
     await this.clickContinueButton();
   }
 }

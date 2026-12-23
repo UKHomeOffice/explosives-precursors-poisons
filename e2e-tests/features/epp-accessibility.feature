@@ -40,7 +40,7 @@ Feature: EPP accessibility
     When I complete an EPP licence refusal with reason "Test reason"
 # Revoked or refused licence history
     Then the "Revoked or refused licence history" EPP page should have no accessibility violations
-    When I submit the current EPP page
+    When I select continue
 # Criminal records, warnings and cautions
     Then the "Criminal records, warnings and cautions" EPP page should have no accessibility violations
     When I answer "Yes" to the EPP criminal record question
@@ -49,7 +49,7 @@ Feature: EPP accessibility
     When I complete an EPP criminal record entry with name "Test record"
 # Your criminal record
     Then the "Your criminal record" EPP page should have no accessibility violations
-    When I submit the current EPP page
+    When I select continue
 # Medical declaration
     Then the "Medical declaration" EPP page should have no accessibility violations
     When I agree to the EPP medical declaration
@@ -70,7 +70,7 @@ Feature: EPP accessibility
     When I complete EPP precursor details with amount "1"
 # Explosives precursors on your licence
     Then the "Explosives precursors on your licence" EPP page should have no accessibility violations
-    When I submit the current EPP page
+    When I select continue
 # Regulated poisons
     Then the "Regulated poisons" EPP page should have no accessibility violations
     When I answer "Yes" to the EPP poisons question
@@ -82,7 +82,7 @@ Feature: EPP accessibility
     When I complete EPP poison details with amount "1"
 # Poisons on your licence
     Then the "Poisons on your licence" EPP page should have no accessibility violations
-    When I submit the current EPP page
+    When I select continue
 # Countersignatory details
     Then the "Countersignatory details" EPP page should have no accessibility violations
     When I complete EPP countersignatory details with first name "Sam"
@@ -126,7 +126,7 @@ Feature: EPP accessibility
     When I complete my EPP other name with start date "01" "01" "2010"
 # Other names summary
     Then the "Other names summary" EPP page should have no accessibility violations
-    When I submit the current EPP page
+    When I select continue
 # Your details
     Then the "Your details" EPP page should have no accessibility violations
     When I complete my EPP details with another nationality
@@ -141,7 +141,7 @@ Feature: EPP accessibility
     When I complete my EPP previous address with postcode "SW1A 1AA"
 # Previous address history
     Then the "Previous address history" EPP page should have no accessibility violations
-    When I submit the current EPP page
+    When I select continue
 # Upload proof of address
     Then the "Upload proof of address" EPP page should have no accessibility violations
     When I upload 2 EPP test documents
@@ -162,7 +162,7 @@ Feature: EPP accessibility
     When I complete an EPP licence refusal with reason "Test reason"
 # Revoked or refused licence history
     Then the "Revoked or refused licence history" EPP page should have no accessibility violations
-    When I submit the current EPP page
+    When I select continue
 # Criminal records, warnings and cautions
     Then the "Criminal records, warnings and cautions" EPP page should have no accessibility violations
     When I answer "Yes" to the EPP criminal record question
@@ -171,7 +171,7 @@ Feature: EPP accessibility
     When I complete an EPP criminal record entry with name "Test record"
 # Your criminal record
     Then the "Your criminal record" EPP page should have no accessibility violations
-    When I submit the current EPP page
+    When I select continue
 # Medical declaration
     Then the "Medical declaration" EPP page should have no accessibility violations
     When I agree to the EPP medical declaration
@@ -192,7 +192,7 @@ Feature: EPP accessibility
     When I complete EPP precursor details with amount "1"
 # Explosives precursors on your licence
     Then the "Explosives precursors on your licence" EPP page should have no accessibility violations
-    When I submit the current EPP page
+    When I select continue
 # Regulated poisons
     Then the "Regulated poisons" EPP page should have no accessibility violations
     When I answer "Yes" to the EPP poisons question
@@ -204,7 +204,7 @@ Feature: EPP accessibility
     When I complete EPP poison details with amount "1"
 # Poisons on your licence
     Then the "Poisons on your licence" EPP page should have no accessibility violations
-    When I submit the current EPP page
+    When I select continue
 # Countersignatory details
     Then the "Countersignatory details" EPP page should have no accessibility violations
     When I complete EPP countersignatory details with first name "Sam"
@@ -421,7 +421,7 @@ Feature: EPP accessibility
     When I complete EPP precursor details with amount "1"
 # Explosives precursors on your licence
     Then the "Explosives precursors on your licence" EPP page should have no accessibility violations
-    When I submit the current EPP page
+    When I select continue
 # Regulated poisons
     Then the "Regulated poisons" EPP page should have no accessibility violations
     When I answer "Yes" to the EPP "<journey>" poison question
@@ -462,19 +462,19 @@ Feature: EPP accessibility
     When I upload 1 EPP test document
 # Upload certificate of good conduct (optional)
     Then the "Upload certificate of good conduct (optional)" EPP page should have no accessibility violations
-    When I submit the current EPP page
+    When I select continue
     When I answer the EPP other licence questions with no previous licences
     When I answer "No" to the EPP criminal record question
     When I agree to the EPP medical declaration
     When I answer yes to the EPP medical treatment question
 # Upload your medical form (optional)
     Then the "Upload your medical form (optional)" EPP page should have no accessibility violations
-    When I submit the current EPP page
+    When I select continue
     When I complete my EPP doctor's details with postcode "SW1A 1AA"
     When I answer "Yes" to the EPP explosives precursors question
     When I select the EPP explosive precursor "Ammonium nitrate at or above 16% nitrogen"
     When I complete EPP precursor details with amount "1"
-    When I submit the current EPP page
+    When I select continue
     When I answer "No" to the EPP poisons question
     When I complete EPP parent countersignatory details
     When I complete the EPP countersignatory address with postcode "SW1A 1AA"

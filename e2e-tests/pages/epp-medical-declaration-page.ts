@@ -14,7 +14,7 @@ export class eppMedicalDeclarationPage extends basePage {
   }
   async completeMedicalDeclarationPage(text: string): Promise<void> {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectCheckboxOptionWithText(text);
+    await this.selectCheckboxOrRadioOptionWithText(text);
     await this.clickContinueButton();
   }
 }

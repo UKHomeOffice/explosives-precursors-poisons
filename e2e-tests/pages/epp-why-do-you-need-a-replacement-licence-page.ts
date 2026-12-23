@@ -15,7 +15,7 @@ export class eppWhyDoYouNeedAReplacementLicencePage extends basePage {
 
   async completeWhyDoYouNeedAReplacementLicencePage(reason: string): Promise<void> {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectCheckboxOptionWithText(reason);
+    await this.selectCheckboxOrRadioOptionWithText(reason);
     await this.clickContinueButton();
   }
 }

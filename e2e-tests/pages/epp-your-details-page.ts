@@ -48,8 +48,8 @@ export class eppYourDetailsPage extends basePage {
     }
     await this.fillTypeahead(this.birthCountryInput, birthCountry, 'new-renew-birth-country');
     await this.fillTypeahead(this.nationalityInput, nationality, 'new-renew-country-nationality');
-    await this.selectCheckboxOptionWithText(option);
-    await this.selectCheckboxOptionWithText(sex);
+    await this.selectCheckboxOrRadioOptionWithText(option);
+    await this.selectCheckboxOrRadioOptionWithText(sex);
     await this.fillField(this.heightInput, heightValue);
     await this.fillField(this.occupationInput, occupationValue);
     await this.clickContinueButton();

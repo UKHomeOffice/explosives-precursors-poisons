@@ -21,7 +21,7 @@ export class eppRegulatedPoisonsNewPage extends basePage {
 
   async completeRegulatedPoisonsNewPage(responseRegulated: string): Promise<void> {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectCheckboxOptionWithText(responseRegulated);
+    await this.selectCheckboxOrRadioOptionWithText(responseRegulated);
     await this.clickContinueButton();
   }
 }

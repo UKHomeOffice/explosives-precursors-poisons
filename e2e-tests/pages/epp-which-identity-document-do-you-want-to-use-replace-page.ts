@@ -22,7 +22,7 @@ export class eppWhichIdentityDocumentDoYouWantToUseReplacePage extends basePage 
 
   async completeWhichIdentityDocumentDoYouWantToUseReplacePageEUPassport(passportNumber: string): Promise<void> {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectCheckboxOptionWithText('Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein');
+    await this.selectCheckboxOrRadioOptionWithText('Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein');
     await this.fillField(this.euPassportInput, passportNumber);
     await this.clickContinueButton();
   }

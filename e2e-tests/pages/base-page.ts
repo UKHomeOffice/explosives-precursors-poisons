@@ -45,7 +45,7 @@ export class basePage {
     await this.fallbackContinueButton.click();
   }
 
-  async selectCheckboxOptionWithText(optionText: string) {
+  async selectCheckboxOrRadioOptionWithText(optionText: string) {
     if (!optionText || optionText.trim() === '') {
       throw new Error('Checkbox OR Radio option text value cannot be null or blank.');
     }

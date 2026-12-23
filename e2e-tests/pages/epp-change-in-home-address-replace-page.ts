@@ -15,7 +15,7 @@ export class eppChangeInHomeAddressReplacePage extends basePage {
 
   async completeChangeInHomeAddressReplacePage(value: string): Promise<void> {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectCheckboxOptionWithText(value);
+    await this.selectCheckboxOrRadioOptionWithText(value);
     await this.clickContinueButton();
   }
 }

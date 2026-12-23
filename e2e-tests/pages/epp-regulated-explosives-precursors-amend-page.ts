@@ -15,7 +15,7 @@ export class eppRegulatedExplosivesPrecursorsAmendPage extends basePage {
 
   async completeRegulatedExplosivesPrecursorsAmendPage(value: string): Promise<boolean> {
     await this.assertPageTitle(await this.expectedPageTitle()); 
-    await this.selectCheckboxOptionWithText(value);
+    await this.selectCheckboxOrRadioOptionWithText(value);
     await this.clickContinueButton();
     return (value || '').toLowerCase() === 'yes';
   }

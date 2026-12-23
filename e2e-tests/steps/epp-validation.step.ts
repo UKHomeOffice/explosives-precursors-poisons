@@ -5,7 +5,7 @@ import { test } from '../fixture/fixtures';
 
 const { When, Then } = createBdd(test);
 
-When('I submit the current EPP page', async ({ pages }) => {
+When('I select continue', async ({ pages }) => {
   await pages.basePage.clickContinueButton();
 });
 

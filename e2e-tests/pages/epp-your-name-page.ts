@@ -30,7 +30,7 @@ export class eppYourNamePage extends basePage {
     await this.fillField(this.firstNameInput, firstName);
     await this.fillField(this.middleNameInput, middleName);
     await this.fillField(this.lastNameInput, lastName);
-    await this.selectCheckboxOptionWithText(option);
+    await this.selectCheckboxOrRadioOptionWithText(option);
     await this.clickContinueButton();
   }
 }

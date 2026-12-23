@@ -28,15 +28,15 @@ export class eppWhatIsYourCountersignatorysIdentityDocumentAmendPage extends bas
   ): Promise<void> {
     await this.assertPageTitle(await this.expectedPageTitle());
     if (documentType === 'British passport') {
-    await this.selectCheckboxOptionWithText(documentType);
+    await this.selectCheckboxOrRadioOptionWithText(documentType);
     await this.fillField(this.britishPassportInput, britishPassportNumber);
     }
     else if (documentType === 'Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein') {
-    await this.selectCheckboxOptionWithText(documentType);
+    await this.selectCheckboxOrRadioOptionWithText(documentType);
     await this.fillField(this.euPassportInput, euPassportNumber);
     }
     else if (documentType === 'UK driving licence') {
-      await this.selectCheckboxOptionWithText(documentType);
+      await this.selectCheckboxOrRadioOptionWithText(documentType);
       await this.fillField(this.drivingLicenceInput, drivingLicenceNumber);
     }
     else {

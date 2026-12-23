@@ -15,7 +15,7 @@ export class eppCriminalRecordsWarningsAndCautionsPage extends basePage {
 
   async completeCriminalRecordsWarningsAndCautionsPage(option: string): Promise<void> {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectCheckboxOptionWithText(option);
+    await this.selectCheckboxOrRadioOptionWithText(option);
     await this.clickContinueButton();
   }
 }

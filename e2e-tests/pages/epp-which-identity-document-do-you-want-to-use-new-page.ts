@@ -23,14 +23,14 @@ export class eppWhichIdentityDocumentDoYouWantToUseNewPage extends basePage {
   async completeIdentityDocBritishPassport(passportNumber: string): Promise<void> {
 		await this.assertPageTitle(await this.expectedPageTitle());
 
-    await this.selectCheckboxOptionWithText('British passport');
+    await this.selectCheckboxOrRadioOptionWithText('British passport');
     await this.fillField(this.passportNumberLabelInput, passportNumber);
     await this.clickContinueButton();
   }
 
   async completeIdentityDocEU(passportNumber: string): Promise<void> {
 		await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectCheckboxOptionWithText('Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein');
+    await this.selectCheckboxOrRadioOptionWithText('Passport from the EU, Switzerland, Norway, Iceland or Liechtenstein');
     if (await this.euPassportInput.count()) {
       await this.fillField(this.euPassportInput, passportNumber);
     } else {
@@ -41,7 +41,7 @@ export class eppWhichIdentityDocumentDoYouWantToUseNewPage extends basePage {
 
   async completeIdentityUKDrivingLicence(drivingLicenceNumber: string): Promise<void> {
 		await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectCheckboxOptionWithText('UK driving licence');
+    await this.selectCheckboxOrRadioOptionWithText('UK driving licence');
     await this.fillField(this.drivingLicenceLabelInput, drivingLicenceNumber);
     await this.clickContinueButton();
   }
