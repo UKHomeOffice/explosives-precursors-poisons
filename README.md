@@ -97,6 +97,41 @@ $ yarn start:dev
 #### Unit Tests
 `$ yarn test:unit`
 
+#### Playwright and Allure
+
+Set `PLAYWRIGHT_BASE_URL` and `SAS_HOF_EMAIL` in the environment or `.env`.
+Run `yarn test:e2e` for the full suite or `yarn test:e2e:ci` for the
+`EppRegressionCI` suite. Both clear previous Allure results. After a run,
+`yarn test:e2e:report` generates and opens a single-file Allure report; Java
+must be installed. If tests fail, run the report command separately.
+
+Drone runs the CI suite against the deployed branch for pull requests and
+publishes the Allure HTML file, even after test failures when results exist.
+Download the linked file and open it in a browser. Reruns replace the previous
+report asset and update the marked PR comment.
+
+The existing `nightly_e2e_playwright` Drone cron runs the same CI suite against
+`NIGHTLY_E2E_BASE_URL` in `.drone.yml` (currently the EPP UAT environment).
+Configure its schedule in Drone and provide the `SAS_HOF_EMAIL` secret. The run
+saves its Playwright exit code with the build number, a JSON results summary and
+a single-file Allure report when results are available. Missing or invalid
+results are reported as invalid, not as a successful zero-test run.
+
+Report publishing requires the repository's existing Drone secrets
+`hof_ukho_gh_app_id`, `hof_ukho_gh_app_pk`, and
+`hof_ukho_gh_app_install_id`. The GitHub App needs Contents read/write for
+releases and Issues read/write for PR comments. Nightly reports replace the
+asset in the `nightly-allure-report` prerelease. The GitHub App token is removed
+after publishing; do not put tokens in the repository.
+
+The `slack_sas_hof_e2e_tests_webhook` Drone secret receives nightly notifications
+after successful or failed tests. The preview contains only the heading and
+Playwright status; the colored attachment uses Slack's native expansion and
+includes the separate Drone status, outcome counts and percentages, and a
+pass/fail GIF. It contains no individual test details. The report link downloads
+the HTML file; if publishing fails, the notification links to the Drone build
+instead. Playwright failures remain failures even if reporting succeeds.
+
 ### Deployment
 
 This application is containerised and ready for deployment on Kubernetes. Refer to the `kube/` directory for Kubernetes deployment scripts.
