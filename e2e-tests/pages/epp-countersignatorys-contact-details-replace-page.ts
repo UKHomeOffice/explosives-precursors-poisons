@@ -25,4 +25,3 @@ export class eppCountersignatorysContactDetailsReplacePage extends basePage {
     await this.clickContinueButton();
   }
 }
-

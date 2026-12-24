@@ -32,4 +32,3 @@ export class eppWhatTypeOfApplicationDoYouNeedToMakeHomePage extends basePage {
     await this.assertPageTitle(await this.expectedPageTitle());
   }
 }
-

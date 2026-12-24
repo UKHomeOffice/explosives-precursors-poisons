@@ -20,4 +20,3 @@ export class eppCrimeReportDetailsPage extends basePage {
     await this.clickContinueButton();
   }
 }
-

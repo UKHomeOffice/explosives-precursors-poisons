@@ -31,4 +31,3 @@ export class eppCountersignatoryAddressReplacePage extends basePage {
     await this.clickContinueButton();
   }
 }
-

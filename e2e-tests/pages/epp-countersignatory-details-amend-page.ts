@@ -48,8 +48,3 @@ export class eppCountersignatoryDetailsAmendPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-
-

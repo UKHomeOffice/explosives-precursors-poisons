@@ -34,4 +34,3 @@ export class eppEnterYourLicenceNumberReplacePage extends basePage {
     await this.clickContinueButton();
   }
 }
-

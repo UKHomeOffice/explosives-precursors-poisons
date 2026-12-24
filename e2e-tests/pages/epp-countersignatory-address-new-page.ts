@@ -36,8 +36,3 @@ export class eppCountersignatoryAddressNewPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-
-

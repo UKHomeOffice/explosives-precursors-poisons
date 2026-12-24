@@ -24,8 +24,3 @@ export class eppUploadProofOfAddressAmendPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-
-

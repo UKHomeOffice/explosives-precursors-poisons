@@ -20,4 +20,3 @@ export class eppWhatAreYourContactDetailsReplacePage extends basePage {
     await this.clickContinueButton();
   }
 }
-

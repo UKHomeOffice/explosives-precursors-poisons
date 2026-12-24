@@ -19,4 +19,3 @@ export class eppUploadPassportReplacePage extends basePage {
     await this.clickContinueButton();
   }
 }
-

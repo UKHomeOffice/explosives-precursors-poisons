@@ -56,8 +56,3 @@ export class eppWhatIsYourNewAddressAmendPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-
-

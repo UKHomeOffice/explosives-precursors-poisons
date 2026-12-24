@@ -41,4 +41,3 @@ export class eppWhatIsYourHomeAddressReplacePage extends basePage {
     await this.clickContinueButton();
   }
 }
-

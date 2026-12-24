@@ -20,7 +20,3 @@ export class eppUploadPassportNewPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-

@@ -40,4 +40,3 @@ export class eppWhatIsYourNewNameReplacePage extends basePage {
     await this.clickContinueButton();
   }
 }
-

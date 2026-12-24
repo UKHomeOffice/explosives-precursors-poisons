@@ -23,7 +23,3 @@ export class eppOtherNationalitiesPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-

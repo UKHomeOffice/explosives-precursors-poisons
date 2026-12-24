@@ -67,4 +67,3 @@ export class eppNitromethaneAbove30WeightByWeightPage extends basePage {
     await this.clickContinueButton();
   }
 }
-

@@ -26,7 +26,3 @@ export class eppRevokedOrRefusedLicenceHistoryPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-

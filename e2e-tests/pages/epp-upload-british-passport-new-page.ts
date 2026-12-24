@@ -19,7 +19,3 @@ export class eppUploadBritishPassportNewPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-

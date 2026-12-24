@@ -19,4 +19,3 @@ export class eppChangeInHomeAddressReplacePage extends basePage {
     await this.clickContinueButton();
   }
 }
-

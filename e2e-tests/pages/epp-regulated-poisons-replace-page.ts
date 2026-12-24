@@ -19,4 +19,3 @@ export class eppRegulatedPoisonsReplacePage extends basePage {
     await this.clickContinueButton();
   }
 }
-

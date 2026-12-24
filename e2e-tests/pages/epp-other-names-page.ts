@@ -40,8 +40,3 @@ export class eppOtherNamesPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-
-

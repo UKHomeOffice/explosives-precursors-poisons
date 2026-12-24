@@ -32,4 +32,3 @@ export class eppWhatIsYourNewNameAmendPage extends basePage {
     await this.clickContinueButton();
   }
 }
-

@@ -45,8 +45,3 @@ export class eppWhatIsYourCountersignatorysIdentityDocumentAmendPage extends bas
     await this.clickContinueButton();
   }
 }
-
-
-
-
-

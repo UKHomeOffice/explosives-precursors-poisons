@@ -27,4 +27,3 @@ export class eppWhatIsYourNameOnTheLicenceReplacePage extends basePage {
     await this.clickContinueButton();
   }
 }
-

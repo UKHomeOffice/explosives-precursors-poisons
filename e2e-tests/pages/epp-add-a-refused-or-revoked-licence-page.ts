@@ -39,7 +39,3 @@ export class eppAddARefusedOrRevokedLicencePage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-

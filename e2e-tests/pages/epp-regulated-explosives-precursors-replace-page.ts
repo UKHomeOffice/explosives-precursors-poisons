@@ -19,4 +19,3 @@ export class eppRegulatedExplosivesPrecursorsReplacePage extends basePage {
     await this.clickContinueButton();
   }
 }
-

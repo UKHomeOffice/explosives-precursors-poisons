@@ -18,4 +18,3 @@ export class eppPoisonsOnYourLicenceReplacePage extends basePage {
     await this.clickContinueButton();
   }
 }
-

@@ -25,7 +25,3 @@ export class eppWhatAreYourContactDetailsNewPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-

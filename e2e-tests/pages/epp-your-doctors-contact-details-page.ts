@@ -48,7 +48,3 @@ export class eppYourDoctorsContactDetailsPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-

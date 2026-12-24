@@ -19,4 +19,3 @@ export class eppHaveAnyOfYourDetailsChangedSinceTheLicenceWasIssuedPage extends 
     await this.clickContinueButton();
   }
 }
-

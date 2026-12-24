@@ -14,7 +14,3 @@ export class eppAmendmentSubmittedPage extends basePage {
       : "Amendment submitted";
   }
 }
-
-
-
-

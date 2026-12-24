@@ -19,4 +19,3 @@ export class eppWhyDoYouNeedAReplacementLicencePage extends basePage {
     await this.clickContinueButton();
   }
 }
-

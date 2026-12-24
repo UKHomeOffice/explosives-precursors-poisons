@@ -46,7 +46,3 @@ export class eppWhichIdentityDocumentDoYouWantToUseNewPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-

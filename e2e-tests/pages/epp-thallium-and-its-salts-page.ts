@@ -69,4 +69,3 @@ export class eppThalliumAndItsSaltsPage extends basePage {
     await this.clickContinueButton();
   }
 }
-

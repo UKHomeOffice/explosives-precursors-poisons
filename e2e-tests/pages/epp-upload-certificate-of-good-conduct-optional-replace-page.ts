@@ -19,4 +19,3 @@ export class eppUploadCertificateOfGoodConductOptionalReplacePage extends basePa
     await this.clickContinueButton();
   }
 }
-

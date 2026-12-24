@@ -19,4 +19,3 @@ export class eppChangeInSubstancesReplacePage extends basePage {
     await this.clickContinueButton();
   }
 }
-

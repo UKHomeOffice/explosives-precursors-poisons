@@ -34,7 +34,3 @@ export class eppYourNamePage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-

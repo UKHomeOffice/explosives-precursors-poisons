@@ -18,8 +18,3 @@ export class eppOtherNamesSummaryPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-
-

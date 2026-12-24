@@ -19,4 +19,3 @@ export class eppWhatIsYourDateOfBirthReplacePage extends basePage {
     await this.clickContinueButton();
   }
 }
-

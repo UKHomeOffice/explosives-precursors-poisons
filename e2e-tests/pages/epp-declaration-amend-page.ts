@@ -36,4 +36,3 @@ export class eppDeclarationAmendPage extends basePage {
     await this.clickContinueButton();
   }
 }
-

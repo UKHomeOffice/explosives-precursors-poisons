@@ -41,8 +41,3 @@ export class eppDeclarationNewPage extends basePage {
     await this.paymentHeading.waitFor({ state: 'visible' });
   }
 }
-
-
-
-
-

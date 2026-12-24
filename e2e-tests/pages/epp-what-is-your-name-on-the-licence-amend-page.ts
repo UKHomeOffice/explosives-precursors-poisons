@@ -31,4 +31,3 @@ export class eppWhatIsYourNameOnTheLicenceAmendPage extends basePage {
     await this.clickContinueButton();
   }
 }
-

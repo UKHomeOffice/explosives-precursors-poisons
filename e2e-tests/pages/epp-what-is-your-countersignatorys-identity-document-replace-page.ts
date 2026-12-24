@@ -46,4 +46,3 @@ export class eppWhatIsYourCountersignatorysIdentityDocumentReplacePage extends b
     await this.clickContinueButton();
   }
 }
-

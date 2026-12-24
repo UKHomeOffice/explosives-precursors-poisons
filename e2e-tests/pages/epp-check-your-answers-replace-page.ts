@@ -18,4 +18,3 @@ export class eppCheckYourAnswersReplacePage extends basePage {
     await this.clickContinueButton();
   }
 }
-

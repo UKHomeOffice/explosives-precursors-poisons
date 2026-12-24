@@ -19,4 +19,3 @@ export class eppAmendLicenceDetailsPage extends basePage {
     await this.clickContinueButton();
   }
 }
-

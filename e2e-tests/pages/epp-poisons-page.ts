@@ -60,7 +60,3 @@ export class eppPoisonsPage extends basePage {
     await map[poison]();
   }
 }
-
-
-
-

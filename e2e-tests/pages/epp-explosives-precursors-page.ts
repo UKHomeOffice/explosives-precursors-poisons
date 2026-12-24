@@ -45,7 +45,3 @@ export class eppExplosivesPrecursorsPage extends basePage {
     await map[precursor]();
   }
 }
-
-
-
-

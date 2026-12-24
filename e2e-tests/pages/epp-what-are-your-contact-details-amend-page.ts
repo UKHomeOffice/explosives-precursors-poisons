@@ -25,8 +25,3 @@ export class eppWhatAreYourContactDetailsAmendPage extends basePage {
     await this.clickContinueButton();
   }
 }
-
-
-
-
-
